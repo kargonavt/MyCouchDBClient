@@ -1,0 +1,3323 @@
+{
+	"styles": {
+		"ST_Common": {
+			"paraAttributes": {
+				"alignment": "leftJustify",
+				"numbering": "none",
+				"firstIndent": 0,
+				"leftIndent": 0,
+				"rightIndent": 0
+			},
+			"textAttributes": {
+				"fontCharSet": 204,
+				"fontName": "Times New Roman",
+				"fontStyle": ["none"],
+				"fontPitch": "default",
+				"color": "$00000000",
+				"size": 10,
+				"letterCase": "none"
+			}
+		},
+		"ST_Parag": {
+			"base": "ST_Common",
+			"paraAttributes": {
+				"firstIndent": 20,
+				"leftIndent": -20
+			}
+		},
+		"ST_ParagBold": {
+			"base": "ST_Parag",
+			"textAttributes": {
+				"fontStyle": ["bold"]
+			}
+		},
+		"ST_ParagRight": {
+			"base": "ST_Parag",
+			"paraAttributes": {
+				"alignment": "rightJustify"
+			}
+		},
+		"ST_Parag8": {
+			"base": "ST_Parag",
+			"textAttributes": {
+				"size": 8
+			}
+		},
+		"ST_ParagB8": {
+			"base": "ST_Parag8",
+			"textAttributes": {
+				"fontStyle": ["bold"]
+			}
+		},
+		"ST_Parag11": {
+			"base": "ST_Parag",
+			"textAttributes": {
+				"size": 11
+			}
+		},
+		"ST_Table": {
+			"base": "ST_Common",
+			"paraAttributes": {
+				"tab": [51, 159],
+				"tabCount": 2
+			}
+		},
+		"ST_MapLine": {
+			"base": "ST_Common",
+			"paraAttributes": {
+				"tab": [36, 72, 108, 288],
+				"tabCount": 4
+			}
+		},
+		"ST_NumLine": {
+			"base": "ST_Common",
+			"paraAttributes": {
+				"tab": [36, 72, 108, 162, 198, 234, 270],
+				"tabCount": 7
+			}
+		},
+		"ST_NuLine": {
+			"base": "ST_Common",
+			"paraAttributes": {
+				"tab": [36, 72, 108, 162, 198, 234],
+				"tabCount": 6
+			}
+		},
+		"ST_NumStr": {
+			"base": "ST_Common",
+			"paraAttributes": {
+				"tab": [72],
+				"tabCount": 1
+			}
+		},
+		"ST_SeqNMRow": {
+			"base": "ST_Common",
+			"paraAttributes": {
+				"tab": [216],
+				"tabCount": 1
+			}
+		},
+		"ST_Military": {
+			"base": "ST_Common",
+			"paraAttributes": {
+				"tab": [36, 72, 216, 360],
+				"tabCount": 4
+			}
+		},
+		"ST_MinesDanger": {
+			"base": "ST_Common",
+			"paraAttributes": {
+				"tab": [72, 108, 216, 360],
+				"tabCount": 4
+			}
+		},
+		"ST_EnterTerr": {
+			"base": "ST_Common",
+			"paraAttributes": {
+				"tab": [72, 144, 234, 288],
+				"tabCount": 4
+			}
+		},
+		"ST_EnterPort": {
+			"base": "ST_Common",
+			"paraAttributes": {
+				"tab": [72, 144, 234],
+				"tabCount": 3
+			}
+		},
+		"ST_StormShelter": {
+			"base": "ST_Common",
+			"paraAttributes": {
+				"tab": [108, 198, 252],
+				"tabCount": 3
+			}
+		},
+		"ST_Storming": {
+			"base": "ST_Common",
+			"paraAttributes": {
+				"tab": [72, 116, 206],
+				"tabCount": 3
+			}
+		},
+		"ST_NoFly": {
+			"base": "ST_Common",
+			"paraAttributes": {
+				"tab": [36, 72, 162],
+				"tabCount": 3
+			}
+		},
+		"ST_Field": {
+			"base": "ST_Common",
+			"paraAttributes": {
+				"firstIndent": 0,
+				"leftIndent": 0
+			},
+			"textAttributes": {
+				"size": 10
+			}
+		},
+		"ST_FieldCenter": {
+			"base": "ST_Field",
+			"paraAttributes": {
+				"alignment": "center"
+			}
+		},
+		"ST_FieldCenterBold": {
+			"base": "ST_FieldCenter",
+			"textAttributes": {
+				"fontStyle": ["bold"]
+			}
+		},
+		"ST_FieldCenterItalic": {
+			"base": "ST_FieldCenter",
+			"textAttributes": {
+				"fontStyle": ["italic"]
+			}
+		},
+		"ST_FieldCenterB9": {
+			"base": "ST_FieldCenter",
+			"textAttributes": {
+				"fontStyle": ["bold"],
+				"size": 9
+			}
+		},
+		"ST_FieldLeftIndent": {
+			"base": "ST_Field",
+			"paraAttributes": {
+				"firstIndent": 10,
+				"leftIndent": -10
+			}
+		},
+		"ST_Coord": {
+			"base": "ST_Table",
+			"paraAttributes": {
+				"tab": [36, 144],
+				"tabCount": 2
+			}
+		},
+		"ST_NumPoiLine": {
+			"base": "ST_Table",
+			"paraAttributes": {
+				"tab": [72, 144, 216, 288],
+				"tabCount": 4
+			}
+		},
+		"ST_AnchorPoint": {
+			"base": "ST_Table",
+			"paraAttributes": {
+				"tab": [36, 108, 198, 252, 288, 342, 408, 450, 486],
+				"tabCount": 9
+			}
+		},
+		"ST_SafeStormPlace": {
+			"base": "ST_Table",
+			"paraAttributes": {
+				"tab": [108, 216, 270],
+				"tabCount": 3
+			}
+		},
+		"ST_ChartDesc": {
+			"base": "ST_Table",
+			"paraAttributes": {
+				"tab": [72, 360],
+				"tabCount": 2
+			}
+		},
+		"ST_BookDesc": {
+			"base": "ST_Table",
+			"paraAttributes": {
+				"tab": [72],
+				"tabCount": 1
+			}
+		},
+		"ST_AIDMain": {
+			"base": "ST_Table",
+			"paraAttributes": {
+				"tab": [65, 162, 238, 374],
+				"tabCount": 4
+			}
+		},
+		"ST_RadioStationsTable": {
+			"base": "ST_Table",
+			"paraAttributes": {
+				"tab": [36, 144, 180, 216],
+				"tabCount": 4
+			}
+		},
+		"ST_RadioLocTable": {
+			"base": "ST_Table",
+			"paraAttributes": {
+				"tab": [36, 108, 144, 216],
+				"tabCount": 4
+			}
+		},
+		"ST_RadioBeaconsTable": {
+			"base": "ST_Table",
+			"paraAttributes": {
+				"tab": [36, 126, 162, 234],
+				"tabCount": 4
+			}
+		},
+		"ST_GNSSCharTab": {
+			"base": "ST_Table",
+			"paraAttributes": {
+				"firstIndent": 5,
+				"leftIndent": 0,
+				"tab": [36, 270, 450],
+				"tabCount": 3
+			}
+		},
+		"ST_LoranCharTab": {
+			"base": "ST_Table",
+			"paraAttributes": {
+				"firstIndent": 5,
+				"leftIndent": 0,
+				"tab": [162, 234, 288, 342, 396, 450, 498, 546],
+				"tabCount": 8
+			}
+		},
+		"ST_RegKKSTable": {
+			"base": "ST_Table",
+			"paraAttributes": {
+				"firstIndent": 5,
+				"leftIndent": 0,
+				"tab": [36, 144, 216, 288, 360],
+				"tabCount": 5
+			}
+		},
+		"ST_RNSChainTable": {
+			"base": "ST_Table",
+			"paraAttributes": {
+				"firstIndent": 5,
+				"leftIndent": 0,
+				"tab": [120, 156, 222, 282, 342, 390, 438, 474, 534],
+				"tabCount": 9
+			}
+		},
+		"ST_TitulBackParag": {
+			"base": "ST_Common",
+			"paraAttributes": {
+				"firstIndent": 120,
+				"leftIndent": -20,
+				"rightIndent": 100
+			}
+		},
+		"ST_TableWOIndent": {
+			"base": "ST_Table",
+			"paraAttributes": {
+				"firstIndent": 0,
+				"leftIndent": 0
+			}
+		},
+		"ST_RNPTab": {
+			"base": "ST_Table",
+			"paraAttributes": {
+				"firstIndent": 5,
+				"leftIndent": 0,
+				"tab": [50, 338],
+				"tabCount": 2
+			}
+		},
+		"ST_PathTab": {
+			"base": "ST_Table",
+			"paraAttributes": {
+				"firstIndent": 5,
+				"leftIndent": 0,
+				"tab": [30, 150, 234, 270],
+				"tabCount": 4
+			}
+		},
+		"ST_FWTab": {
+			"base": "ST_Table",
+			"paraAttributes": {
+				"firstIndent": 5,
+				"leftIndent": 0,
+				"tab": [24, 136, 212, 234, 270, 414],
+				"tabCount": 6
+			}
+		},
+		"ST_Berth": {
+			"base": "ST_Table",
+			"paraAttributes": {
+				"firstIndent": 5,
+				"leftIndent": 0,
+				"tab": [130, 250, 322, 394],
+				"tabCount": 4
+			}
+		},
+		"ST_TableB8": {
+			"base": "ST_Table",
+			"textAttributes": {
+				"fontStyle": ["bold"]
+			}
+		},
+		"ST_SigPasCanTab": {
+			"base": "ST_Table",
+			"paraAttributes": {
+				"tab": [144, 288],
+				"tabCount": 2
+			}
+		},
+		"ST_Header": {
+			"base": "ST_Common",
+			"paraAttributes": {
+				"alignment": "center"
+			}
+		},
+		"ST_Header8": {
+			"base": "ST_Header",
+			"textAttributes": {
+				"size": 8
+			}
+		},
+		"ST_HeaderB8": {
+			"base": "ST_Header",
+			"textAttributes": {
+				"fontStyle": ["bold"],
+				"size": 8
+			}
+		},
+		"ST_HeaderI8": {
+			"base": "ST_Header8",
+			"textAttributes": {
+				"fontStyle": ["italic"]
+			}
+		},
+		"ST_HeaderB10": {
+			"base": "ST_Header",
+			"textAttributes": {
+				"fontStyle": ["bold"]
+			}
+		},
+		"ST_HeaderU10": {
+			"base": "ST_Header",
+			"textAttributes": {
+				"letterCase": "upperCase"
+			}
+		},
+		"ST_HeaderBU10": {
+			"base": "ST_Header",
+			"textAttributes": {
+				"fontStyle": ["bold"],
+				"letterCase": "upperCase"
+			}
+		},
+		"ST_HeaderI10": {
+			"base": "ST_Header",
+			"textAttributes": {
+				"fontStyle": ["italic"]
+			}
+		},
+		"ST_HeaderBI10": {
+			"base": "ST_Header",
+			"textAttributes": {
+				"fontStyle": ["bold", "italic"]
+			}
+		},
+		"ST_HeaderIBU10": {
+			"base": "ST_Header",
+			"textAttributes": {
+				"fontStyle": ["bold", "italic"],
+				"letterCase": "upperCase"
+			}
+		},
+		"ST_HeaderIU10": {
+			"base": "ST_Header",
+			"textAttributes": {
+				"fontStyle": ["italic"],
+				"letterCase": "upperCase"
+			}
+		},
+		"ST_HeaderB11": {
+			"base": "ST_Header",
+			"textAttributes": {
+				"fontStyle": ["bold"],
+				"size": 11
+			}
+		},
+		"ST_HeaderB12": {
+			"base": "ST_Header",
+			"textAttributes": {
+				"fontStyle": ["bold"],
+				"size": 12
+			}
+		},
+		"ST_HeaderBU12": {
+			"base": "ST_HeaderB12",
+			"textAttributes": {
+				"letterCase": "upperCase"
+			}
+		},
+		"ST_HeaderN14": {
+			"base": "ST_Header",
+			"textAttributes": {
+				"size": 14
+			}
+		},
+		"ST_HeaderBU14": {
+			"base": "ST_HeaderN14",
+			"textAttributes": {
+				"fontStyle": ["bold"],
+				"letterCase": "upperCase"
+			}
+		},
+		"ST_HeaderIBU14": {
+			"base": "ST_HeaderN14",
+			"textAttributes": {
+				"fontStyle": ["bold", "italic"],
+				"letterCase": "upperCase"
+			}
+		},
+		"ST_HeaderB16": {
+			"base": "ST_Header",
+			"textAttributes": {
+				"fontStyle": ["bold"],
+				"size": 16
+			}
+		},
+		"ST_HeaderBU18": {
+			"base": "ST_Header",
+			"textAttributes": {
+				"fontStyle": ["bold"],
+				"letterCase": "upperCase",
+				"size": 18
+			}
+		},
+		"ST_HeaderBU19": {
+			"base": "ST_Header",
+			"textAttributes": {
+				"fontStyle": ["bold"],
+				"letterCase": "upperCase",
+				"size": 19
+			}
+		},
+		"ST_SpecialHeaderB19": {
+			"base": "ST_HeaderBU19",
+			"textAttributes": {
+				"fontName": "Impact"
+			}
+		},
+		"ST_HeaderB27": {
+			"base": "ST_Header",
+			"textAttributes": {
+				"fontStyle": ["bold"],
+				"size": 27
+			}
+		},
+		"ST_HeaderU27": {
+			"base": "ST_Header",
+			"textAttributes": {
+				"letterCase": "upperCase",
+				"size": 27
+			}
+		},
+		"ST_HeaderB50": {
+			"base": "ST_Header",
+			"textAttributes": {
+				"fontStyle": ["bold"],
+				"size": 50
+			}
+		},
+		"ST_Signature": {
+			"base": "ST_Common",
+			"paraAttributes": {
+				"alignment": "rightJustify",
+				"firstIndent": 0
+			},
+			"textAttributes": {
+				"fontStyle": ["italic"]
+			}
+		}
+	},
+	"docs": {
+		"I_Parag": {
+			"display": [
+				{
+					"style": "ST_Parag",
+					"attribute": "text_"
+				}, 
+				{
+					"context": "I_RegimRegs",
+					"style": "ST_Parag8",
+					"attribute": "text_"
+				},
+				{
+					"context": "I_ResAreDesc",
+					"style": "ST_Parag8",
+					"attribute": "text_"
+				},
+				{
+					"context": "I_TrafSep",
+					"style": "ST_Parag8",
+					"attribute": "text_"
+				},
+				{
+					"context": "I_RecTrc",
+					"style": "ST_Parag8",
+					"attribute": "text_"
+				},
+				{
+					"context": "I_FWDesc",
+					"style": "ST_Parag8",
+					"attribute": "text_"
+				},
+				{
+					"context": "I_TitulBack",
+					"style": "ST_TitulBackParag",
+					"attribute": "text_"
+				},
+				{
+					"context": "I_ChainDesc/I_RegName",
+					"style": "ST_Parag8",
+					"attribute": "text_"
+				},
+				{
+					"context": "I_Catalog/I_Preface",
+					"style": "ST_Parag11",
+					"attribute": "text_"
+				}
+			]
+		},
+		"I_ImpNoti": {
+			"display": [
+				{
+					"style": "ST_HeaderB12",
+					"attribute": "#name"
+				}
+			]
+		},
+		"I_CircInstr": {
+			"display": [
+				{
+					"style": "ST_HeaderB10",
+					"attribute": "#name"
+				}
+			]
+		},
+		"I_AppToMar": {
+			"display": [
+				{
+					"style": "ST_HeaderB16",
+					"attribute": "#name"
+				}
+			]
+		},
+		"I_GenComm": {
+			"display": [
+				{
+					"style": "ST_HeaderB16",
+					"attribute": "#name"
+				}
+			]
+		},
+		"I_NavDesc": {
+			"display": [
+				{
+					"style": "ST_HeaderB16",
+					"attribute": "spelNam"
+				}
+			]
+		},
+		"I_Chapt": {
+			"display": [
+				{
+					"style": "ST_Header",
+					"attribute": "numPart"
+				},
+				{
+					"style": "ST_HeaderB12",
+					"attribute": "spelNam",
+					"where": "everywhere"
+				}
+			]
+		},
+		"I_SubChap": {
+			"display": [
+				{
+					"style": "ST_HeaderB11",
+					"attribute": "spelNam",
+					"where": "everywhere"
+				}
+			]
+		},
+		"I_PoiNum": {
+			"display": [
+				{
+					"context": "I_TabLin",
+					"attribute": "text_",
+					"where": "everywhere"
+				}
+			]
+		},
+		"I_Coord": {
+			"display": [
+				{
+					"context": "I_TabLin",
+					"attribute": "text_",
+					"where": "everywhere"
+				},
+				{
+					"context": "I_Item2",
+					"attribute": "text_",
+					"style": "ST_Parag",
+					"where": "everywhere"
+				}
+			]
+		},
+		"I_PoiDesc": {
+			"display": [
+				{
+					"context": "I_TabLin",
+					"attribute": "text_"
+				}
+			]
+		},
+		"I_TabSell": {
+			"display": [
+				{
+					"context": "I_TabLin",
+					"style": "ST_FieldCenter",
+					"attribute": "text_"
+				}
+			]
+		},
+		"I_NamNum": {
+			"display": [
+				{
+					"context": "I_TabLin",
+					"attribute": "txnamEN",
+					"style": "ST_FieldCenter"
+				}
+			]
+		},
+		"I_Posi": {
+			"display": [
+				{
+					"context": "I_TabLin",
+					"attribute": "text_",
+					"style": "ST_FieldCenter"
+				}
+			]
+		},
+		"I_Leng": {
+			"display": [
+				{
+					"context": "I_TabLin",
+					"attribute": "text_",
+					"style": "ST_FieldCenter"
+				}
+			]
+		},
+		"I_Dep": {
+			"display": [
+				{
+					"context": "I_TabLin",
+					"attribute": "text_",
+					"style": "ST_FieldCenter"
+				}
+			]
+		},
+		"I_PermDrau": {
+			"display": [
+				{
+					"context": "I_TabLin",
+					"attribute": "text_",
+					"style": "ST_FieldCenter"
+				}
+			]
+		},
+		"I_Note": {
+			"display": [
+				{
+					"context": "I_TabLin",
+					"attribute": "text_"
+				},
+				{
+					"context": "I_NumPoiLine",
+					"style": "ST_FieldCenter",
+					"attribute": "text_"
+				},
+				{
+					"context": "I_NumMapLine",
+					"style": "ST_FieldCenter",
+					"attribute": "text_"
+				},
+				{
+					"context": "I_NumBooLine",
+					"style": "ST_FieldCenter",
+					"attribute": "text_"
+				},
+				{
+					"context": "I_NuLine",
+					"style": "ST_FieldCenter",
+					"attribute": "text_"
+				}
+			]
+		},
+		"I_SignalTypDay": {
+			"display": [
+				{
+					"context": "I_TabLin",
+					"style": "ST_FieldLeftIndent",
+					"attribute": "text_"
+				}
+			]
+		},
+		"I_SignalTyp": {
+			"display": [
+				{
+					"context": "I_TabLin",
+					"style": "ST_FieldLeftIndent",
+					"attribute": "text_"
+				}
+			]
+		},
+		"I_SigMean": {
+			"display": [
+				{
+					"context": "I_TabLin",
+					"style": "ST_FieldLeftIndent",
+					"attribute": "text_"
+				}
+			]
+		},
+		"I_TabLin": {
+			"type": "tableRow",
+			"display": [
+				{
+					"style": "ST_Table",
+					"context": "I_PoiTab"
+				},
+				{
+					"style": "ST_Berth",
+					"context": "I_PD_Tab",
+					"headers": [
+						["Название (номер) причального сооружения", "Положение", "Длина, м", "Глубина, м*", "Примечание"],
+						["1", "2", "3", "4", "5"]
+					]
+				},
+				{
+					"style": "ST_FWTab",
+					"context": "I_FWTab"
+				},
+				{
+					"style": "ST_PathTab",
+					"context": "I_PathTab"
+				},
+				{
+					"style": "ST_GNSSCharTab",
+					"context": "I_3001_2PSNS/../I_Tab"
+				},
+				{
+					"style": "ST_LoranCharTab",
+					"context": "I_3001_2PRTL/../I_Tab"
+				},
+				{
+					"style": "ST_RadioBeaconsTable",
+					"context": "I_3001_2PRM/../I_Tab"
+				},
+				{
+					"style": "ST_SigPasCanTab",
+					"context": "I_SigPasCanTab"
+					"headers": [
+						["Вид сигнала днем", "Вид сигнала ночью", "Значение сигнала"],
+						["1", "2", "3"]
+					]
+				},
+				{
+					"style": "ST_SeqNMRow",
+					"context": "I_SeqNM"
+					"headers": [
+						["Океан, море, район", "Стр."]
+					]
+				},
+				{
+					"style": "ST_Common",
+					"context": "I_Pilot/../I_Tab"
+					"columnsAttr": "columNam"
+				}
+			]
+		},
+		"I_RNSMain": {
+			"type": "tableRow",
+			"display": [
+				{
+					"style": "ST_RadioBeaconsTable"
+				}
+			]
+		},
+		"I_3001_2ColRegRM": {
+			"display": [
+				{
+					"style": "ST_HeaderB10",
+					"attribute": "spelNam",
+					"where": "everywhere"
+				}
+			]
+		},
+		"I_3001_2RegRM": {
+			"display": [
+				{
+					"style": "ST_HeaderB10",
+					"attribute": "spelNam",
+					"where": "everywhere"
+				}
+			]
+		},
+		"I_Tab": {
+			"display": [
+				{
+					"style": "ST_HeaderB10",
+					"attribute": "spelNam"
+				}
+			]
+		},
+		"I_CoorPos": {
+			"display": [
+				{
+					"style": "ST_Parag8",
+					"attribute": "text_",
+					"where": "everywhere"
+				}
+			]
+		},
+		"I_ChartList": {
+			"display": [
+				{
+					"style": "ST_Parag8",
+					"attribute": "text_",
+					"where": "everywhere"
+				}
+			]
+		},
+		"I_TrafSep": {
+			"display": [
+				{
+					"style": "ST_Table",
+					"attribute": "spelNam",
+					"where": "everywhere"
+				},
+				{
+					"context": "I_RegimRegs",
+					"style": "ST_TableB8",
+					"attribute": "spelNam"
+				}
+			]
+		},
+		"I_TSPart": {
+			"display": [
+				{
+					"style": "ST_Table",
+					"attribute": "text_",
+					"where": "everywhere"
+				}
+			]
+		},
+		"I_PathName": {
+			"display": [
+				{
+					"style": "ST_TableB8",
+					"attribute": "text_",
+					"where": "everywhere"
+				}
+			]
+		},
+		"I_GeoPos": {
+			"display": [
+				{
+					"style": "ST_Table",
+					"attribute": "text_",
+					"where": "everywhere"
+				}
+			]
+		},
+		"I_PathDir": {
+			"display": [
+				{
+					"context": "I_TabLin",
+					"style": "ST_Table",
+					"attribute": "text_"
+				}
+			]
+		},
+		"I_PathDist": {
+			"display": [
+				{
+					"context": "I_TabLin",
+					"style": "ST_Table",
+					"attribute": "text_"
+				}
+			]
+		},
+		"I_Wigth": {
+			"display": [
+				{
+					"context": "I_TabLin",
+					"style": "ST_Table",
+					"attribute": "text_"
+				}
+			]
+		},
+		"I_PermDrau": {
+			"display": [
+				{
+					"context": "I_TabLin",
+					"style": "ST_Table",
+					"attribute": "text_"
+				}
+			]
+		},
+		"I_SubUndReg": {
+			"display": [
+				{
+					"style": "ST_HeaderBI10",
+					"attribute": "spelNam",
+					"where": "everywhere"
+				}
+			]
+		},
+		"I_UndRegDesc": {
+			"display": [
+				{
+					"style": "ST_HeaderB10",
+					"attribute": "spelNam",
+					"where": "everywhere"
+				}
+			]
+		},
+		"I_RegANDesc": {
+			"display": [
+				{
+					"style": "ST_HeaderB10",
+					"attribute": "spelNam",
+					"where": "everywhere"
+				}
+			]
+		},
+		"I_ColRegANDesc": {
+			"display": [
+				{
+					"style": "ST_HeaderB12",
+					"attribute": "spelNam",
+					"where": "everywhere"
+				}
+			]
+		},
+		"I_BegPoiFW": {
+			"display": [
+				{
+					"style": "ST_Table",
+					"attribute": "text_",
+					"where": "everywhere"
+				}
+			]
+		},
+		"I_Titul": {
+			"display": [
+				{
+					"style": "ST_HeaderB16",
+					"attribute": "spelNam",
+					"where": "everywhere"
+				},
+				{
+					"context": "I_Pilot",
+					"style": "ST_HeaderB27",
+					"attribute": "spelNam"
+				},
+				{
+					"context": "I_RadAID",
+					"style": "ST_HeaderU27",
+					"attribute": "spelNam"
+				}
+			]
+		},
+		"I_Introd": {
+			"display": [
+				{
+					"style": "ST_HeaderBU10",
+					"attribute": "#name"
+				}
+			]
+		},
+		"I_RegimNumPoi": {
+			"display": [
+				{
+					"style": "ST_HeaderBU10",
+					"attribute": "#name"
+				}
+			]
+		},
+		"I_RegName": {
+			"display": [
+				{
+					"context": "I_RegimNumPoi",
+					"style": "ST_HeaderBI10",
+					"attribute": "spelNam",
+					"where": "everywhere"
+				},
+				{
+					"context": "I_RegimNumPoi/I_RegName/I_RegimRegs/I_RegimRegs",
+					"style": "ST_HeaderI8",
+					"attribute": "spelNam"
+				},
+				{
+					"context": "I_TabConRegim",
+					"style": "ST_HeaderBI10",
+					"attribute": "spelNam"
+				},
+				{
+					"context": "I_TabConRegim/I_RegName/I_RegimRegs",
+					"style": "ST_ParagB8",
+					"attribute": "spelNam"
+				},
+				{
+					"context": "I_TabConRegim/I_RegName/I_RegimRegs/I_RegimRegs",
+					"style": "ST_TableB8",
+					"attribute": "spelNam"
+				},
+				{
+					"context": "I_TabConRegim/I_RegName/I_RegimRegs/I_RegimRegs/I_RegName",
+					"style": "ST_TableB8",
+					"attribute": "spelNam"
+				},
+				{
+					"context": "I_TabConRegim/I_RegName/I_RegimRegs/I_RegimRegs/I_RegimRegs",
+					"style": "ST_TableB8",
+					"attribute": "spelNam"
+				},
+				{
+					"context": "I_ChainDesc",
+					"style": "ST_HeaderB10",
+					"attribute": "spelNam"
+				},
+				{
+					"context": "I_KindCha",
+					"style": "ST_HeaderBU12",
+					"attribute": "spelNam"
+				}
+			]
+		},
+		"I_RegimRegs": {
+			"display": [
+				{
+					"context": "I_RegimNumPoi/I_RegName",
+					"style": "ST_HeaderB10",
+					"attribute": "spelNam",
+					"where": "everywhere"
+				},
+				{
+					"context": "I_RegimNumPoi/I_RegName/I_RegimRegs",
+					"style": "ST_HeaderB8",
+					"attribute": "spelNam"
+				},
+				{
+					"context": "I_RegimNumPoi/I_RegName/I_RegimRegs/I_RegimRegs",
+					"style": "ST_HeaderI8",
+					"attribute": "spelNam"
+				},
+				{
+					"context": "I_TabConRegim/I_RegName",
+					"style": "ST_HeaderB10",
+					"attribute": "spelNam"
+				},
+				{
+					"context": "I_TabConRegim/I_RegName/I_RegimRegs",
+					"style": "ST_HeaderB10",
+					"attribute": "spelNam"
+				},
+				{
+					"context": "I_TabConRegim/I_RegName/I_RegimRegs/I_RegimRegs",
+					"style": "ST_HeaderB8",
+					"attribute": "spelNam"
+				},
+				{
+					"context": "I_ModNav/I_TabConRegim",
+					"style": "ST_HeaderBU12",
+					"attribute": "spelNam"
+				},
+				{
+					"context": "I_ModNav/I_TabConRegim/I_RegimRegs",
+					"style": "ST_HeaderB12",
+					"attribute": "spelNam"
+				},
+				{
+					"context": "I_ModNav/I_TabConRegim/I_RegimRegs/I_RegimRegs",
+					"style": "ST_HeaderB11",
+					"attribute": "spelNam"
+				},
+				{
+					"context": "I_ModNav/I_TabConRegim/I_RegimRegs/I_RegimRegs/I_RegimRegs",
+					"style": "ST_HeaderB10",
+					"attribute": "spelNam"
+				}
+			]
+		},
+		"I_RNPLine": {
+			"type": "tableRow",
+			"display": [
+				{
+					"style": "ST_RNPTab",
+					"context": "I_RNPTab"
+				},
+				{
+					"style": "ST_RNPTab",
+					"context": "I_RegName"
+				}
+			]
+		},
+		"I_RNPNum": {
+			"display": [
+				{
+					"context": "I_RNPLine",
+					"style": "ST_Table",
+					"attribute": "spelNam"
+				}
+			]
+		},
+		"I_RNPDesc": {
+			"display": [
+				{
+					"context": "I_RNPLine",
+					"style": "ST_Table",
+					"attribute": "spelNam"
+				}
+			]
+		},
+		"I_RNPPage": {
+			"display": [
+				{
+					"context": "I_RNPLine",
+					"style": "ST_Table",
+					"attribute": "spelNam"
+				}
+			]
+		},
+		"I_GenInstr": {
+			"display": [
+				{
+					"style": "ST_HeaderBU10",
+					"attribute": "#name"
+				}
+			]
+		},
+		"I_ListAbbr": {
+			"display": [
+				{
+					"style": "ST_HeaderB12",
+					"attribute": "#name"
+				},
+				{
+					"style": "ST_Parag",
+					"attribute": "text_"
+				},
+				{
+					"context": "I_TabConRTA",
+					"style": "ST_HeaderBU12",
+					"attribute": "#name"
+				}
+			]
+		},
+		"I_3001_2PSNS": {
+			"display": [
+				{
+					"attribute": "spelNam",
+					"where": "tree"
+				},
+				{
+					"style": "ST_HeaderU10",
+					"attribute": "('Отдел I')"
+				},
+				{
+					"style": "ST_HeaderBU12",
+					"attribute": "('Спутниковые навигационные системы')"
+				}
+			]
+		},
+		"I_3001_2PRTL": {
+			"display": [
+				{
+					"style": "ST_HeaderB12",
+					"attribute": "spelNam",
+					"where": "everywhere"
+				}
+			]
+		},
+		"I_3001_2PRM": {
+			"display": [
+				{
+					"style": "ST_HeaderB12",
+					"attribute": "spelNam",
+					"where": "everywhere"
+				}
+			]
+		},
+		"I_3002PRTRP": {
+			"display": [
+				{
+					"style": "ST_HeaderB12",
+					"attribute": "spelNam",
+					"where": "everywhere"
+				}
+			]
+		},
+		"I_3001_2PRLM": {
+			"display": [
+				{
+					"style": "ST_HeaderB12",
+					"attribute": "spelNam",
+					"where": "everywhere"
+				}
+			]
+		},
+		"I_3002PsubRTRP": {
+			"display": [
+				{
+					"style": "ST_HeaderB10",
+					"attribute": "spelNam",
+					"where": "everywhere"
+				}
+			]
+		},
+		"I_3002ColRegRTR": {
+			"display": [
+				{
+					"style": "ST_HeaderB8",
+					"attribute": "spelNam",
+					"where": "everywhere"
+				}
+			]
+		},
+		"I_3002RegRTR": {
+			"display": [
+				{
+					"style": "ST_HeaderB8",
+					"attribute": "spelNam",
+					"where": "everywhere"
+				}
+			]
+		},
+		"I_RTAGenInf": {
+			"display": [
+				{
+					"style": "ST_HeaderBU10",
+					"attribute": "#name"
+				}
+			]
+		},
+		"I_SysPart": {
+			"display": [
+				{
+					"style": "ST_HeaderBU10",
+					"attribute": "spelNam",
+					"where": "everywhere"
+				}
+			]
+		},
+		"I_SysSubPart": {
+			"display": [
+				{
+					"style": "ST_HeaderB10",
+					"attribute": "spelNam",
+					"where": "everywhere"
+				}
+			]
+		},
+		"I_ChainDesc": {
+			"display": [
+				{
+					"style": "ST_HeaderB10",
+					"attribute": "#name"
+				},
+				{
+					"attribute": "spelNam",
+					"where": "tree"
+				}
+			]
+		},
+		"I_Illus": {
+			"display": [
+				{
+					"style": "ST_HeaderB10",
+					"attribute": "('[%s]', [#name])"
+				},
+				{
+					"style": "ST_HeaderB10",
+					"attribute": "spelNam"
+				},
+				{
+					"style": "ST_Header",
+					"attribute": "txMoreInf"
+				},
+				{
+					"attribute": "('%s: %s', [#name, spelNam])",
+					"where": "tree"
+				}
+			]
+		},
+		"I_3001_2ColRegKKS": {
+			"display": [
+				{
+					"style": "ST_HeaderBU10",
+					"attribute": "spelNam",
+					"where": "everywhere"
+				}
+			]
+		},
+		"I_3001_2RegKKS": {
+			"display": [
+				{
+					"style": "ST_HeaderBU10",
+					"attribute": "spelNam",
+					"where": "everywhere"
+				}
+			]
+		},
+		"I_RTcol1": {
+			"display": [
+				{
+					"context": "I_KKSSMain",
+					"attribute": "nomRus",
+					"style": "ST_FieldCenterBold"
+				},
+				{
+					"context": "I_RNSMain",
+					"attribute": "nomRus",
+					"style": "ST_FieldCenterBold"
+				},
+				{
+					"context": "I_RNSMain",
+					"attribute": "nomInt",
+					"style": "ST_FieldCenter"
+				},
+				{
+					"context": "I_RTRSMain",
+					"attribute": "nomRus"
+				},
+				{
+					"context": "I_RLSMain",
+					"attribute": "nomRus",
+					"style": "ST_FieldCenterBold"
+				},
+				{
+					"context": "I_RLSMain",
+					"attribute": "nomInt",
+					"style": "ST_FieldCenter"
+				}
+			]
+		},
+		"I_RTcol2": {
+			"display": [
+				{
+					"context": "I_KKSSMain",
+					"attribute": "spelNam",
+					"style": "ST_FieldCenterBold"
+				},
+				{
+					"context": "I_KKSSMain",
+					"attribute": "txnamEN",
+					"style": "ST_FieldCenterItalic"
+				},
+				{
+					"context": "I_KKSSMain",
+					"attribute": "txPlcm",
+					"style": "ST_FieldCenter"
+				},
+				{
+					"context": "I_RNSMain",
+					"attribute": "spelNam",
+					"style": "ST_FieldCenterBold"
+				},
+				{
+					"context": "I_RNSMain",
+					"attribute": "txnamEN",
+					"style": "ST_FieldCenterItalic"
+				},
+				{
+					"context": "I_RNSMain",
+					"attribute": "txNomTerm",
+					"style": "ST_FieldCenter"
+				},
+				{
+					"context": "I_RNSMain",
+					"attribute": "txPlcm",
+					"style": "ST_FieldCenter"
+				},
+				{
+					"context": "I_RTRSMain",
+					"attribute": "spelNam"
+				},
+				{
+					"context": "I_RLSMain",
+					"attribute": "spelNam",
+					"style": "ST_FieldCenterBold"
+				},
+				{
+					"context": "I_RLSMain",
+					"attribute": "txnamEN",
+					"style": "ST_FieldCenterItalic"
+				},
+				{
+					"context": "I_RLSMain",
+					"attribute": "txPlcm",
+					"style": "ST_FieldCenter"
+				}
+			]
+		},
+		"I_RLcol3": {
+			"display": [
+				{
+					"context": "I_RLSMain",
+					"attribute": "callSig",
+					"style": "ST_FieldCenter"
+				}
+			]
+		},
+		"I_RLcol4": {
+			"display": [
+				{
+					"context": "I_RLSMain",
+					"attribute": "covRangVal",
+					"style": "ST_FieldCenter"
+				},
+				{
+					"context": "I_RLSMain",
+					"attribute": "secActVal",
+					"style": "ST_FieldCenter"
+				}
+			]
+		},
+		"I_RLcol5": {
+			"display": [
+				{
+					"context": "I_RLSMain",
+					"attribute": "txMoreInf",
+					"style": "ST_FieldCenter"
+				}
+			]
+		},
+		"I_RNcol3": {
+			"display": [
+				{
+					"context": "I_RNSMain",
+					"attribute": "setAttr.txRtaCall",
+					"style": "ST_FieldCenter"
+				},
+				{
+					"context": "I_RNSMain",
+					"attribute": "setAttr.txEmisParam",
+					"style": "ST_FieldCenter"
+				},
+				{
+					"context": "I_RTRSMain",
+					"attribute": "setAttr.txEmisParam"
+				}
+			]
+		},
+		"I_RNcol4": {
+			"display": [
+				{
+					"context": "I_RNSMain",
+					"attribute": "txCovRange",
+					"style": "ST_FieldCenter"
+				},
+				{
+					"context": "I_RNSMain",
+					"attribute": "txActTime",
+					"style": "ST_FieldCenter"
+				},
+				{
+					"context": "I_RTRSMain",
+					"attribute": "txActTime"
+				}
+			]
+		},
+		"I_RNcol5": {
+			"display": [
+				{
+					"context": "I_RNSMain"
+				},
+				{
+					"context": "I_RTRSMain"
+				}
+			]
+		},
+		"I_RLSMain": {
+			"type": "tableRow",
+			"display": [
+				{
+					"style": "ST_RadioLocTable",
+					"context": "I_3001_2RegRLM"
+				},
+				{
+					"style": "ST_RadioLocTable",
+					"context": "I_Item3_RadNav"
+				}
+			]
+		},
+		"I_3001_2RegRLM": {
+			"display": [
+				{
+					"style": "ST_HeaderB8",
+					"context": "I_3001_2ColRegRLM",
+					"attribute": "spelNam",
+					"where": "everywhere"
+				}
+			]
+		},
+		"I_3001_2ColRegRLM": {
+			"display": [
+				{
+					"style": "ST_HeaderB10",
+					"context": "I_3001_2RLM",
+					"attribute": "spelNam",
+					"where": "everywhere"
+				}
+			]
+		},
+		"I_RNSMain": {
+			"type": "tableRow",
+			"display": [
+				{
+					"style": "ST_RadioStationsTable",
+					"context": "I_3001_2RegRPS",
+					"attribute": "spelNam",
+					"where": "everywhere"
+				}
+			]
+		},
+		"I_RNSMain": {
+			"type": "tableRow",
+			"display": [
+				{
+					"style": "ST_RadioStationsTable",
+					"context": "I_3001_2RegRPS"
+				}
+			]
+		},
+		"I_3001_2RegRPS": {
+			"display": [
+				{
+					"style": "ST_HeaderB8",
+					"context": "I_3001_2ColRegRPS",
+					"attribute": "spelNam"
+				}
+			]
+		},
+		"I_3001_2ColRegRPS": {
+			"display": [
+				{
+					"style": "ST_HeaderB10",
+					"context": "I_3001_2RPS",
+					"attribute": "spelNam",
+					"where": "everywhere"
+				}
+			]
+		},
+		"I_KKScol3": {
+			"display": [
+				{
+					"style": "ST_FieldCenter",
+					"context": "I_KKSSMain",
+					"attribute": "text_"
+				}
+			]
+		},
+		"I_KKScol4": {
+			"display": [
+				{
+					"style": "ST_FieldCenter",
+					"context": "I_KKSSMain",
+					"attribute": "text_"
+				}
+			]
+		},
+		"I_KKScol5": {
+			"display": [
+				{
+					"style": "ST_FieldCenter",
+					"context": "I_KKSSMain",
+					"attribute": "text_"
+				}
+			]
+		},
+		"I_KKScol6": {
+			"display": [
+				{
+					"style": "ST_FieldCenter",
+					"context": "I_KKSSMain",
+					"attribute": "text_"
+				}
+			]
+		},
+		"I_KKSSMain": {
+			"type": "tableRow",
+			"display": [
+				{
+					"attribute": "spelNam",
+					"where": "tree"
+				},
+				{
+					"headers": [
+						["№", "Название станции, координаты", "Частота передачи поправок, Гц", "Дальность действия, М", "Примечания", ""]
+					],
+					"style": "ST_RegKKSTable",
+					"context": "I_3001_2RegKKS"
+				},
+				{
+					"style": "ST_RegKKSTable",
+					"context": "I_Item3_RadNav",
+					"attribute": "spelNam",
+					"where": "everywhere"
+				}
+			]
+		},
+		"I_AlphListObj": {
+			"display": [
+				{
+					"style": "ST_HeaderB10",
+					"attribute": "spelNam"
+				}
+			]
+		},
+		"I_3001_2RTChains": {
+			"display": [
+				{
+					"style": "ST_HeaderB8",
+					"attribute": "spelNam",
+					"where": "everywhere"
+				}
+			]
+		},
+		"I_3001_2RTChain": {
+			"display": [
+				{
+					"style": "ST_HeaderB8",
+					"attribute": "spelNam",
+					"where": "everywhere"
+				}
+			]
+		},
+		"I_RTLcol1": {
+			"display": [
+				{
+					"style": "ST_FieldCenter",
+					"context": "I_RSSlave",
+					"attribute": "spelNam"
+				},
+				{
+					"style": "ST_FieldCenter",
+					"context": "I_RSBase",
+					"attribute": "spelNam"
+				},
+				{
+					"style": "ST_FieldCenter",
+					"context": "I_RSLead",
+					"attribute": "spelNam"
+				}
+			]
+		},
+		"I_RTLcol2": {
+			"display": [
+				{
+					"style": "ST_FieldCenter",
+					"context": "I_RSSlave",
+					"attribute": "text_"
+				},
+				{
+					"style": "ST_FieldCenter",
+					"context": "I_RSBase",
+					"attribute": "text_"
+				},
+				{
+					"style": "ST_FieldCenter",
+					"context": "I_RSLead",
+					"attribute": "text_"
+				}
+			]
+		},
+		"I_RTLcol3": {
+			"display": [
+				{
+					"style": "ST_FieldCenter",
+					"context": "I_RSSlave",
+					"attribute": "text_"
+				},
+				{
+					"style": "ST_FieldCenter",
+					"context": "I_RSBase",
+					"attribute": "text_"
+				},
+				{
+					"style": "ST_FieldCenter",
+					"context": "I_RSLead",
+					"attribute": "text_"
+				}
+			]
+		},
+		"I_RTLcol4": {
+			"display": [
+				{
+					"style": "ST_FieldCenter",
+					"context": "I_RSSlave",
+					"attribute": "text_"
+				},
+				{
+					"style": "ST_FieldCenter",
+					"context": "I_RSBase",
+					"attribute": "text_"
+				},
+				{
+					"style": "ST_FieldCenter",
+					"context": "I_RSLead",
+					"attribute": "text_"
+				}
+			]
+		},
+		"I_RTLcol5": {
+			"display": [
+				{
+					"style": "ST_FieldCenter",
+					"context": "I_RSSlave",
+					"attribute": "text_"
+				},
+				{
+					"style": "ST_FieldCenter",
+					"context": "I_RSBase",
+					"attribute": "text_"
+				},
+				{
+					"style": "ST_FieldCenter",
+					"context": "I_RSLead",
+					"attribute": "text_"
+				}
+			]
+		},
+		"I_RTLcol6": {
+			"display": [
+				{
+					"style": "ST_FieldCenter",
+					"context": "I_RSSlave",
+					"attribute": "text_"
+				},
+				{
+					"style": "ST_FieldCenter",
+					"context": "I_RSBase",
+					"attribute": "text_"
+				},
+				{
+					"style": "ST_FieldCenter",
+					"context": "I_RSLead",
+					"attribute": "text_"
+				}
+			]
+		},
+		"I_RTLcol7": {
+			"display": [
+				{
+					"style": "ST_FieldCenter",
+					"context": "I_RSSlave",
+					"attribute": "txCodDel"
+				},
+				{
+					"style": "ST_FieldCenter",
+					"context": "I_RSBase",
+					"attribute": "txCodDel"
+				},
+				{
+					"style": "ST_FieldCenter",
+					"context": "I_RSLead",
+					"attribute": "txCodDel"
+				}
+			]
+		},
+		"I_RTLcol8": {
+			"display": [
+				{
+					"style": "ST_FieldCenter",
+					"context": "I_RSSlave",
+					"attribute": "text_"
+				},
+				{
+					"style": "ST_FieldCenter",
+					"context": "I_RSBase",
+					"attribute": "text_"
+				},
+				{
+					"style": "ST_FieldCenter",
+					"context": "I_RSLead",
+					"attribute": "text_"
+				}
+			]
+		},
+		"I_RTLcol9": {
+			"display": [
+				{
+					"style": "ST_FieldCenter",
+					"context": "I_RSSlave",
+					"attribute": "text_"
+				},
+				{
+					"style": "ST_FieldCenter",
+					"context": "I_RSBase",
+					"attribute": "text_"
+				},
+				{
+					"style": "ST_FieldCenter",
+					"context": "I_RSLead",
+					"attribute": "text_"
+				}
+			]
+		},
+		"I_RTLcol10": {
+			"display": [
+				{
+					"style": "ST_FieldCenter",
+					"context": "I_RSSlave",
+					"attribute": "text_"
+				},
+				{
+					"style": "ST_FieldCenter",
+					"context": "I_RSBase",
+					"attribute": "text_"
+				},
+				{
+					"style": "ST_FieldCenter",
+					"context": "I_RSLead",
+					"attribute": "text_"
+				}
+			]
+		},
+		"I_RSSlave": {
+			"type": "tableRow",
+			"display": [
+				{
+					"style": "ST_RNSChainTable",
+					"attribute": "spelNam",
+					"where": "tree"
+				}
+			]
+		},
+		"I_RSBase": {
+			"type": "tableRow",
+			"display": [
+				{
+					"style": "ST_RNSChainTable",
+					"attribute": "spelNam",
+					"where": "tree"
+				}
+			]
+		},
+		"I_RSLead": {
+			"type": "tableRow",
+			"display": [
+				{
+					"style": "ST_RNSChainTable",
+					"attribute": "spelNam",
+					"where": "tree"
+				}
+			]
+		},
+		"I_Append": {
+			"display": [
+				{
+					"style": "ST_HeaderB12",
+					"attribute": "#name"
+				}
+			]
+		},
+		"I_LS1": {
+			"display": [
+				{
+					"context": "I_AIDMain",
+					"attribute": "nomRus",
+					"style": "ST_FieldCenterBold"
+				},
+				{
+					"context": "I_AIDMain",
+					"attribute": "nomInt",
+					"style": "ST_FieldCenter"
+				}
+			]
+		},
+		"I_LS2": {
+			"display": [
+				{
+					"context": "I_AIDMain",
+					"attribute": "displayValue",
+					"style": "ST_FieldCenter"
+				}
+			]
+		},
+		"I_LS3": {
+			"display": [
+				{
+					"context": "I_AIDMain",
+					"attribute": "txLightChar",
+					"style": "ST_FieldCenter"
+				}
+			]
+		},
+		"I_LS4": {
+			"display": [
+				{
+					"context": "I_AIDMain",
+					"attribute": "txBCN",
+					"style": "ST_FieldLeftIndent"
+				},
+				{
+					"context": "I_AIDMain",
+					"attribute": "('%s          %s',[txHEIGHT,txVERLEN])",
+					"style": "ST_FieldLeftIndent"
+				}
+			]
+		},
+		"I_LS5": {
+			"display": [
+				{
+					"context": "I_AIDMain",
+					"attribute": "txMoreInf",
+					"style": "ST_FieldLeftIndent"
+				}
+			]
+		},
+		"I_AIDMain": {
+			"type": "tableRow",
+			"display": [
+				{
+					"style": "ST_AIDMain",
+					"attribute": "spelNam",
+					"where": "tree"
+				}
+			]
+		},
+		"LNDRGN": {
+			"display": [
+				{
+					"attribute": "('%s: %s',[#name,name_rus])"
+				}
+			]
+		},
+		"Cape": {
+			"display": [
+				{
+					"attribute": "('%s: %s',[#name,name_rus])"
+				}
+			]
+		},
+		"Settlement": {
+			"display": [
+				{
+					"attribute": "('%s: %s',[#name,name_rus])"
+				}
+			]
+		},
+		"RIVERS": {
+			"display": [
+				{
+					"attribute": "('%s: %s',[#name,name_rus])"
+				}
+			]
+		},
+		"Island": {
+			"display": [
+				{
+					"attribute": "('%s: %s',[#name,name_rus])"
+				}
+			]
+		},
+		"SLOGRD": {
+			"display": [
+				{
+					"attribute": "('%s: %s',[#name,name_rus])"
+				}
+			]
+		},
+		"ADMARE": {
+			"display": [
+				{
+					"attribute": "('%s: %s',[#name,name_rus])"
+				}
+			]
+		},
+		"HRBARE": {
+			"display": [
+				{
+					"attribute": "('%s: %s',[#name,name_rus])"
+				}
+			]
+		},
+		"SEAARE": {
+			"display": [
+				{
+					"attribute": "('%s: %s',[#name,name_rus])"
+				}
+			]
+		},
+		"DMPGRD": {
+			"display": [
+				{
+					"attribute": "('%s: %s',[#name,name_rus])"
+				}
+			]
+		},
+		"ACHBRT": {
+			"display": [
+				{
+					"attribute": "('%s: %s',[#name,name_rus])"
+				}
+			]
+		},
+		"MarMap": {
+			"display": [
+				{
+					"attribute": "admNom"
+				}
+			]
+		},
+		"BookReg": {
+			"display": [
+				{
+					"attribute": "('%s: %s',[#name,spelNam])"
+				}
+			]
+		},
+		"AidNav": {
+			"display": [
+				{
+					"attribute": "('%s: %s',[nomRus,name_rus])"
+				}
+			]
+		},
+		"MIPARE": {
+			"display": [
+				{
+					"attribute": "('Боевая подготовка: %s',[name_rus])"
+				}
+			]
+		},
+		"CTNARE": {
+			"display": [
+				{
+					"attribute": "('Предупреждение: %s',[name_rus])"
+				}
+			]
+		},
+		"RESARE_nav": {
+			"display": [
+				{
+					"attribute": "('Ограничения: %s',[name_rus])"
+				}
+			]
+		},
+		"ACHARE": {
+			"display": [
+				{
+					"attribute": "('Якорная стоянка: %s',[name_rus])"
+				}
+			]
+		},
+		"RDOSTA": {
+			"display": [
+				{
+					"attribute": "('%s: %s',[#name,name_rus])"
+				}
+			]
+		},
+		"RTPBCN": {
+			"display": [
+				{
+					"attribute": "('%s: %s',[#name,name_rus])"
+				}
+			]
+		},
+		"RadLoc": {
+			"display": [
+				{
+					"attribute": "('%s: %s',[#name,nomRus])"
+				}
+			]
+		},
+		"RadNav": {
+			"display": [
+				{
+					"attribute": "('%s: %s',[#name,nomRus])"
+				}
+			]
+		},
+		"RadNavSt": {
+			"display": [
+				{
+					"attribute": "('%s: %s',[#name,nomRus])"
+				}
+			]
+		},
+		"RadNavChain": {
+			"display": [
+				{
+					"attribute": "('%s: %s',[#name,name_rus])"
+				}
+			]
+		},
+		"RadNavSys": {
+			"display": [
+				{
+					"attribute": "('%s: %s',[#name,nomRus])"
+				}
+			]
+		},
+		"RadNavBase": {
+			"display": [
+				{
+					"attribute": "('%s: частотный параметр %s',[#name,freqPar])"
+				}
+			]
+		},
+		"I_AlphObj": {
+			"display": [
+				{
+					"attribute": "('%s %s',[name_rus,txNomTerm])"
+				}
+			]
+		},
+		"I_ModNav": {
+			"display": [
+				{
+					"attribute": "('%s - %s', [admNom, #name])",
+					"where": "tree"
+				}
+			]
+		},
+		"I_ResAreDesc": {
+			"type": "tableRow"
+			"display": [
+				{
+					"attribute": "spelNam",
+					"where": "tree"
+				},
+				{
+					"headers": [
+						["Район", "Номер точки", "Координаты", "Номера карт", "Примечание"]
+					],
+					"values": ["nomRus", "poinNum", "txPlcm", "chartList", "('%s\n%s', [comment, objDesc])"],
+					"context": "I_RegimRegs",
+					"style": "ST_Military",
+					"condition": "CATREA=9"
+				},
+				{
+					"headers": [
+						["Район", "Номер точки", "Координаты", "Номера карт", "Примечание"]
+					],
+					"values": ["('%s\n%s', [nomRus, spelNam])", "poinNum", "txPlcm", "chartList", "comment"],
+					"context": "I_RegimRegs",
+					"style": "ST_MinesDanger",
+					"condition": "CATREA=14"
+				},
+				{
+					"headers": [
+						["Порт", "Страна", "Координаты", "Номер карты", "Ширина тер. вод (мили), рек. подход"]
+					],
+					"values": ["spelNam", "objDesc", "txPlcm", "chartList", "comment"],
+					"context": "I_RegimRegs",
+					"style": "ST_EnterTerr",
+					"condition": "CATREA=24"
+				},
+				{
+					"headers": [
+						["Порт", "Страна", "Координаты", "Номера карт"]
+					],
+					"values": ["spelNam", "objDesc", "txPlcm", "chartList"],
+					"context": "I_RegimRegs",
+					"style": "ST_EnterPort",
+					"condition": "CATREA=30"
+				},
+				{
+					"headers": [
+						["Положение", "Координаты", "Радиус", "От каких ветров защищено"]
+					],
+					"values": ["spelNam", "txPlcm", "objDesc", "comment"],
+					"context": "I_RegimRegs",
+					"style": "ST_StormShelter",
+					"condition": "CATREA=19"
+				}, 
+				{
+					"headers": [
+						["Номер района", "Номера точек", "Координаты точек", "Примечание (от каких ветров защищено, адм. номер НМК"]
+					],
+					"values": ["spelNam", "poinNum", "txPlcm", "chartList"],
+					"context": "I_RegimRegs",
+					"style": "ST_Storming",
+					"condition": "CATREA=18"
+				},
+				{
+					"headers": [
+						["Номер зоны", "Номер точки", "Координаты точек", "Примечание"]
+					],
+					"values": ["spelNam", "poinNum", "txPlcm", "comment"],
+					"context": "I_RegimRegs",
+					"style": "ST_NoFly",
+					"condition": "CATREA=5"
+				}
+			]
+		},
+		"I_FWDesc": {
+			"display": [
+				{
+					"attribute": "spelNam",
+					"where": "tree"
+				}
+			]
+		},
+		"I_SubSecIt": {
+			"display": [
+				{
+					"attribute": "spelNam",
+					"where": "tree"
+				}
+			]
+		},
+		"I_SubSecDs": {
+			"display": [
+				{
+					"attribute": "spelNam",
+					"where": "tree"
+				}
+			]
+		},
+		"I_Sect": {
+			"display": [
+				{
+					"attribute": "spelNam",
+					"where": "tree"
+				}
+			]
+		},
+		"I_SubSec": {
+			"display": [
+				{
+					"attribute": "spelNam",
+					"where": "tree"
+				}
+			]
+		},
+		"I_RadAID": {
+			"display": [
+				{
+					"attribute": "('%s - %s', [admNom, #name])",
+					"where": "tree"
+				}
+			]
+		},
+		"I_3001PRPS": {
+			"display": [
+				{
+					"attribute": "spelNam",
+					"where": "tree"
+				}
+			]
+		},
+		"I_3001_2KKS": {
+			"display": [
+				{
+					"attribute": "spelNam",
+					"where": "tree"
+				}
+			]
+		},
+		"I_3001_2RLM": {
+			"display": [
+				{
+					"attribute": "spelNam",
+					"where": "tree"
+				}
+			]
+		},
+		"I_3001_2RM": {
+			"display": [
+				{
+					"attribute": "spelNam",
+					"where": "tree"
+				}
+			]
+		},
+		"I_3001_2RPS": {
+			"display": [
+				{
+					"attribute": "spelNam",
+					"where": "tree"
+				}
+			]
+		},
+		"I_3002RTR": {
+			"display": [
+				{
+					"attribute": "spelNam",
+					"where": "tree"
+				}
+			]
+		},
+		"I_Pilot": {
+			"display": [
+				{
+					"attribute": "('%s - %s', [admNom, #name])",
+					"where": "tree"
+				}
+			]
+		},
+		"I_LitSig": {
+			"display": [
+				{
+					"attribute": "('%s - %s', [admNom, #name])",
+					"where": "tree"
+				}
+			]
+		},
+		"I_Catalog": {
+			"display": [
+				{
+					"attribute": "('%s - %s', [admNom, #name])",
+					"where": "tree"
+				}
+			]
+		},
+		"I_Preface": {
+			"display": [
+				{
+					"context": "I_Catalog",
+					"style": "ST_HeaderIBU14",
+					"attribute": "#name",
+					"where": "everywhere"
+				}
+			]
+		},
+		"I_ChaNumPoi": {
+			"display": [
+				{
+					"style": "ST_HeaderBU14",
+					"attribute": "#name",
+					"where": "everywhere"
+				}
+			]
+		},
+		"I_BooNumPoi": {
+			"display": [
+				{
+					"style": "ST_HeaderBU14",
+					"attribute": "#name",
+					"where": "everywhere"
+				}
+			]
+		},
+		"I_NumPoiLine": {
+			"type": "tableRow",
+			"display": [
+				{
+					"style": "ST_NumPoiLine",
+					"headers": [
+						["Номер", "Издание", "Стр.", "Цена", "Примечание"]
+					]
+				}
+			]
+		},
+		"I_Number": {
+			"display": [
+				{
+					"context": "I_NumPoiLine",
+					"style": "ST_FieldCenter",
+					"attribute": "admNom"
+				},
+				{
+					"context": "I_ChaTab/I_ChartDesc",
+					"style": "ST_FieldCenterB9",
+					"attribute": "admNom"
+				},
+				{
+					"context": "I_BooTab/I_BookDesc",
+					"style": "ST_FieldCenterB9",
+					"attribute": "admNom"
+				},
+				{
+					"context": "I_NumMapLine",
+					"style": "ST_FieldCenterBold",
+					"attribute": "admNom"
+				},
+				{
+					"context": "I_NumBooLine",
+					"style": "ST_FieldCenterBold",
+					"attribute": "admNom"
+				},
+				{
+					"context": "I_NuLine",
+					"style": "ST_FieldCenterBold",
+					"attribute": "admNom"
+				},
+				{
+					"context": "I_MapLine",
+					"style": "ST_FieldCenterBold",
+					"attribute": "admNom"
+				}
+			]
+		},
+		"I_PublDate": {
+			"display": [
+				{
+					"context": "I_NumPoiLine",
+					"style": "ST_FieldCenter",
+					"attribute": "text_",
+					"dateTimeFormat": "dd-mm-yyyy"
+				},
+				{
+					"context": "I_NumMapLine",
+					"style": "ST_FieldCenter",
+					"attribute": "text_"
+				},
+				{
+					"context": "I_NumBooLine",
+					"style": "ST_FieldCenter",
+					"attribute": "text_"
+				},
+				{
+					"context": "I_NuLine",
+					"style": "ST_FieldCenter",
+					"attribute": "text_"
+				}
+			]
+		},
+		"I_PageNum": {
+			"display": [
+				{
+					"context": "I_NumPoiLine",
+					"style": "ST_FieldCenter",
+					"attribute": "text_"
+				},
+				{
+					"context": "I_NumLine",
+					"style": "ST_FieldCenter",
+					"attribute": "text_"
+				}
+			]
+		},
+		"I_CatPrice": {
+			"display": [
+				{
+					"context": "I_NumPoiLine",
+					"style": "ST_FieldCenter",
+					"attribute": "text_"
+				},
+				{
+					"context": "I_NumMapLine",
+					"style": "ST_FieldCenter",
+					"attribute": "text_"
+				},
+				{
+					"context": "I_NumBooLine",
+					"style": "ST_FieldCenter",
+					"attribute": "text_"
+				},
+				{
+					"context": "I_NuLine",
+					"style": "ST_FieldCenter",
+					"attribute": "text_"
+				}
+			]
+		},
+		"I_Charts": {
+			"display": [
+				{
+					"style": "ST_HeaderB50",
+					"attribute": "#name"
+				}
+			]
+		},
+		"I_Books": {
+			"display": [
+				{
+					"style": "ST_HeaderB50",
+					"attribute": "#name"
+				}
+			]
+		},
+		"I_InSheets": {
+			"display": [
+				{
+					"attribute": "('Сборный лист сборных листов карт')",
+					"style": "ST_SpecialHeaderB19",
+					"where": "everywhere"
+				}
+			]
+		},
+		"I_Unit_1": {
+			"display": [
+				{
+					"attribute": "#name",
+					"style": "ST_HeaderB12"
+				}
+			]
+		},
+		"I_Unit_2": {
+			"display": [
+				{
+					"attribute": "#name",
+					"style": "ST_HeaderB11"
+				}
+			]
+		},
+		"I_NavCha": {
+			"display": [
+				{
+					"attribute": "#name",
+					"style": "ST_HeaderBU19"
+				},
+				{
+					"attribute": "('Общенавигационные карты')",
+					"style": "ST_HeaderBU18"
+				}
+			]
+		},
+		"I_InfCha": {
+			"display": [
+				{
+					"attribute": "('Морские вспомогательные и справочные карты')",
+					"style": "ST_HeaderBU19",
+					"where": "everywhere"
+				}
+			]
+		},
+		"I_KindCha": {
+			"display": [
+				{
+					"attribute": "spelNam",
+					"style": "ST_HeaderIBU10",
+					"where": "everywhere"
+				}
+			]
+		},
+		"I_KindBook": {
+			"display": [
+				{
+					"attribute": "spelNam",
+					"style": "ST_HeaderIBU10",
+					"where": "everywhere"
+				}
+			]
+		},
+		"I_ChartDesc": {
+			"type": "tableRow",
+			"display": [
+				{
+					"context": "I_ChaTab",
+					"style": "ST_ChartDesc",
+					"headers": [
+						["Номер", "Название", "Масштаб"]
+					]
+				},
+				{
+					"where": "tree",
+					"attribute": "spelNam"
+				},
+				{
+					"context": "I_ChartDesc",
+					"style": "ST_ChartDesc"
+				}
+			]
+		},
+		"I_BookDesc": {
+			"type": "tableRow",
+			"display": [
+				{
+					"context": "I_BooTab",
+					"style": "ST_BookDesc",
+					"headers": [
+						["Номер", "Название"]
+					]
+				},
+				{
+					"where": "tree",
+					"attribute": "spelNam"
+				}
+			]
+		},
+		"I_ChBoNam": {
+			"display": [
+				{
+					"context": "I_ChaTab/I_ChartDesc",
+					"attribute": "text_",
+					"style": "ST_Field"
+				},
+				{
+					"context": "I_BooTab/I_BookDesc",
+					"attribute": "text_",
+					"style": "ST_Field"
+				},
+				{
+					"context": "I_ChartDesc/I_ChartDesc",
+					"attribute": "text_",
+					"style": "ST_FieldLeftIndent"
+				},
+				{
+					"context": "I_MapLine",
+					"attribute": "text_",
+					"style": "ST_FieldLeftIndent"
+				}
+			]
+		},
+		"I_DenScale": {
+			"display": [
+				{
+					"context": "I_ChartDesc",
+					"attribute": "('1 : %s', [text_])"
+					"style": "ST_FieldCenter"
+				},
+				{
+					"context": "I_MapLine",
+					"attribute": "text_"
+					"style": "ST_FieldCenter"
+				}
+			]
+		},
+		"I_AnchorTab": {
+			"display": [
+				{
+					"attribute": "#name",
+					"style": "ST_HeaderB12"
+				}
+			]
+		},
+		"I_AnchorPoint": {
+			"type": "tableRow",
+			"display": [
+				{
+					"style": "ST_AnchorPoint",
+					"headers": [
+						["Номер района", "Положение", "Координаты", "Радиус окружности района, мили", "Глубина, м миним, макс", "Характер грунта", "Прибрежное гос-во, тер. воды, мили", "Удаление центра от тер. вод, мили", "Номера карт", "Примечание"],
+						["1", "2", "3", "4", "5", "6", "7", "8", "9", "10"]
+					],
+					"values": ["number", "txPlcm", "text_", "txCovRange", "txDepths", "climCond", "natioCit", "length", "chartList", "notePar"]
+				},
+				{
+					"attribute": "number",
+					"where": "tree"
+				}
+			]
+		},
+		"I_SafeStormPlace": {
+			"type": "tableRow",
+			"display": [
+				{
+					"style": "ST_SafeStormPlace",
+					"headers": [
+						["Положение", "Координаты", "Радиус", "От каких ветров защищено"],
+						["1", "2", "3", "4"]
+					],
+					"values": ["txPlcm", "text_", "txCovRange", "notePar"]
+				},
+				{
+					"attribute": "txPlcm",
+					"where": "tree"
+				}
+			]
+		},
+		"I_MineSit": {
+			"display": [
+				{
+					"attribute": "spelNam",
+					"style": "ST_HeaderBU12"
+				}
+			]
+		},
+		"I_RegimComm": {
+			"display": [
+				{
+					"attribute": "spelNam",
+					"style": "ST_HeaderBU12"
+				}
+			]
+		},
+		"I_NoteMar": {
+			"display": [
+				{
+					"attribute": "#name",
+					"style": "ST_HeaderB10",
+					"where": "everywhere"
+				},
+				{
+					"attribute": "text_",
+					"style": "ST_Parag"
+				}
+			]
+		},
+		"I_CorrList": {
+			"display": [
+				{
+					"attribute": "#name",
+					"style": "ST_HeaderBU10"
+				}
+			]
+		},
+		"I_ChartSec": {
+			"display": [
+				{
+					"attribute": "('Карты')",
+					"style": "ST_HeaderBU10",
+					"context": "I_CorrList",
+					"where": "everywhere"
+				}
+			]
+		},
+		"I_ChartSecStr": {
+			"type": "tableRow",
+			"display": [
+				{
+					"headers": [
+						["Номер", "Извещения мореплавателям"]
+					],
+					"style": "ST_NumStr"
+				}
+			]
+		},
+		"I_ChartNum": {
+			"display": [
+				{
+					"attribute": "admNom",
+					"style": "ST_FieldCenter",
+					"context": "I_ChartSecStr"
+				}
+			]
+		},
+		"I_NMList": {
+			"display": [
+				{
+					"attribute": "text_",
+					"style": "ST_FieldCenter",
+					"context": "I_ChartSecStr"
+				},
+				{
+					"attribute": "text_",
+					"style": "ST_FieldCenter",
+					"context": "I_BookSecStr"
+				}
+			]
+		},
+		"I_BookSec": {
+			"display": [
+				{
+					"attribute": "('Книги')",
+					"style": "ST_HeaderBU10",
+					"context": "I_CorrList",
+					"where": "everywhere"
+				}
+			]
+		},
+		"I_BookSecStr": {
+			"type": "tableRow",
+			"display": [
+				{
+					"headers": [
+						["Номер, год издания", "Извещения мореплавателям"]
+					],
+					"style": "ST_NumStr"
+				}
+			]
+		},
+		"I_BookNum": {
+			"display": [
+				{
+					"attribute": "text_",
+					"style": "ST_FieldCenter",
+					"context": "I_BookSecStr"
+				}
+			]
+		},
+		"I_SeqNM": {
+			"display": [
+				{
+					"attribute": "#name",
+					"style": "ST_HeaderBU10"
+				}
+			]
+		},
+		"I_ReleaPartI": {
+			"display": [
+				{
+					"attribute": "('Отдел I')",
+					"style": "ST_HeaderIU10"
+				},
+				{
+					"attribute": "('Общая информация')",
+					"style": "ST_HeaderBU10"
+				}
+			]
+		},
+		"I_NM1": {
+			"display": [
+				{
+					"attribute": "('%s\t%s', [notiNum, header])",
+					"style": "ST_ParagBold"
+				}
+			]
+		},
+		"I_Item1": {
+			"display": [
+				{
+					"attribute": "content",
+					"style": "ST_Parag"
+				},
+				{
+					"attribute": "origin",
+					"style": "ST_ParagRight"
+				}
+			]
+		},
+		"I_ReleaPartII": {
+			"display": [
+				{
+					"attribute": "('Отдел II')",
+					"style": "ST_HeaderIU10"
+				},
+				{
+					"attribute": "('Корректура карт')",
+					"style": "ST_HeaderBU10"
+				}
+			]
+		},
+		"I_RegNM": {
+			"display": [
+				{
+					"attribute": "regionName",
+					"style": "ST_HeaderB10"
+				}
+			]
+		},
+		"I_NM2": {
+			"display": [
+				{
+					"attribute": "('%s\t%s', [notiNum, header])",
+					"style": "ST_ParagBold"
+				}
+			]
+		},
+		"I_Item2": {
+			"display": [
+				{
+					"attribute": "('%s\t%s.\t%s', [cmdWord, itemNum, content])",
+					"style": "ST_Parag"
+				}
+			]
+		},
+		"I_ReleaPartIII": {
+			"display": [
+				{
+					"attribute": "('Отдел III')",
+					"style": "ST_HeaderIU10"
+				},
+				{
+					"attribute": "('Корректура книг')",
+					"style": "ST_HeaderBU10"
+				}
+			]
+		},
+		"I_PNM3Loci": {
+			"display": [
+				{
+					"attribute": "('Лоции')",
+					"style": "ST_HeaderBU10"
+				}
+			]
+		},
+		"I_NM3_Locia": {
+			"display": [
+				{
+					"attribute": "('%s\t%s', [notiNum, header])",
+					"style": "ST_ParagBold"
+				}
+			]
+		},
+		"I_Item3_Loci": {
+			"display": [
+				{
+					"attribute": "('%s. Стр. %s. Строка %s', [itemNum, pageNum, lineNum])",
+					"style": "ST_ParagBold"
+				},
+				{
+					"attribute": "content",
+					"style": "ST_Parag"
+				},
+				{
+					"attribute": "origin",
+					"style": "ST_Parag"
+				}
+			]
+		},
+		"I_PNM3LitSig": {
+			"display": [
+				{
+					"attribute": "('Описание огней и знаков')",
+					"style": "ST_HeaderBU10"
+				}
+			]
+		},
+		"I_NM3_LitSig": {
+			"display": [
+				{
+					"attribute": "('%s\t%s', [notiNum, header])",
+					"style": "ST_ParagBold"
+				}
+			]
+		},
+		"I_PNM3RadNav": {
+			"display": [
+				{
+					"attribute": "('Описания РТСНО и расписания передач навигационных предупреждений и гидрометеорологических сообщений')",
+					"style": "ST_HeaderBU10"
+				}
+			]
+		},
+		"I_NM3_RadNav": {
+			"display": [
+				{
+					"attribute": "('%s\t%s', [notiNum, header])",
+					"style": "ST_ParagBold"
+				}
+			]
+		},
+		"I_Item3_RadNav": {
+			"display": [
+				{
+					"attribute": "itemNum",
+					"where": "tree"
+				}
+			]
+		},
+		"I_PNM3Any": {
+			"display": [
+				{
+					"attribute": "('Прочие книги')",
+					"style": "ST_HeaderBU10"
+				}
+			]
+		},
+		"I_ReleaPartIV": {
+			"display": [
+				{
+					"attribute": "('Отдел IV')",
+					"style": "ST_HeaderIU10"
+				},
+				{
+					"attribute": "('Корректура каталогов')",
+					"style": "ST_HeaderBU10"
+				}
+			]
+		},
+		"I_NM4Num": {
+			"display": [
+				{
+					"attribute": "('%s\t%s', [notiNum, header])",
+					"style": "ST_ParagBold"
+				}
+			]
+		},
+		"I_PNM4NumMap": {
+			"display": [
+				{
+					"attribute": "('Карты')",
+					"style": "ST_HeaderBU10"
+				}
+			]
+		},
+		"I_Item4_Map": {
+			"display": [
+				{
+					"attribute": "itemNum",
+					"where": "tree"
+				}
+			]
+		},
+		"I_NumMapLine": {
+			"type": "tableRow",
+			"display": [
+				{
+					"headers": [
+						["Стр. кат.", "Вид изд. (кор.)", "Номер", "Издание", "Год", "Цена", "Часть", "Примечание"]
+					],
+					"style": "ST_NumLine"
+				}
+			]
+		},
+		"I_PagCat": {
+			"display": [
+				{
+					"context": "I_NumMapLine"
+					"attribute": "text_",
+					"style": "ST_FieldCenter"
+				},
+				{
+					"context": "I_NumBooLine"
+					"attribute": "text_",
+					"style": "ST_FieldCenter"
+				},
+				{
+					"context": "I_NuLine"
+					"attribute": "text_",
+					"style": "ST_FieldCenter"
+				},
+				{
+					"context": "I_MapLine"
+					"attribute": "text_",
+					"style": "ST_FieldCenter"
+				}
+			]
+		},
+		"I_EditKind": {
+			"display": [
+				{
+					"context": "I_NumMapLine"
+					"attribute": "text_",
+					"style": "ST_FieldCenter"
+				},
+				{
+					"context": "I_NumBooLine"
+					"attribute": "text_",
+					"style": "ST_FieldCenter"
+				},
+				{
+					"context": "I_NuLine"
+					"attribute": "text_",
+					"style": "ST_FieldCenter"
+				},
+				{
+					"context": "I_MapLine"
+					"attribute": "text_",
+					"style": "ST_FieldCenter"
+				}
+			]
+		},
+		"I_Year": {
+			"display": [
+				{
+					"context": "I_NumMapLine"
+					"attribute": "text_",
+					"style": "ST_FieldCenter"
+				}
+			]
+		},
+		"I_PartCat": {
+			"display": [
+				{
+					"context": "I_NumMapLine"
+					"attribute": "text_",
+					"style": "ST_FieldCenter"
+				},
+				{
+					"context": "I_NumBooLine"
+					"attribute": "text_",
+					"style": "ST_FieldCenter"
+				}
+			]
+		},
+		"I_PNM4NumBoo": {
+			"display": [
+				{
+					"attribute": "('Книги')",
+					"style": "ST_HeaderBU10"
+				}
+			]
+		},
+		"I_Item4_Book": {
+			"display": [
+				{
+					"attribute": "itemNum",
+					"where": "tree"
+				}
+			]
+		},
+		"I_NumBooLine": {
+			"type": "tableRow",
+			"display": [
+				{
+					"headers": [
+						["Стр. кат.", "Вид изд. (кор.)", "Номер", "Издание", "Год", "Цена", "Часть", "Примечание"]
+					],
+					"style": "ST_NumLine"
+				}
+			]
+		},
+		"I_NM4Cat": {
+			"display": [
+				{
+					"attribute": "('%s\t%s', [notiNum, header])",
+					"style": "ST_ParagBold"
+				}
+			]
+		},
+		"I_PNM4NuM": {
+			"display": [
+				{
+					"attribute": "('Номерной указатель карт')",
+					"style": "ST_HeaderBU10"
+				}
+			]
+		},
+		"I_NuLine": {
+			"type": "tableRow",
+			"display": [
+				{
+					"headers": [
+						["Стр. кат.", "Вид изд. (кор.)", "Номер", "Издание", "Стр.", "Цена", "Примечание"]
+					],
+					"style": "ST_NuLine"
+				}
+			]
+		},
+		"I_PNM4NuB": {
+			"display": [
+				{
+					"attribute": "('Номерной указатель книг')",
+					"style": "ST_HeaderBU10"
+				}
+			]
+		},
+		"I_PNM4Map": {
+			"display": [
+				{
+					"attribute": "('Карты')",
+					"style": "ST_HeaderBU10"
+				}
+			]
+		},
+		"I_MapLine": {
+			"type": "tableRow",
+			"display": [
+				{
+					"headers": [
+						["Стр. кат.", "Вид изд. (кор.)", "Номер", "Название", "Масштаб\n1 :"]
+					],
+					"style": "ST_MapLine"
+				}
+			]
+		}
+	},
+	"GeoConnections": {
+		"I_Catalog": [
+			{
+				"info": "I_ChartDesc",
+				"geo": "MarMap",
+				"association": "GeObjs_I_Parag"
+			},
+			{
+				"info": "I_BookDesc",
+				"geo": "BookReg",
+				"association": "GeObjs_I_Parag"
+			}
+		],
+		"I_LitSig": [
+			{
+				"info": "I_AIDMain",
+				"geo": "AidNav",
+				"association": "AN_desc_LitSig"
+			}
+		],
+		"I_ModNav": [
+			{
+				"info": "I_Parag",
+				"geo": "*",
+				"association": "GeObjs_I_Parag"
+			},
+			{
+				"info": "*",
+				"geo": "*",
+				"association": "areDesc"
+			}
+		],
+		"I_Pilot": [
+			{
+				"info": "I_Parag",
+				"geo": "*",
+				"association": "GeObjs_I_Parag"
+			}
+		],
+		"I_RadAID": [
+			{
+				"info": "I_LOL_Light",
+				"geo": "RTPBCN",
+				"association": "RTBCN_Inf"
+			},
+			{
+				"info": "I_RLSMain",
+				"geo": "RadLoc",
+				"association": "RadLoc_I_RLSMain"
+			},
+			{
+				"info": "I_RTRSMain",
+				"geo": "RadNav",
+				"association": "RadNav_I_RTRSMain"
+			},
+			{
+				"info": "I_RNSMain",
+				"geo": "RadNav",
+				"association": "RadNav_I_RNSMain"
+			},
+			{
+				"info": "I_RSLead",
+				"geo": "RadNavSt",
+				"association": "RadNavSt_I_RSLead"
+			},
+			{
+				"info": "I_RSSlave",
+				"geo": "RadNavSt",
+				"association": "RadNavSt_I_RSSlave"
+			},
+			{
+				"info": "I_3001_2RTChain",
+				"geo": "RadNavChain",
+				"association": "tabChain"
+			},
+			{
+				"info": "I_3003RTChain",
+				"geo": "RadNavChain",
+				"association": "tabChain"
+			},
+			{
+				"info": "I_KKSSMain",
+				"geo": "RadNavSys",
+				"association": "RadNavSys_I_KKSSMain"
+			},
+			{
+				"info": "I_RSBase",
+				"geo": "RadNavBase",
+				"association": "RadNavBase_I_RSBase"
+			}
+		]
+	},
+	"Maps": {
+		"I_Catalog": {
+			"scaleDenom": 50000
+		},
+		"I_LitSig": {
+			"scaleDenom": 50000
+		},
+		"I_ModNav": {
+			"scaleDenom": 800000
+		},
+		"I_Pilot": {
+			"scaleDenom": 50000
+		},
+		"I_RadAID": {
+			"scaleDenom": 20000000
+		}
+	},
+	"CoordObjects": [
+		"BordLine",
+		"IntBord",
+		"PortAquaBord",
+		"PortTerrBord",
+		"SetLinAqua",
+		"SetLinTerr",
+		"CoorLine",
+		"CoorPoint",
+		"CorInfObj",
+		"Geom",
+		"PointSet",
+		"PtsSeg",
+		"CoastLine",
+		"ConsLine"
+	]
+}

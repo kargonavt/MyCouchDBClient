@@ -1,0 +1,9 @@
+{
+  "_id": "_design/geo",
+  "views": {
+    "view-layer": {
+      "map": "function (doc) { \r\n\temit(doc.properties.code,  null);\r\n}",
+      "reduce": "_count"
+    }
+  }
+}

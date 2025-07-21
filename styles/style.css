@@ -1,0 +1,235 @@
+.centered {
+	text-align: center
+}
+.spaced {
+	letter-spacing: 0.2em
+}
+.ST_Header {
+	font-family: "Times New Roman";
+	text-align: center;
+	font-size: 10pt;
+	margin: 5pt 0
+}
+.ST_HeaderB8 {
+	font-family: "Times New Roman";
+	font-weight: bold;
+	text-align: center;
+	font-size: 8pt;
+	margin: 0
+}
+.ST_HeaderI8 {
+	font-family: "Times New Roman";
+	font-style: italic;
+	text-align: center;
+	font-size: 8pt;
+	margin: 0
+}
+.ST_HeaderB10 {
+	font-family: "Times New Roman";
+	text-align: center;
+	font-weight: bold;
+	font-size: 10pt;
+	margin: 5pt 0
+}
+.ST_HeaderBU10 {
+	font-family: "Times New Roman";
+	font-weight: bold;
+	text-align: center;
+	font-size: 10pt;
+	text-transform: uppercase;
+	margin: 0
+}
+.ST_HeaderIU10 {
+	font-family: "Times New Roman";
+	font-style: italic;
+	text-align: center;
+	font-size: 10pt;
+	text-transform: uppercase;
+	margin: 0
+}
+.ST_HeaderIBU10 {
+	font-family: "Times New Roman";
+	font-weight: bold;
+	font-style: italic;
+	text-align: center;
+	font-size: 10pt;
+	text-transform: uppercase;
+	margin: 0
+}
+.ST_HeaderB11 {
+	font-family: "Times New Roman";
+	font-weight: bold;
+	text-align: center;
+	font-size: 11pt;
+	margin: 0
+}
+.ST_HeaderB12 {
+	font-family: "Times New Roman";
+	font-weight: bold;
+	text-align: center;
+	font-size: 12pt;
+	margin: 0
+}
+.ST_HeaderBU12 {
+	font-family: "Times New Roman";
+	font-weight: bold;
+	text-align: center;
+	font-size: 12pt;
+	text-transform: uppercase;
+	margin: 0
+}
+.ST_HeaderBU14 {
+	font-family: "Times New Roman";
+	font-weight: bold;
+	text-align: center;
+	font-size: 14pt;
+	text-transform: uppercase;
+	margin: 0
+}
+.ST_HeaderIBU14 {
+	font-family: "Times New Roman";
+	font-weight: bold;
+	font-style: italic;
+	text-align: center;
+	font-size: 14pt;
+	text-transform: uppercase;
+	margin: 0
+}
+.ST_HeaderB16 {
+	font-family: "Times New Roman";
+	font-weight: bold;
+	text-align: center;
+	font-size: 16pt;
+	margin: 0
+}
+.ST_HeaderBU18 {
+	font-family: "Times New Roman";
+	text-transform: uppercase;
+	font-weight: bold;
+	text-align: center;
+	font-size: 18pt;
+	margin: 0
+}
+.ST_HeaderBU19 {
+	font-family: "Times New Roman";
+	text-transform: uppercase;
+	font-weight: bold;
+	text-align: center;
+	font-size: 19pt;
+	margin: 0
+}
+.ST_SpecialHeaderB19 {
+	font-family: "Impact";
+	text-transform: uppercase;
+	font-weight: bold;
+	text-align: center;
+	font-size: 19pt;
+	margin: 0
+}
+.ST_HeaderB27 {
+	font-family: "Times New Roman";
+	font-weight: bold;
+	text-align: center;
+	font-size: 27pt;
+	margin: 0
+}
+.ST_HeaderU27 {
+	font-family: "Times New Roman";
+	font-weight: bold;
+	text-align: center;
+	font-size: 27pt;
+	text-transform: uppercase;
+	margin: 0
+}
+.ST_HeaderB50 {
+	font-family: "Times New Roman";
+	font-weight: bold;
+	text-align: center;
+	font-size: 50pt;
+	margin: 0
+}
+.ST_Parag {
+	font-family: "Times New Roman";
+	font-size: 10pt;
+	text-indent: 20pt;
+	margin: 0
+}
+.ST_ParagRight {
+	font-family: "Times New Roman";
+	font-size: 10pt;
+	text-align: right;
+	margin: 0
+}
+.ST_Parag8 {
+	font-family: "Times New Roman";
+	font-size: 8pt;
+	text-indent: 20pt;
+	margin: 0
+}
+.ST_Parag11 {
+	font-family: "Times New Roman";
+	font-size: 11pt;
+	text-indent: 20pt;
+	margin: 0
+}
+.ST_ParagBold {
+	font-weight: bold;
+	font-family: "Times New Roman";
+	font-size: 10pt;
+	text-indent: 20pt;
+	margin: 0
+}
+.ST_TitulBackParag {
+	font-family: "Times New Roman";
+	font-size: 10pt;
+	text-indent: 20pt;
+	margin: 0 90pt 0 90pt
+}
+.ST_RegKKSTable {
+	font-family: "Times New Roman";
+	font-size: 10pt;
+	margin: 0
+}
+.ST_Field {
+	font-family: "Times New Roman";
+	font-size: 10pt;
+	margin: 0
+}
+.ST_FieldCenter {
+	text-align: center;
+	font-family: "Times New Roman";
+	font-size: 10pt;
+	margin: 0
+}
+.ST_FieldCenterBold {
+	font-weight: bold;
+	text-align: center;
+	font-family: "Times New Roman";
+	font-size: 10pt;
+	margin: 0
+}
+.ST_FieldCenterItalic {
+	font-style: italic;
+	text-align: center;
+	font-family: "Times New Roman";
+	font-size: 10pt;
+	margin: 0
+}
+.ST_FieldCenterB9 {
+	font-weight: bold;
+	text-align: center;
+	font-family: "Times New Roman";
+	font-size: 9pt;
+	margin: 0
+}
+.ST_FieldLeftIndent {
+	text-indent: 10pt;
+	font-family: "Times New Roman";
+	font-size: 10pt;
+	margin: 0
+}
+.ST_Illus {
+	display: block;
+	margin: 5pt auto;
+	width: 500px
+}

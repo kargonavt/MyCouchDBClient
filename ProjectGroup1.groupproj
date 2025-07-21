@@ -1,0 +1,36 @@
+﻿<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+    <PropertyGroup>
+        <ProjectGuid>{FE68A8A1-C4B5-4ADE-8275-67C13850E616}</ProjectGuid>
+    </PropertyGroup>
+    <ItemGroup>
+        <Projects Include="MyCouchDBClient.dproj">
+            <Dependencies/>
+        </Projects>
+    </ItemGroup>
+    <ProjectExtensions>
+        <Borland.Personality>Default.Personality.12</Borland.Personality>
+        <Borland.ProjectType/>
+        <BorlandProject>
+            <Default.Personality/>
+        </BorlandProject>
+    </ProjectExtensions>
+    <Target Name="MyCouchDBClient">
+        <MSBuild Projects="MyCouchDBClient.dproj"/>
+    </Target>
+    <Target Name="MyCouchDBClient:Clean">
+        <MSBuild Projects="MyCouchDBClient.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="MyCouchDBClient:Make">
+        <MSBuild Projects="MyCouchDBClient.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="Build">
+        <CallTarget Targets="MyCouchDBClient"/>
+    </Target>
+    <Target Name="Clean">
+        <CallTarget Targets="MyCouchDBClient:Clean"/>
+    </Target>
+    <Target Name="Make">
+        <CallTarget Targets="MyCouchDBClient:Make"/>
+    </Target>
+    <Import Project="$(BDS)\Bin\CodeGear.Group.Targets" Condition="Exists('$(BDS)\Bin\CodeGear.Group.Targets')"/>
+</Project>

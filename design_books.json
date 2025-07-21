@@ -1,0 +1,15 @@
+{
+  "_id": "_design/books",
+  "views": {
+    "view-books": {
+      "map": "function (doc) { \r\n    if ((doc.code == 'I_Catalog') || (doc.code == 'I_MapBooNumPoi') || (doc.code == 'I_OceMor') || (doc.code == 'I_GuiProd') || (doc.code == 'I_FaxSched') || \r\n\t\t\t(doc.code == 'I_IceMan') || (doc.code == 'I_LitSig') || (doc.code == 'I_ModNav') || (doc.code == 'I_Pilot') || (doc.code == 'I_PortMan') || \r\n\t\t\t(doc.code == 'I_RadAID') || (doc.code == 'I_RulNav') || (doc.code == 'I_Sched') || (doc.code == 'I_AccurAtl') || (doc.code == 'I_OceanWays') || (doc.code == 'I_RadioTabs') ||\r\n\t\t\t(doc.code == 'I_ReleasNM')) { \r\n\t\temit(doc.code,  null);\r\n    } \r\n}"
+    },
+    "view-alpha": {
+      "map": "function (doc) { \r\n    if (doc.code == 'I_AlphObj') {\r\n\t\temit(doc._id,  null);\r\n    } \r\n}"
+    },
+    "view-children": {
+      "map": "function (doc) { \r\n    if (doc.my_owner) { \r\n\t\temit([doc.my_owner, doc.my_seqNumber], null);\r\n    } \r\n}",
+      "reduce": "_count"
+    }
+  }
+}
