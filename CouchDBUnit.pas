@@ -20,7 +20,7 @@ type
     function IsOK: Boolean;
     function AddDocument(sID, sPrefix: string; jsObject: TJSONObject): Boolean;
     function AddBookDocuments(objType: TObjType; jsDocs: TJSONObject): Boolean;
-    function AddBookDocumentsDebug(objType: TObjType; jsDocs: TJSONObject): Boolean;
+    function AddBookDocumentsDebug(objType: TObjType; jsDocs: TJSONObject; fsLog: TFileStream = nil): Boolean;
     function AddGeoObject(sID: string; jsObject: TJSONObject): Boolean;
     function GetBooks: Boolean;
     function GetChildren(sID: string; bCount: Boolean = False): Boolean;
@@ -367,7 +367,7 @@ begin
   end;
 end;
 
-function TCouchDB.AddBookDocumentsDebug(objType: TObjType; jsDocs: TJSONObject): Boolean;
+function TCouchDB.AddBookDocumentsDebug(objType: TObjType; jsDocs: TJSONObject; fsLog: TFileStream = nil): Boolean;
 var
   sContent, sRequest, sDBName: string;
   HTTP: THTTPSend;
@@ -411,14 +411,16 @@ begin
       HTTP.MimeType := 'application/json';
       Result := HTTP.HTTPMethod('PUT', sRequest);
       m_nResultCode := HTTP.ResultCode;
-      if not Result then begin
-        m_sResultString := Format('Сервер не ответил на PUT-запрос %s', [sRequest]);
-        Exit;
-      end;
-      if m_nResultCode <> 201 then begin
-        m_sResultString := Format('При выполнении PUT-запроса %s возникла ошибка %s', [sRequest, HTTP.ResultString]);
-        Result := False;
-        Exit;
+      if not Result or (m_nResultCode <> 201) then begin
+        if not Result then
+          m_sResultString := Format('Сервер не ответил на PUT-запрос %s', [sRequest])
+        else if m_nResultCode <> 201 then begin
+          m_sResultString := Format('При выполнении PUT-запроса %s возникла ошибка %s', [sRequest, HTTP.ResultString]);
+          Result := False;
+        end;
+        if fsLog = nil then
+          Exit;
+        fsLog.Write(m_sResultString, m_sResultString.Length);
       end;
     end;
   finally

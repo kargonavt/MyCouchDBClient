@@ -928,8 +928,10 @@ begin
     end;
 ////////////////////////////////////////////////////////////////
     memoContent.Clear;
-    sContent := jsDocument.ToJSON;
-    memoContent.Lines.Add(UTF8ToString(sContent));
+//    sContent := jsDocument.ToJSON;
+//    memoContent.Lines.Add(UTF8ToString(sContent));
+    sContent := jsDocument.ToString;
+    memoContent.Lines.Add(sContent);
     memoContent.Perform(EM_LINESCROLL, WPARAM(0), lParam(-memoContent.Lines.Count));
 ////////////////////////////////////////////////////////////////
     sAdmNo := AnsiLeftStr(jsDocument.Values['_id'].Value, 4);
@@ -3739,11 +3741,16 @@ begin
   UpdateInfoAndGeoCounters;
   memoGeo.Clear;
   i := 0;
+//  if geoInfo.jsGeo <> nil then
+//    sContent := geoInfo.jsGeo.ToJSON
+//  else
+//    sContent := geoInfo.jsAlpha.ToJSON;
+//  memoGeo.Lines.Add(UTF8Decode(sContent));
   if geoInfo.jsGeo <> nil then
-    sContent := geoInfo.jsGeo.ToJSON
+    sContent := geoInfo.jsGeo.ToString
   else
-    sContent := geoInfo.jsAlpha.ToJSON;
-  memoGeo.Lines.Add(UTF8Decode(sContent));
+    sContent := geoInfo.jsAlpha.ToString;
+  memoGeo.Lines.Add(sContent);
   memoGeo.Perform(EM_LINESCROLL, WPARAM(0), LPARAM(-memoGeo.Lines.Count));
 end;
 

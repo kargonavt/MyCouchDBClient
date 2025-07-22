@@ -384,8 +384,8 @@ begin
 
     if UpdateProgress('Загружаем в базу GeoJSON-представления геообъектов', 5, 6) then
       Exit;
-    if not m_couchDB.AddBookDocuments(geoType, _jsDocs) then begin
-//    if not m_couchDB.AddBookDocumentsDebug(geoType, _jsDocs) then begin
+//    if not m_couchDB.AddBookDocuments(geoType, _jsDocs) then begin
+    if not m_couchDB.AddBookDocumentsDebug(geoType, _jsDocs) then begin
       sError := m_couchDB.m_sResultString;
       Exit;
     end;
@@ -508,13 +508,6 @@ begin
     if not IsBookItem(_jsObject) then
       Continue;
     sID := AnsiReplaceStr(_jsPatch.Pairs[i].JsonString.Value, 'O/F/', sPrefix);
-//////////////////////////////////////////////////////////////
-///  Kozlov 2025-07-18
-    if sID = '2103-B99AECA9-42C1-40C4-AC75-56369CCE65E6' then begin
-      _jsAttributes := _jsObject.Values['attributes'] as TJSONObject;
-      sValue := _jsAttributes.Values['txLightChar'].Value;
-    end;
-//////////////////////////////////////////////////////////////
     _jsDoc := CreateCopyJS(_jsObject, '', sPrefix) as TJSONObject;
     _jsDoc.AddPair('_id', sID);
     _jlDocs.Add(_jsDoc);
@@ -525,8 +518,8 @@ begin
   try
     if UpdateProgress('Добавляем в базу информационные объекты книги', 2, 6) then
       Exit;
-    bCouchDBResult := m_couchDB.AddBookDocuments(infoType, _jsDocs);
-//    bCouchDBResult := m_couchDB.AddBookDocumentsDebug(infoType, _jsDocs);
+//    bCouchDBResult := m_couchDB.AddBookDocuments(infoType, _jsDocs);
+    bCouchDBResult := m_couchDB.AddBookDocumentsDebug(infoType, _jsDocs);
     if not bCouchDBResult then begin
       sError := m_couchDB.m_sResultString;
       Exit;
@@ -565,6 +558,8 @@ var
   buffer: TArray<Byte>;
   js, jsPatch, jsObject: TJSONObject;
   sAdmNo, sBookCode: string;
+  DestEncoding: TEncoding;
+  sContent: string;
 begin
   Result := False;
   if (sFileName = '') or not FileExists(sFileName)  then begin
@@ -577,8 +572,13 @@ begin
   fs.Seek(0, soFromBeginning);
   fs.Read(buffer[0], size);
   fs.Free;
+  DestEncoding := TEncoding.UTF8;
+  sContent := DestEncoding.GetString(buffer, 0, Length(buffer));
+  sContent := sContent.Replace('\n', '\\n', [rfReplaceAll]);
+  sContent := sContent.Replace('\t', '\\t', [rfReplaceAll]);
   try
-    js := TJSONObject.ParseJSONValue(buffer, 0) as TJSONObject;
+//    js := TJSONObject.ParseJSONValue(buffer, 0) as TJSONObject;
+    js := TJSONObject.ParseJSONValue(sContent) as TJSONObject;
   except
     on e: EJSONException do begin
       sError := e.Message;
@@ -1101,7 +1101,8 @@ begin
     Exit;
   end;
   sCode := jsObject.Values['code'].Value;
-  if sCode = 'I_AlphList' then begin
+//  if sCode = 'I_AlphList' then begin
+  if sCode = 'I_AlphObj' then begin
     Result := True;
     Exit;
   end;
