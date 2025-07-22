@@ -384,8 +384,8 @@ begin
 
     if UpdateProgress('Загружаем в базу GeoJSON-представления геообъектов', 5, 6) then
       Exit;
-//    if not m_couchDB.AddBookDocuments(geoType, _jsDocs) then begin
-    if not m_couchDB.AddBookDocumentsDebug(geoType, _jsDocs) then begin
+    if not m_couchDB.AddBookDocuments(geoType, _jsDocs) then begin
+//    if not m_couchDB.AddBookDocumentsDebug(geoType, _jsDocs) then begin
       sError := m_couchDB.m_sResultString;
       Exit;
     end;
@@ -518,8 +518,8 @@ begin
   try
     if UpdateProgress('Добавляем в базу информационные объекты книги', 2, 6) then
       Exit;
-//    bCouchDBResult := m_couchDB.AddBookDocuments(infoType, _jsDocs);
-    bCouchDBResult := m_couchDB.AddBookDocumentsDebug(infoType, _jsDocs);
+    bCouchDBResult := m_couchDB.AddBookDocuments(infoType, _jsDocs);
+//    bCouchDBResult := m_couchDB.AddBookDocumentsDebug(infoType, _jsDocs);
     if not bCouchDBResult then begin
       sError := m_couchDB.m_sResultString;
       Exit;

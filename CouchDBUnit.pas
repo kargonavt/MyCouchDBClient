@@ -20,7 +20,7 @@ type
     function IsOK: Boolean;
     function AddDocument(sID, sPrefix: string; jsObject: TJSONObject): Boolean;
     function AddBookDocuments(objType: TObjType; jsDocs: TJSONObject): Boolean;
-    function AddBookDocumentsDebug(objType: TObjType; jsDocs: TJSONObject; fsLog: TFileStream = nil): Boolean;
+    function AddBookDocumentsDebug(objType: TObjType; jsDocs: TJSONObject): Boolean;
     function AddGeoObject(sID: string; jsObject: TJSONObject): Boolean;
     function GetBooks: Boolean;
     function GetChildren(sID: string; bCount: Boolean = False): Boolean;
@@ -367,7 +367,7 @@ begin
   end;
 end;
 
-function TCouchDB.AddBookDocumentsDebug(objType: TObjType; jsDocs: TJSONObject; fsLog: TFileStream = nil): Boolean;
+function TCouchDB.AddBookDocumentsDebug(objType: TObjType; jsDocs: TJSONObject): Boolean;
 var
   sContent, sRequest, sDBName: string;
   HTTP: THTTPSend;
@@ -377,18 +377,25 @@ var
   jlDocs: TJSONArray;
   jsDoc: TJSONObject;
   i: Integer;
+  DestEncoding: TEncoding;
+  sLogName: string;
+  httpResult: Boolean;
 begin
   Result := False;
   HTTP := nil;
   if jsDocs = nil then
     Exit;
+  Result := True;
+  if objType = infoType then
+    sLogName := GetAppDataFolder + 'MyCouchDBClient\book.log'
+  else
+    sLogName := GetAppDataFolder + 'MyCouchDBClient\geo.log';
+  LFileStream := TFileStream.Create(sLogName, fmCreate);
   jlDocs := jsDocs.Values['docs'] as TJSONArray;
   try
     for i := 0 to jlDocs.Count - 1 do begin
       jsDoc := jlDocs.Items[i] as TJSONObject;
       sContent := jsDoc.ToString;
-      if sContent = '' then
-        Exit;
       sContent := sContent.Replace('\n', '\\n', [rfReplaceAll]);
       sContent := sContent.Replace('\t', '\\t', [rfReplaceAll]);
       sContent := sContent.Replace('\b', '\\b', [rfReplaceAll]);
@@ -409,20 +416,26 @@ begin
         sDBName := m_sGeoDBName;
       sRequest := m_sServer + '/' + sDBName + '/' + jsDoc.Values['_id'].ToString;
       HTTP.MimeType := 'application/json';
-      Result := HTTP.HTTPMethod('PUT', sRequest);
+      httpResult := HTTP.HTTPMethod('PUT', sRequest);
       m_nResultCode := HTTP.ResultCode;
-      if not Result or (m_nResultCode <> 201) then begin
-        if not Result then
+      if not httpResult or (m_nResultCode <> 201) then begin
+        if not httpResult then
           m_sResultString := Format('Сервер не ответил на PUT-запрос %s', [sRequest])
         else if m_nResultCode <> 201 then begin
           m_sResultString := Format('При выполнении PUT-запроса %s возникла ошибка %s', [sRequest, HTTP.ResultString]);
-          Result := False;
+          httpResult := False;
         end;
-        if fsLog = nil then
-          Exit;
-        fsLog.Write(m_sResultString, m_sResultString.Length);
+        DestEncoding := TEncoding.Default;
+        LBuffer := DestEncoding.GetBytes(m_sResultString + #10);
+        LFileStream.Write(LBuffer, Length(LBuffer));
+        SetLength(LBuffer, 0);
       end;
+      HTTP.Free;
+      HTTP := nil;
+      Result := Result and httpResult;
     end;
+    if not Result then
+      m_sResultString := Format('При выполнении загрузки JSON возникли ошибки (см. %s)', [sLogName]);
   finally
     HTTP.Free;
   end;
