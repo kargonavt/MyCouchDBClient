@@ -3292,7 +3292,7 @@
 			"scaleDenom": 50000
 		},
 		"I_LitSig": {
-			"scaleDenom": 50000
+			"scaleDenom": 100000
 		},
 		"I_ModNav": {
 			"scaleDenom": 800000
