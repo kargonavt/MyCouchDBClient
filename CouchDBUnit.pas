@@ -47,6 +47,9 @@ function GetDocumentsFolder: string;
 
 implementation
 
+uses
+  MyCouchDBClientFormUnit;
+
 function Translit(s: string): string;
 const
   rus: string = ' абвгдеЄжзийклмнопрстуфхцчшщьыъэю€∞';
@@ -960,7 +963,6 @@ var
   jlFeatures, jlBBox: TJSONArray;
   bmin, bmax, lmin, lmax, b, l, dValue: Double;
   i, j, code: Integer;
-  fLog: TextFile;
 begin
   Result := False;
   if (sAdmNo = '') or (jsFeatureCollection = nil) then
@@ -978,14 +980,10 @@ begin
     bmax := -90;
     lmin := 180;
     lmax := -180;
-    AssignFile(fLog, GetAppDataFolder + 'MyCouchDBClient\CouchDBClient2.log');
-    Rewrite(fLog);
     for i := 0 to jlFeatures.Count - 1 do begin
       jlBBox := (jlFeatures.Items[i] as TJSONObject).Values['bbox'] as TJSONArray;
       if jlBBox = nil then
         Continue;
-      WriteLn(fLog, Format('%d', [i]));
-      Flush(fLog);
       for j := 0 to 3 do begin
         if jlBBox.Items[j] is TJSONNumber then
           dValue := (jlBBox.Items[j] as TJSONNumber).AsDouble
@@ -1019,7 +1017,6 @@ begin
         end;
       end;
     end;
-    CloseFile(fLog);
     if (bmin > bmax) or (lmin > lmax) then begin
       sError := Format('ќтсутствуют геообъекты пособи€ %s', [sAdmNo]);
       Exit;

@@ -69,8 +69,8 @@ implementation
 
 {$R *.dfm}
 
-//var
-//  fLog: TextFile;
+uses
+  MyCouchDBClientFormUnit;
 
 // --------------------- TWorkingThread ---------------------
 
@@ -163,7 +163,7 @@ end;
 
 procedure TLoadBookOrMapForm.btnLoadClick(Sender: TObject);
 var
-  sError: string;
+  sError, sBackgroundMapFile: string;
   //rc: Integer;
 begin
 {
@@ -179,6 +179,10 @@ begin
         mtError, [mbOK], 0);
     Exit;
   end;
+  sBackgroundMapFile := string(OpenDialog1.FileName).Replace(ExtractFileExt(OpenDialog1.FileName), '_картоснова.dm');
+  if FileExists(sBackgroundMapFile) then
+    CopyFile(PWideChar(sBackgroundMapFile),
+        PWideChar(GetAppDataFolder + 'MyCouchDBClient\' + ExtractFileName(sBackgroundMapFile)), FALSE);
   m_bAtLeastOneBookLoaded := True;
   MessageDlg(Format('Загрузка файла "%s" успешно завершена', [OpenDialog1.FileName]),
       mtInformation, [mbOK], 0);
@@ -554,12 +558,17 @@ end;
 function TLoadBookOrMapForm.LoadJSON(sFileName: string; var sError: string): Boolean;
 var
   fs: TFileStream;
+  ms: TMemoryStream;
   size: Integer;
-  buffer: TArray<Byte>;
+//  buffer, msBuffer: TArray<Byte>;
+  buffer: TBytes;
   js, jsPatch, jsObject: TJSONObject;
   sAdmNo, sBookCode: string;
   DestEncoding: TEncoding;
-  sContent: string;
+//  sContent, sContentTemp: string;
+  sContentFrom, sContentTo, sContentPart, sControl: string;
+//  aPos, aPosNew, len: Integer;
+  aPos, aPosNew, aPosNew1, aPosNew2, len: Integer;
 begin
   Result := False;
   if (sFileName = '') or not FileExists(sFileName)  then begin
@@ -573,19 +582,68 @@ begin
   fs.Read(buffer[0], size);
   fs.Free;
   DestEncoding := TEncoding.UTF8;
-  sContent := DestEncoding.GetString(buffer, 0, Length(buffer));
-  sContent := sContent.Replace('\n', '\\n', [rfReplaceAll]);
-  sContent := sContent.Replace('\t', '\\t', [rfReplaceAll]);
+  sContentFrom := DestEncoding.GetString(buffer, 0, Length(buffer));
+  SetLength(buffer, 0);
+  ms := TMemoryStream.Create;
+  aPos := 1;
+  while True do begin
+    aPosNew1 := PosEx('\n', sContentFrom, aPos);
+    aPosNew2 := PosEx('\t', sContentFrom, aPos);
+    if (aPosNew1 <> 0) and (aPosNew2 <> 0) then
+      if aPosNew1 < aPosNew2 then begin
+        aPosNew := aPosNew1;
+        sControl := '\\n';
+      end
+      else begin
+        aPosNew := aPosNew2;
+        sControl := '\\t';
+      end
+    else
+      if aPosNew1 = 0 then begin
+        aPosNew := aPosNew2;
+        sControl := '\\t';
+      end
+      else begin
+        aPosNew := aPosNew1;
+        sControl := '\\n';
+      end;
+    if aPosNew = 0 then
+      System.Break;
+    sContentPart := MidStr(sContentFrom, aPos, aPosNew - aPos);
+    // Обрабатываем sContentPart и добавляем '\\n' или '\\t'
+    buffer := DestEncoding.GetBytes(sContentPart);
+    ms.Write(buffer, Length(buffer));
+    SetLength(buffer, 0);
+    buffer := DestEncoding.GetBytes(sControl);
+    ms.Write(buffer, Length(buffer));
+    SetLength(buffer, 0);
+    aPos := aPosNew + 2;
+  end;
+  len := Length(sContentFrom);
+  sContentPart := MidStr(sContentFrom, aPos, len - aPos + 1);
+  // Обрабатываем sContentPart
+  buffer := DestEncoding.GetBytes(sContentPart);
+  ms.Write(buffer, Length(buffer));
+  SetLength(buffer, 0);
+  SetLength(buffer, ms.Size);
+  ms.Seek(0, soBeginning);
+  ms.Read(buffer[0], ms.Size);
+  ms.Free;
+  sContentTo := DestEncoding.GetString(buffer, 0, Length(buffer));
+  SetLength(buffer, 0);
+//  sContent := sContent.Replace('\n', '\\n', [rfReplaceAll]);
+//  sContent := sContent.Replace('\t', '\\t', [rfReplaceAll]);
   try
 //    js := TJSONObject.ParseJSONValue(buffer, 0) as TJSONObject;
-    js := TJSONObject.ParseJSONValue(sContent) as TJSONObject;
+//    js := TJSONObject.ParseJSONValue(sContent) as TJSONObject;
+    js := TJSONObject.ParseJSONValue(sContentTo) as TJSONObject;
   except
     on e: EJSONException do begin
       sError := e.Message;
       Exit;
     end
   end;
-  SetLength(buffer, 0);
+//  SetLength(buffer, 0);
   jsPatch := js.Values['patch'] as TJSONObject;
   try
     if jsPatch = nil then
@@ -665,8 +723,10 @@ begin
         jsFirstAssociation := jlFirstAssociations.Items[k] as TJSONObject;
         if AnsiContainsStr(jsFirstAssociation.Values['associationCode'].Value, '$next') then begin
           sRef := jsFirstAssociation.Values['ref'].Value;
-          jsNext := ((jsPatch.Values[sRef] as TJSONArray).Items[0]) as TJSONObject;
-          System.Break;
+          if (jsPatch.Values[sRef] as TJSONArray <> nil) then begin
+            jsNext := ((jsPatch.Values[sRef] as TJSONArray).Items[0]) as TJSONObject;
+            System.Break;
+          end;
         end;
       end;
       if jsNext = nil then

@@ -237,7 +237,6 @@ type
     Splitter2: TSplitter;
     memoGeo: TMemo;
     Splitter5: TSplitter;
-//    DmxActiveX1: TDmxActiveX;
     SelectGeoAction: TAction;
     ShowHideJSONWindowsAction: TAction;
     ConnectionParamsAction: TAction;
@@ -265,12 +264,9 @@ type
     procedure FormClose(Sender: TObject; var Action: TCloseAction);
     procedure LoadJSONActionExecute(Sender: TObject);
     procedure BooksActionExecute(Sender: TObject);
-//    procedure ShowBookActionExecute(Sender: TObject);
     procedure QueryActionExecute(Sender: TObject);
     procedure ClearLogActionExecute(Sender: TObject);
     procedure ShowPictureActionExecute(Sender: TObject);
-//    procedure SaveRichDisplayActionExecute(Sender: TObject);
-//    procedure ShowAttachmentActionExecute(Sender: TObject);
     procedure AboutActionExecute(Sender: TObject);
     procedure MapOtionsActionExecute(Sender: TObject);
     procedure ShowMapActionExecute(Sender: TObject);
@@ -278,15 +274,11 @@ type
     procedure ShowConnectedGeoActionExecute(Sender: TObject);
     procedure lbxConnectedGeoClick(Sender: TObject);
     procedure lbxConnectedGeoKeyPress(Sender: TObject; var Key: Char);
-//    procedure tvBooksChanging(Sender: TObject; Node: TTreeNode;
-//      var AllowChange: Boolean);
     procedure udConnectedInfoClick(Sender: TObject; Button: TUDBtnType);
     procedure SelectGeoActionExecute(Sender: TObject);
     procedure DmxActiveX1Occupe(ASender: TObject; offs, id, Code,
       Loc: Integer; const Name: WideString);
     procedure ShowHideJSONWindowsActionExecute(Sender: TObject);
-//    procedure richDocumentMouseDown(Sender: TObject; Button: TMouseButton;
-//      Shift: TShiftState; X, Y: Integer);
     procedure ConnectionParamsActionExecute(Sender: TObject);
     procedure DeleteBookActionExecute(Sender: TObject);
     procedure FormMouseWheelDown(Sender: TObject; Shift: TShiftState;
@@ -309,16 +301,12 @@ type
     procedure ExportToHTMLActionExecute(Sender: TObject);
     procedure ExportToDOCActionExecute(Sender: TObject);
     procedure ExportToPDFActionExecute(Sender: TObject);
-//    procedure ShowAlphaActionExecute(Sender: TObject);
   private
     m_bBookHTMLReady: Boolean;
     m_couchDB: TCouchDB;
     m_catalogue: TS101Catalogue;
     m_jsDocStyles: TJSONObject;
     m_nShift: Integer;
-//    m_nClipboardRTF: Integer;
-//    m_RichImages: TObjectList;
-//    m_bBuildDocAttachment: Boolean;
     m_sMapFile: string;
     m_sAdmNo: string;
     m_sBookCode: string;
@@ -337,14 +325,7 @@ type
     function InsertFeatureCollectionInDM(jsFeatureCollection: TJSONObject;
         sMapName: string; var sError: string): Boolean;
     function GetDisplayCode(sCode: string; displayCodePairs: TDisplayCodePairs): string;
-//    procedure RichDisplay(node: TTreeNode; bClear: Boolean = True);
-//    procedure RichDisplay2(node: TTreeNode; bClear: Boolean = True);
-//    procedure DisplayNestedDocuments(node: TTreeNode);
     function ReadDocStyles(sFileName: string; var sError: string): Boolean;
-//    function GetRichText(jsDocument: TJSONObject; node: TTreeNode; nDisplayIndex: Integer;
-//        sContext: string; var ssRichText: TStrings; bAddEmbracingRange: Boolean = False): Boolean;
-//    function GetRichText2(jsDocument: TJSONObject; node: TTreeNode; nDisplayIndex: Integer;
-//        sContext: string; var ssRichText: TStrings; bAddEmbracingRange: Boolean = False): Boolean;
     function GetTextSettings(jsDocument: TJSONObject; displayIndex: Integer; sContext: string;
         textSettings: TMyTextSettings): Boolean;
     function ApplyTextSettings(textSettings: TMyTextSettings; paraAttr: TParaAttributes;
@@ -358,10 +339,8 @@ type
         sDateTimeFormat: string = ''): string; overload;
     function GetDisplayValue(jsDocument: TJSONObject; index: Integer): string; overload;
     function GetTreeNodeDisplayValue(jsDocument: TJSONObject): string;
-//  function StripStyleTags(var sText: string; baseFont: TFont; ranges: TObjectList): Boolean;
     function GetTextExtent(sText: string; textSettings: TMyTextSettings;
         styleRanges: TObjectList; canvas: TControlCanvas): TSize;
-//    function ShowAttachment(jsDocument: TJSONObject): Boolean;
     function GetPictureName(jsDocument: TJSONObject): string;
     function LoadPicture(jsDocument: TJSONObject; ps: TStream): string;
     function GetAdmNo: string;
@@ -371,7 +350,6 @@ type
         ssConnectedGeoObjects: TStrings; jlAlphaObjects: TJSONArray): Boolean; overload;
     procedure EnablingActions(bEnable: Boolean);
     procedure ClearCurrentBook;
-//  procedure SwitchHighlightPara(node: TTreeNode; bSwitchOn: Boolean);
     function IsAncestorOfThisNode(testNode, thisNode: TTreeNode): Boolean;
     function GetBookCode(node: TTreeNode): string;
     function LoadBookNode(node: TTreeNode): Boolean;
@@ -382,7 +360,6 @@ type
     function IsConditionMet(jsDocument, jsDisplay: TJSONObject): Boolean;
     function GetAttrValue(jsDocument: TJSONObject; sAttribute: string;
         sDateTimeFormat: string = '';  bSubstituteEnums: Boolean = True): string;
-//    procedure ExportNestedDocumentsToHTML(node: TTreeNode; var sHTMLContent: string);
     procedure ExportNestedDocumentsToHTML(node: TTreeNode; ssHTMLContent: TStringStream);
     procedure ExportDocumentToHTML(node: TTreeNode; var sHTMLContent: string; sFieldWidth: string);
     procedure OnHTMLEvent(EventObject: IHTMLEventObj; EventType: string);
@@ -404,13 +381,11 @@ function dm_Recolor(Path: PAnsiChar): Integer; stdcall;
 
 var
   MyCouchDBClientForm: TMyCouchDBClientForm;
+  fLog: TextFile;
 
 implementation
 
 {$R *.dfm}
-
-var
-  fLog: TextFile;
 
 function dm_Recolor(Path: PAnsiChar): Integer; external 'dm_util.dll';
 
@@ -1750,480 +1725,6 @@ end;
 
 const TAB_INTERVAL = 36;
 
-{
-function TMyCouchDBClientForm.GetRichText2(jsDocument: TJSONObject; node: TTreeNode; nDisplayIndex: Integer;
-    sContext: string; var ssRichText: TStrings; bAddEmbracingRange: Boolean = False): Boolean;
-var
-  jsDocs, jsDocDescr, jsDisplay: TJSONObject;
-  jlDisplay: TJSONArray;
-  sCode, sAttrCode, sDateTimeFormat, sLine: string;
-  textSettings: TMyTextSettings;
-  richSettings: TRichSettings;
-  index: Integer;
-begin
-  Result := False;
-  if (jsDocument = nil) or (jsDocument.Values['code'] = nil) or (ssRichText = nil) or (m_jsDocStyles = nil) then
-    Exit;
-  jsDocs := m_jsDocStyles.Values['docs'] as TJSONObject;
-  if jsDocs = nil then
-    Exit;
-  sCode := jsDocument.Values['code'].Value;
-  jsDocDescr := jsDocs.Values[sCode] as TJSONObject;
-  if jsDocDescr = nil then
-    Exit;
-  jlDisplay := jsDocDescr.Values['display'] as TJSONArray;
-  if jlDisplay = nil then
-    Exit;
-  textSettings := nil;
-  try
-    for index := 0 to jlDisplay.Count - 1 do begin
-      if (nDisplayIndex >= 0) and (index <> nDisplayIndex) then
-        Continue;
-      jsDisplay := jlDisplay.Items[index] as TJSONObject;
-      if not(((sContext = '') and (jsDisplay.Values['context'] = nil)) or
-          ((sContext <> '') and (jsDisplay.Values['context'] <> nil) and
-          DoesSubContextMatch(jsDisplay.Values['context'].Value, sContext))) then
-        Continue;
-      textSettings := TMyTextSettings.Create;
-      if not GetTextSettings(jsDocument, index, sContext, textSettings) then
-        Exit;
-      if (jsDocDescr.Values['type'] <> nil) and (jsDocDescr.Values['type'].Value = 'tableRow') then begin
-      end
-      else begin
-        if jsDisplay.Values['attribute'] = nil then
-          Continue;
-        sLine := '';
-        sAttrCode := jsDisplay.Values['attribute'].Value;
-        if (jsDisplay.Values['where'] = nil) or (jsDisplay.Values['where'].Value = 'everywhere') then begin
-          sDateTimeFormat := '';
-          if jsDisplay.Values['dateTimeFormat'] <> nil then
-            sDateTimeFormat := jsDisplay.Values['dateTimeFormat'].Value;
-          sLine := GetDisplayValue(jsDocument, sAttrCode, sDateTimeFormat);
-        end;
-        if sLine = '' then
-          Continue;
-        richSettings := TRichSettings.Create(textSettings, nil);
-        ssRichText.AddObject(sLine, richSettings);
-      end;
-    end;
-    Result := True;
-  finally
-    textSettings.Free;
-  end;
-end;
-
-function TMyCouchDBClientForm.GetRichText(jsDocument: TJSONObject; node: TTreeNode; nDisplayIndex: Integer;
-    sContext: string; var ssRichText: TStrings; bAddEmbracingRange: Boolean): Boolean;
-var
-  jsDocs, jsDisplay, jsDocDescr, jsChildDoc, jsParentDoc, jsPreviousDoc, jsAttributes: TJSONObject;
-  jlDisplay, jlHeaders, jlHeaderRow, jlValues: TJSONArray;
-  sCode, sAttrCode, sFieldValue, sFieldValueOld, sPart, sPartPlus, sLine, sTag, sColummns: string;
-  i, j, index, childIndex, maxFieldSize, nFieldDisplayCount, wordPos, nTabs,
-      curTabPos, iHeader, iPos1, iPos2, nColumns: Integer;
-  ssFields, ssWordsList, ssFieldLinesList, ssColumns: TStringList;
-  canvas: TControlCanvas;
-  bSomethingLeft, bFirstRow, bFreeHeaders: Boolean;
-  textSettings, lineTextSettings: TMyTextSettings;
-  fieldStyleRanges, lineStyleRanges, tempStyleRanges: TObjectList;
-  richSettings, fieldRichSettings: TRichSettings;
-  styleRange, styleRangeToAdd: TStyledRange;
-  fields: TObjectList;
-  ssFieldValues: TStrings;
-  shiftTabs: array of Integer;
-  fieldExtent, fieldExtentPlus: TSize;
-  bFirstLineA, bMoreWordsA: array of Boolean;
-  parentNode: TTreeNode;
-  sValue, sDateTimeFormat: string;
-begin
-  Result := False;
-//  ssRichText := nil;
-  ssFields := TStringList.Create;
-  canvas := TControlCanvas.Create;
-  fields := nil;
-  if (jsDocument = nil) or (jsDocument.Values['code'] = nil) or (m_jsDocStyles = nil) then
-    Exit;
-  jsDocs := m_jsDocStyles.Values['docs'] as TJSONObject;
-  if jsDocs = nil then
-    Exit;
-  sCode := jsDocument.Values['code'].Value;
-  jsDocDescr := jsDocs.Values[sCode] as TJSONObject;
-  if jsDocDescr = nil then
-    Exit;
-  jlDisplay := jsDocDescr.Values['display'] as TJSONArray;
-  if jlDisplay = nil then
-    Exit;
-//  ssRichText := TStringList.Create;
-  textSettings := TMyTextSettings.Create;
-  jlHeaders := nil;
-  bFreeHeaders := False;
-  try
-    for index := 0 to jlDisplay.Count - 1 do begin
-      if (nDisplayIndex >= 0) and (index <> nDisplayIndex) then
-        Continue;
-      jsDisplay := jlDisplay.Items[index] as TJSONObject;
-      if not(((sContext = '') and (jsDisplay.Values['context'] = nil)) or
-          ((sContext <> '') and (jsDisplay.Values['context'] <> nil) and
-          DoesSubContextMatch(jsDisplay.Values['context'].Value, sContext))) or
-          not IsConditionMet(jsDocument, jsDisplay) then
-        Continue;
-      if not GetTextSettings(jsDocument, index, sContext, textSettings) then begin
-        textSettings.Free;
-        textSettings := TMyTextSettings.Create;
-      end;
-      if (jsDocDescr.Values['type'] <> nil) and (jsDocDescr.Values['type'].Value = 'tableRow') then begin
-        if node = nil then
-          Exit;
-        if node.Index = 0 then
-          bFirstRow := True
-        else begin
-          jsPreviousDoc := TBookTreeNodeData(node.Parent.Item[node.Index - 1].Data).m_jsObject;
-          bFirstRow := not (jsPreviousDoc.Values['code'].Value = sCode);
-        end;
-        iHeader := -1;
-//        if jsDocument.Values['my_seqNumber'].Value = 1 then begin
-        if jsDisplay.Values['columnsAttr'] <> nil then begin
-          jsParentDoc := TBookTreeNodeData(node.Parent.Data).m_jsObject;
-          jsAttributes := jsParentDoc.Values['attributes'] as TJSONObject;
-          if jsAttributes.Values[jsDisplay.Values['columnsAttr'].Value] <> nil then begin
-            sColummns := jsAttributes.Values[jsDisplay.Values['columnsAttr'].Value].Value;
-            ssColumns := TStringList.Create;
-            ExtractStrings([';'], [], PAnsiChar(sColummns), ssColumns);
-            if ssColumns.Count = 0 then begin
-              ssColumns.Free;
-              iPos1 := 1;
-              nColumns := 0;
-              while True do begin
-                iPos1 := PosEx(';', sColummns, iPos1);
-                if iPos1 > 0 then begin
-                  nColumns := nColumns + 1;
-                  iPos1 := iPos1 + 1;
-                end
-                else
-                  System.Break;
-              end;
-              if nColumns = 0 then begin
-                WriteLn(fLog, Format('Не удается определить число колонок по атрибуту %s="%s" объекта %s',
-                    [jsDisplay.Values['columnsAttr'].Value, sColummns, jsParentDoc.Values['_id'].Value]));
-                Flush(fLog);
-              end;
-              nColumns := nColumns + 1;
-            end
-            else begin
-              if bFirstRow then begin
-                jlHeaders := TJSONArray.Create;
-                jlHeaderRow := TJSONArray.Create;
-                if ssColumns.Count > 0 then begin
-                  for i := 0 to ssColumns.Count - 1 do
-                    jlHeaderRow.Add(ssColumns[i]);
-                  iHeader := 0;
-                  jlHeaders.Add(jlHeaderRow);
-                  bFreeHeaders := True;
-                end;
-              end;
-              nColumns := ssColumns.Count;
-              ssColumns.Free;
-            end;
-            SetLength(textSettings.tabs, nColumns - 1);
-            maxFieldSize := (Round(richDocument.ClientWidth / Screen.PixelsPerInch * 72) -
-                textSettings.rightIndent - textSettings.firstIndent) div nColumns;
-            for i := 0 to nColumns - 2 do
-              textSettings.tabs[i] := textSettings.firstIndent + (i + 1) * maxFieldSize;
-          end;
-        end
-        else if bFirstRow then begin
-          jlHeaders := jsDisplay.Values['headers'] as TJSONArray;
-          if (jlHeaders <> nil) and (jlHeaders.Count > 0) then
-            iHeader := 0;
-        end;
-        while True do begin
-          fields := TObjectList.Create;
-          if iHeader >= 0 then begin
-            jlHeaderRow := jlHeaders.Items[iHeader] as TJSONArray;
-            for i := 0 to jlHeaderRow.Count - 1 do begin
-              ssFieldValues := TStringList.Create;
-              sValue := jlHeaderRow.Items[i].Value;
-              richSettings := TRichSettings.Create(textSettings, TObjectList.Create);
-              richSettings.textSettings.alignment := taCenter;
-              ssFieldValues.AddObject(sValue, richSettings);
-              fields.Add(ssFieldValues);
-            end;
-          end
-          else begin
-            jlValues := jsDisplay.Values['values'] as TJSONArray;
-            if (jlValues <> nil) then
-              for i := 0 to jlValues.Count - 1 do begin
-                ssFieldValues := TStringList.Create;
-                sValue := GetDisplayValue(jsDocument, jlValues.Items[i].Value, '');
-                richSettings := TRichSettings.Create(textSettings, TObjectList.Create);
-                richSettings.textSettings.alignment := taCenter;
-                ssFieldValues.AddObject(sValue, richSettings);
-                fields.Add(ssFieldValues);
-              end
-            else
-              for i := 0 to node.Count - 1 do begin
-                if node.Item[i].Data = nil then
-                  Exit;
-                jsChildDoc := TBookTreeNodeData(node.Item[i].Data).m_jsObject;
-                if GetDocType(jsChildDoc) <> 'tableRow' then begin
-                  ssFieldValues := TStringList.Create;
-                  GetRichText(jsChildDoc, nil, -1, sContext + '/' + sCode, ssFieldValues, True);
-                  fields.Add(ssFieldValues);
-                end;
-              end;
-          end;
-          nTabs := Length(textSettings.tabs);
-          if fields.Count - 1 > nTabs then begin
-            SetLength(textSettings.tabs, fields.Count - 1);
-            if nTabs > 0 then
-              curTabPos := textSettings.tabs[nTabs - 1]
-            else
-              curTabPos := 0;
-            for i := nTabs to fields.Count - 2 do begin
-              curTabPos := curTabPos + TAB_INTERVAL;
-              textSettings.tabs[i] := curTabPos;
-            end;
-          end;
-          SetLength(shiftTabs, fields.Count);
-          SetLength(bFirstLineA, fields.Count);
-          SetLength(bMoreWordsA, fields.Count);
-          for i := 0 to fields.Count - 1 do begin
-            bFirstLineA[i] := True;
-            bMoreWordsA[i] := False;
-          end;
-          canvas.Control := richDocument;
-          bSomethingLeft := True;
-          while bSomethingLeft do begin
-            sLine := '';
-            lineStyleRanges := TObjectList.Create;
-            bSomethingLeft := False;
-            for i := 0 to fields.Count - 1 do begin
-              shiftTabs[i] := 0;
-              bMoreWordsA[i] := False;
-              if i = 0 then
-                maxFieldSize := textSettings.tabs[i] - textSettings.firstIndent - 3
-              else if i = fields.Count - 1 then
-                maxFieldSize := Round(richDocument.ClientWidth / Screen.PixelsPerInch * 72) -
-                    textSettings.rightIndent - textSettings.tabs[i - 1] - 10
-              else
-                maxFieldSize := textSettings.tabs[i] - textSettings.tabs[i - 1] - 3;
-              ssFieldValues := TStrings(fields[i]);
-              if (ssFieldValues <> nil) and (ssFieldValues.Count > 0) then
-                sFieldValue := ssFieldValues[0]
-              else
-                sFieldValue := '';
-              fieldRichSettings := nil;
-              sFieldValueOld := sFieldValue;
-              sFieldValue := Trim(sFieldValue);
-              if sFieldValue <> '' then begin
-                fieldRichSettings := TRichSettings(ssFieldValues.Objects[0]);
-                if bFirstLineA[i] then
-                  maxFieldSize := maxFieldSize - fieldRichSettings.textSettings.firstIndent -
-                      fieldRichSettings.textSettings.rightIndent
-                else
-                  maxFieldSize := maxFieldSize - fieldRichSettings.textSettings.firstIndent -
-                      fieldRichSettings.textSettings.leftIndent - fieldRichSettings.textSettings.rightIndent;
-//                ssFieldLinesList := TStringList.Create;
-//                ExtractStrings([], [], PAnsiChar(sFieldValue), ssFieldLinesList);
-                iPos2 := Pos(#10, sFieldValue);
-                if iPos2 > 0 then
-                  sFieldValue := Trim(LeftStr(sFieldValue, iPos2 - 1));
-//                ssFieldLinesList.Free;
-                fieldExtent := GetTextExtent(sFieldValue + ' ', fieldRichSettings.textSettings,
-                    fieldRichSettings.styleRanges, canvas);
-                if Round(fieldExtent.cx / Screen.PixelsPerInch * 72) > maxFieldSize then begin
-                  ssWordsList := TStringList.Create;
-                  ExtractStrings([' ', '-'], [], PAnsiChar(sFieldValue), ssWordsList);
-                  if ssWordsList.Count > 0 then begin
-                    sPart := ssWordsList[0];
-                    fieldExtent := GetTextExtent(sPart + ' ', fieldRichSettings.textSettings,
-                        fieldRichSettings.styleRanges, canvas);
-                    if maxFieldSize > 10 then
-                      while Round(fieldExtent.cx / Screen.PixelsPerInch * 72) > maxFieldSize do begin
-                        sPart := LeftStr(sPart, Length(sPart) - 1);
-                        fieldExtent := GetTextExtent(sPart + ' ', fieldRichSettings.textSettings,
-                            fieldRichSettings.styleRanges, canvas);
-                      end;
-                    if Length(sPart) < Length(ssWordsList[0]) then
-                      sFieldValue := sPart
-                    else begin
-                      wordPos := Length(ssWordsList[0]) + 1;
-                      for j := 1 to ssWordsList.Count - 1 do begin
-                        wordPos := PosEx(ssWordsList[j], sFieldValue, wordPos);
-                        sPart := LeftStr(sFieldValue, wordPos - 1);
-                        sPartPlus := LeftStr(sFieldValue, wordPos + Length(ssWordsList[j]) - 1);
-                        fieldExtentPlus := GetTextExtent(sPartPlus + ' ', fieldRichSettings.textSettings,
-                            fieldRichSettings.styleRanges, canvas);
-                        if Round(fieldExtentPlus.cx / Screen.PixelsPerInch * 72) > maxFieldSize then begin
-                          bMoreWordsA[i] := True;
-                          System.Break;
-                        end
-                        else begin
-                          fieldExtent := fieldExtentPlus;
-                          wordPos := wordPos + Length(ssWordsList[j]);
-                        end;
-                      end;
-                      sFieldValue := sPart;
-                    end;
-                    ssWordsList.Free;
-                  end;
-                end;
-              end;
-              if i > 0 then
-                sLine := sLine + #9;
-              if sFieldValue <> '' then begin
-                // Добавим стилистические интервалы текущего поля в строку таблицы и
-                // сдвинем границы оставшихся интервалов поля, поскольку оно укорачивается
-                // на длину части поля, которая выводится в текущую строку.
-                // Не перешедшие на следующую строку интервалы поля удалим.
-                iPos1 := Pos(sFieldValue, sFieldValueOld);
-                iPos2 := iPos1 + Length(sFieldValue) - 1;
-                for j := fieldRichSettings.styleRanges.Count - 1 downto 0 do begin
-                  styleRange := TStyledRange(fieldRichSettings.styleRanges[j]);
-                  if styleRange.startPos <= iPos2 then begin
-                    styleRangeToAdd := TStyledRange.Create(styleRange);
-                    styleRangeToAdd.startPos := styleRangeToAdd.startPos - iPos1 + 1 + Length(sLine);
-                    if styleRangeToAdd.endPos > iPos2 then
-                      styleRangeToAdd.endPos := iPos2;
-                    styleRangeToAdd.endPos := styleRangeToAdd.endPos - iPos1 + 1 + Length(sLine);
-                    lineStyleRanges.Add(styleRangeToAdd);
-                    if styleRange.endPos > iPos2 then begin
-                      styleRange.startPos := 1;
-                      styleRange.endPos := styleRange.endPos - iPos2;
-                    end
-                    else begin
-                      fieldRichSettings.styleRanges.Extract(styleRange);
-                      styleRange.Free;
-                    end;
-                  end
-                  else begin
-                    styleRange.startPos := styleRange.startPos - iPos2;
-                    styleRange.endPos := styleRange.endPos - iPos2;
-                  end;
-                end;
-                sLine := sLine + sFieldValue;
-                ssFieldValues[0] := MidStr(sFieldValueOld, iPos2 + 1, Length(sFieldValueOld));
-                if fieldRichSettings.textSettings.alignment = taCenter then
-                  shiftTabs[i] := (maxFieldSize - Round(fieldExtent.cx / Screen.PixelsPerInch * 72)) div 2
-                else if (fieldRichSettings.textSettings.firstIndent <> 0) or
-                    (fieldRichSettings.textSettings.leftIndent <> 0) then begin
-                  if bFirstLineA[i] then
-                    shiftTabs[i] := fieldRichSettings.textSettings.firstIndent
-                  else
-                    shiftTabs[i] := fieldRichSettings.textSettings.firstIndent +
-                        fieldRichSettings.textSettings.leftIndent;
-                end;
-                if Trim(ssFieldValues[0]) <> '' then
-                  bSomethingLeft := True
-                else begin
-                  ssFieldValues.Objects[0].Free;
-                  ssFieldValues.Delete(0);
-                  if ssFieldValues.Count > 0 then
-                    bSomethingLeft := True;
-                end;
-              end;
-              bFirstLineA[i] := not bMoreWordsA[i];
-            end;
-            lineTextSettings := TMyTextSettings.Create;
-            lineTextSettings.Assign(textSettings);
-            if iHeader >= 0 then
-              lineTextSettings.font.Style := lineTextSettings.font.Style + [fsBold];
-            for i := 0 to fields.Count - 1 do
-              if i = 0 then
-                lineTextSettings.firstIndent := lineTextSettings.firstIndent + shiftTabs[i]
-              else
-                lineTextSettings.tabs[i - 1] := lineTextSettings.tabs[i - 1] + shiftTabs[i];
-            richSettings := TRichSettings.Create(lineTextSettings, lineStyleRanges);
-            ssRichText.AddObject(sLine, richSettings);
-            lineTextSettings.Free;
-          end;
-          SetLength(shiftTabs, 0);
-          SetLength(bFirstLineA, 0);
-          SetLength(bMoreWordsA, 0);
-          fields.Free;
-          fields := nil;
-          if iHeader < 0 then
-            System.Break;
-          if iHeader < jlHeaders.Count - 1 then
-            iHeader := iHeader + 1
-          else
-            iHeader := -1;
-        end;
-///////////////////////////////////////////////
-        for i := 0 to node.Count - 1 do begin
-          if node.Item[i].Data = nil then
-            Exit;
-          jsChildDoc := TBookTreeNodeData(node.Item[i].Data).m_jsObject;
-          if GetDocType(jsChildDoc) = 'tableRow' then begin
-            GetRichText(jsChildDoc, node.Item[i], -1, sContext + '/' + sCode, ssRichText);
-          end;
-        end;
-///////////////////////////////////////////////
-      end
-      else begin
-        if jsDisplay.Values['attribute'] = nil then
-          Continue;
-        sLine := '';
-        sAttrCode := jsDisplay.Values['attribute'].Value;
-        if (jsDisplay.Values['where'] = nil) or (jsDisplay.Values['where'].Value = 'everywhere') then begin
-          sDateTimeFormat := '';
-          if jsDisplay.Values['dateTimeFormat'] <> nil then
-            sDateTimeFormat := jsDisplay.Values['dateTimeFormat'].Value;
-          sLine := GetDisplayValue(jsDocument, sAttrCode, sDateTimeFormat);
-        end;
-        if sLine = '' then
-          Continue;
-        case textSettings.letterCase of
-          lcUpperCase: sLine := AnsiUpperCase(sLine);
-          lcLowerCase: sLine := AnsiLowerCase(sLine);
-          lcFirstUpper: sLine := AnsiUpperCase(LeftStr(sLine, 1)) +
-              AnsiLowerCase(MidStr(sLine, 2, Length(sLine) - 1));
-        end;
-        lineStyleRanges := TObjectList.Create;
-        if not StripStyleTags(sLine, textSettings.font, lineStyleRanges) then
-          Continue;
-        if bAddEmbracingRange then begin
-          sTag := '';
-          if fsBold in textSettings.font.Style then
-            sTag := sTag + '\b';
-          if fsItalic in textSettings.font.Style then
-            sTag := sTag + '\i';
-          if sTag <> '' then begin
-            tempStyleRanges := lineStyleRanges;
-            tempStyleRanges.Add(TStyledRange.Create(1, Length(sLine), sTag, textSettings.font));
-            lineStyleRanges := TObjectList.Create;
-            ReorderStyleRanges(textSettings.font, tempStyleRanges, lineStyleRanges);
-          end;
-        end;
-        for i := 0 to lineStyleRanges.Count - 1 do begin
-          styleRange := TStyledRange(lineStyleRanges[i]);
-          if Pos('\c', styleRange.tag) > 0 then
-            if (styleRange.startPos = 1) and (styleRange.endPos = Length(sLine)) then begin
-              textSettings.alignment := taCenter;
-              System.Break;
-            end;
-        end;
-        richSettings := TRichSettings.Create(textSettings, lineStyleRanges);
-        ssRichText.AddObject(sLine, richSettings);
-      end;
-    end;
-    Result := True;
-  finally
-    if bFreeHeaders then
-      jlHeaders.Free;
-    if not Result then begin
-      ssRichText.Free;
-      ssRichText := nil;
-    end;
-    if canvas <> nil then
-      canvas.FreeHandle;
-    canvas.Free;
-    ssFields.Free;
-    textSettings.Free;
-    fields.Free;
-  end;
-end;
-}
-
 function TMyCouchDBClientForm.GetTextSettings(jsDocument: TJSONObject;
     displayIndex: Integer; sContext: string; textSettings: TMyTextSettings): Boolean;
 var
@@ -2473,7 +1974,7 @@ end;
 procedure TMyCouchDBClientForm.FormClose(Sender: TObject;
   var Action: TCloseAction);
 var
-  sMyDataFolder: string;
+  sMyDataFolder, sBackgroundMapFile: string;
   iniFile: TIniFile;
 begin
   sMyDataFolder := GetAppDataFolder + 'MyCouchDBClient\';
@@ -2488,10 +1989,13 @@ begin
     iniFile.WriteString('Params', 'Classifier', m_sClassifier);
   end;
   iniFile.Free;
-//  m_RichImages.Free;
   if DmxActiveX1 <> nil then begin
-    if DmxActiveX1.Maps_Count > 0 then
+    if DmxActiveX1.Maps_Count > 0 then begin
+      sBackgroundMapFile := sMyDataFolder + m_sAdmNo + '_картоснова.dm';
+      if FileExists(sBackgroundMapFile) then
+        DmxActiveX1.Delete_Map(sBackgroundMapFile);
       DmxActiveX1.Delete_Map(m_sMapFile);
+    end;
     DmxActiveX1.Save_Project(sMyDataFolder + 'geo.prj');
   end;
   CloseFile(fLog);
@@ -2674,89 +2178,6 @@ begin
     ms.Free;
   end;
 end;
-
-{
-procedure TMyCouchDBClientForm.SaveRichDisplayActionExecute(Sender: TObject);
-var
-  sMyDataFolder, sID, sRevision, sFileName: string;
-  jsDocument: TJSONObject;
-  ms: TMemoryStream;
-  hClipboard, hRichTextHandle: THandle;
-  node: TTreeNode;
-  pcSource, pcDest: PChar;
-  size, i: Integer;
-  richImage: TRichImage;
-begin
-  node := tvBooks.Selected;
-  if node = nil then
-    Exit;
-  m_RichImages.Clear;
-  m_bBuildDocAttachment := True;
-  ShowBookActionExecute(Sender);
-  m_bBuildDocAttachment := False;
-  if m_nShift > 0 then begin
-    richDocument.SelStart := 0;
-    richDocument.SelLength := MaxInt;
-    richDocument.CopyToClipboard;
-    if not Clipboard.HasFormat(m_nClipboardRTF) then begin
-      MessageDlg('Буфер обмена не содержит данных в формате RTF', mtError, [mbOK], 0);
-      Exit;
-    end;
-    hClipboard := Clipboard.GetAsHandle(m_nClipboardRTF);
-    size := GlobalSize(hClipboard);
-    hRichTextHandle := GlobalAlloc(GMEM_MOVEABLE, size);
-    pcSource := PChar(GlobalLock(hClipboard));
-    pcDest := PChar(GlobalLock(hRichTextHandle));
-    CopyMemory(pcDest, pcSource, size);
-    GlobalUnlock(hClipboard);
-    GlobalUnlock(hRichTextHandle);
-    m_RichImages.Add(TRichImage.Create(ritText, hRichTextHandle));
-    richDocument.Lines.Clear;
-    m_nShift := 0;
-  end;
-  sMyDataFolder := GetAppDataFolder + 'MyCouchDBClient\';
-  sFileName := sMyDataFolder + 'doc.zip';
-  AbZipper1.FileName := sFileName;
-  for i := 0 to m_RichImages.Count - 1 do begin
-    richImage := TRichImage(m_RichImages[i]);
-    size := GlobalSize(richImage.m_RichImageHandle);
-    pcSource := PChar(GlobalLock(richImage.m_RichImageHandle));
-    ms := TMemoryStream.Create;
-    ms.Write(pcSource^, size);
-    ms.Position := 0;
-    GlobalUnlock(richImage.m_RichImageHandle);
-    if richImage.m_RichImageType = ritText then
-      AbZipper1.AddFromStream(Format('doc%.4d.rtf', [i]), ms)
-    else
-      AbZipper1.AddFromStream(Format('doc%.4d.jpg', [i]), ms);
-    ms.Free;
-  end;
-  AbZipper1.CloseArchive;
-
-  jsDocument := TBookTreeNodeData(node.Data).m_jsObject;
-  sID := jsDocument.Values['_id'].Value;
-  if not m_couchDB.GetDocRevision(sID, sRevision) then begin
-    MessageDlg(m_couchDB.m_sResultString, mtError, [mbOK], 0);
-    Exit;
-  end;
-  if not m_couchDB.UploadAttachment(sID, sRevision, sFileName) then begin
-    MessageDlg(m_couchDB.m_sResultString, mtError, [mbOK], 0);
-    Exit;
-  end;
-  DeleteFile(sFileName);
-  if not m_couchDB.GetDocument(sID) then begin
-    MessageDlg(m_couchDB.m_sResultString, mtError, [mbOK], 0);
-    Exit;
-  end;
-  jsDocument.Free;
-  jsDocument := TJSONObject(TlkJSON.ParseText(m_couchDB.m_ssResponse.Text));
-  node.Data := TBookTreeNodeData.Create(jsDocument);
-  tvBooksChange(Sender, node);
-  m_couchDB.DecodeResponse;
-  MessageDlg(Format('Тело документа "%s" успешно сохранено как вложение', [tvBooks.Selected.Text]),
-      mtInformation, [mbOK], 0);
-end;
-}
 
 type
   TObjRec = class
@@ -3162,19 +2583,6 @@ begin
   Result := True;
 end;
 
-{
-procedure TMyCouchDBClientForm.ShowAttachmentActionExecute(
-  Sender: TObject);
-var
-  node: TTreeNode;
-begin
-  node := tvBooks.Selected;
-  if node = nil then
-    Exit;
-  ShowAttachment(TBookTreeNodeData(node.Data).m_jsObject);
-end;
-}
-
 procedure TMyCouchDBClientForm.AboutActionExecute(Sender: TObject);
 begin
   AboutForm.ShowModal;
@@ -3188,7 +2596,7 @@ end;
 procedure TMyCouchDBClientForm.ShowMapActionExecute(Sender: TObject);
 var
   jsFeatureCollection: TJSONObject;
-  sFileName, sError, sAdmNo: string;
+  sFileName, sError, sAdmNo, sBackgroundMapFile: string;
 begin
   sAdmNo := GetAdmNo;
   if sAdmNo = '' then begin
@@ -3217,6 +2625,9 @@ begin
       dm_Recolor(PAnsiChar(AnsiString(m_sMapFile)));
     end;
     DmxActiveX1.Insert_Map(m_sMapFile);
+    sBackgroundMapFile := GetAppDataFolder + 'MyCouchDBClient\' + sAdmNo + '_картоснова.dm';
+    if FileExists(sBackgroundMapFile) then
+      DmxActiveX1.Insert_Map(sBackgroundMapFile);
     if chbxSatelliteOn.Checked then begin
       DmxActiveX1.Exec('#sasCache', m_sCacheDir);
       DmxActiveX1.Exec('#sasChart', m_sSasChart);
@@ -3402,15 +2813,6 @@ begin
     for i := 0 to jlConnectedGeoObjects.Count - 1 do begin
       jsGeo := jlConnectedGeoObjects.Items[i] as TJSONObject;
       sGUID := (jsGeo.Values['properties'] as TJSONObject).Values['guID'].Value;
-{
-      for j := 0 to m_ConnectedGeoObjects.Count - 1 do begin
-        geoInfo := m_ConnectedGeoObjects[j] as TGeoInfo;
-        if geoInfo.sGUID = sGUID then begin
-          geoInfo.jsGeo := CreateCopyJS(jsGeo, '', '') as TJSONObject;
-          System.Break;
-        end;
-      end;
-}
       index := m_ConnectedGeoObjects.GetIndexByKey(sGUID);
       if index >= 0 then begin
         geoInfo := m_ConnectedGeoObjects[index] as TGeoInfo;
@@ -3607,63 +3009,6 @@ begin
   Result := 0;
 end;
 
-{
-procedure TMyCouchDBClientForm.SwitchHighlightPara(node: TTreeNode; bSwitchOn: Boolean);
-var
-  sRTFText, sText: string;
-  pos1, pos2, iLine, iFirstVisibleLine: Integer;
-  ss: TStringStream;
-  editStream1: EDITSTREAM;
-  nodeData: TBookTreeNodeData;
-begin
-  if (node = nil) or (node.Data = nil) then
-    Exit;
-  nodeData := TBookTreeNodeData(node.Data);
-  if nodeData.m_nStartPos < 0 then
-    Exit;
-  richDocument.SelStart := nodeData.m_nStartPos;
-  richDocument.SelLength := nodeData.m_nEndPos - nodeData.m_nStartPos + 1;
-  ss := TStringStream.Create('');
-  try
-    editStream1.dwCookie := PDWORD(ss);
-    editStream1.dwError := 0;
-    editStream1.pfnCallback := @EditWriteToStream;
-    richDocument.Perform(EM_STREAMOUT, WPARAM(SF_RTF or SFF_SELECTION), LPARAM(@editStream1));
-    sRTFText := ss.DataString;
-    ss.Free;
-    sRTFText := AnsiReplaceStr(sRTFText, '\highlight0', '');
-    sRTFText := AnsiReplaceStr(sRTFText, '\highlight1', '');
-    sRTFText := AnsiReplaceStr(sRTFText, '\highlight2', '');
-    sRTFText := AnsiReplaceStr(sRTFText, '\red255\green255\blue0;', '');
-    sRTFText := AnsiReplaceStr(sRTFText, '\cf2', '');
-    if bSwitchOn then begin
-      if AnsiContainsStr(sRTFText, '\colortbl') then
-        sRTFText := AnsiReplaceStr(sRTFText, '\red0\green0\blue0;', '\red0\green0\blue0;\red255\green255\blue0;')
-      else
-        sRTFText := AnsiReplaceStr(sRTFText, #$D#$A'\viewkind4', #$7B'\colortbl;\red0\green0\blue0;\red255\green255\blue0;'#$7D#$D#$A'\viewkind4');
-      sRTFText := AnsiReplaceStr(sRTFText, '\pard', '\pard\highlight2');
-    end;
-    ss := TStringStream.Create(sRTFText);
-    editStream1.dwCookie := PDWORD(ss);
-    editStream1.dwError := 0;
-    editStream1.pfnCallback := @EditReadFromStream;
-    richDocument.Perform(EM_STREAMIN, WPARAM(SF_RTF or SFF_SELECTION), LPARAM(@editStream1));
-    if bSwitchOn then begin
-      iFirstVisibleLine := richDocument.Perform(EM_GETFIRSTVISIBLELINE, WPARAM(0), LPARAM(0));
-      if m_bScrollToHighlight then begin
-        iLine := richDocument.Perform(EM_EXLINEFROMCHAR, WPARAM(0), LPARAM(nodeData.m_nStartPos));
-        richDocument.Perform(EM_LINESCROLL, WPARAM(0), LPARAM(iLine - iFirstVisibleLine - 10));
-      end
-      else
-        richDocument.Perform(EM_LINESCROLL, WPARAM(0),
-            LPARAM(m_nFirstVisibleLineWhenMouseDown - iFirstVisibleLine));
-    end;
-  finally
-    ss.Free;
-  end;
-end;
-}
-
 procedure TMyCouchDBClientForm.EnablingActions(bEnable: Boolean);
 var
   node: TTreeNode;
@@ -3741,11 +3086,6 @@ begin
   UpdateInfoAndGeoCounters;
   memoGeo.Clear;
   i := 0;
-//  if geoInfo.jsGeo <> nil then
-//    sContent := geoInfo.jsGeo.ToJSON
-//  else
-//    sContent := geoInfo.jsAlpha.ToJSON;
-//  memoGeo.Lines.Add(UTF8Decode(sContent));
   if geoInfo.jsGeo <> nil then
     sContent := geoInfo.jsGeo.ToString
   else
@@ -3770,7 +3110,7 @@ end;
 
 procedure TMyCouchDBClientForm.ClearCurrentBook;
 var
-  sMyDataFolder: string;
+  sBackgroundMapFile: string;
 begin
   m_BookNodeInfoList.Clear;
   m_ParentDisplayedNode := nil;
@@ -3778,28 +3118,20 @@ begin
   pnOneOfConnectedInfo.Caption := '';
   m_ConnectedGeoObjects.Free;
   m_ConnectedGeoObjects := TGeoInfoList.Create;
-  if DmxActiveX1.Maps_Count > 0 then
+  if DmxActiveX1.Maps_Count > 0 then begin
+    sBackgroundMapFile := GetAppDataFolder + 'MyCouchDBClient\' + m_sAdmNo + '_картоснова.dm';
+    if FileExists(sBackgroundMapFile) then
+      DmxActiveX1.Delete_Map(sBackgroundMapFile);
     DmxActiveX1.Delete_Map(m_sMapFile);
+  end;
   m_sMapFile := '';
   m_sAdmNo := '';
   m_sBookCode := '';
-//  richDocument.Lines.Clear;
   m_nShift := 0;
   UpdateInfoAndGeoCounters;
   m_bBookHTMLReady := False;
   EnablingActions(False);
 end;
-
-{
-procedure TMyCouchDBClientForm.tvBooksChanging(Sender: TObject;
-  Node: TTreeNode; var AllowChange: Boolean);
-begin
-  AllowChange := True;
-  if (tvBooks.Selected = nil) or (tvBooks.Selected.Data = nil) then
-    Exit;
-  SwitchHighlightPara(tvBooks.Selected, False);
-end;
-}
 
 procedure TMyCouchDBClientForm.udConnectedInfoClick(Sender: TObject;
   Button: TUDBtnType);
@@ -3995,30 +3327,6 @@ begin
       Exit;
   end;
 end;
-
-{
-procedure TMyCouchDBClientForm.richDocumentMouseDown(Sender: TObject;
-  Button: TMouseButton; Shift: TShiftState; X, Y: Integer);
-var
-  p: TPoint;
-  c: Integer;
-  node: TTreeNode;
-begin
-  if m_ParentDisplayedNode = nil then
-    Exit;
-  p.X := X;
-  p.Y := Y;
-  c := richDocument.Perform(EM_CHARFROMPOS, WPARAM(0), LPARAM(@p));
-//  node := GetNodeContainingChar(c, m_ParentDisplayedNode);
-  node := m_BookNodeInfoList.GetNodeByStartPos(c);
-  if node <> nil then begin
-    m_bScrollToHighlight := False;
-    m_nFirstVisibleLineWhenMouseDown := richDocument.Perform(EM_GETFIRSTVISIBLELINE, WPARAM(0), LPARAM(0));
-    tvBooks.Selected := node;
-    m_bScrollToHighlight := True;
-  end;
-end;
-}
 
 function TMyCouchDBClientForm.IsAncestorOfThisNode(testNode, thisNode: TTreeNode): Boolean;
 var
@@ -4601,32 +3909,6 @@ begin
   EnablingActions(True);
 end;
 
-{
-procedure TMyCouchDBClientForm.ShowAlphaActionExecute(Sender: TObject);
-var
-  jlObjects: TJSONArray;
-  jsObject, jsAttributes: TJSONObject;
-  i: Integer;
-begin
-  jlObjects := TJSONArray.Create;
-  try
-    if not m_couchDB.GetAlphaObjects(m_sAdmNo, jlObjects) then begin
-      MessageDlg(Format('Ошибка при получении алфавитного указателя пособия %s: %s',
-          [m_sAdmNo, m_couchDB.m_sResultString]), mtError, [mbOK], 0);
-      Exit;
-    end;
-    lbxAlpha.Clear;
-    for i := 0 to jlObjects.Count - 1 do begin
-      jsAttributes := (jlObjects.Items[i] as TJSONObject).Values['attributes'] as TJSONObject;
-      lbxAlpha.AddItem(Format('%s %s', [jsAttributes.Values['name_rus'].Value,
-          jsAttributes.Values['txNomTerm'].Value]), nil);
-    end;
-  finally
-    jlObjects.Free;
-  end;
-end;
-}
-
 procedure TMyCouchDBClientForm.lbxConnectedGeoDrawItem(
   Control: TWinControl; Index: Integer; Rect: TRect;
   State: TOwnerDrawState);
@@ -4680,14 +3962,10 @@ begin
   sHeader := Format('<head><meta charset="utf-8"><title>%s</title>' +
       '<link href="styles/style.css" rel="stylesheet" type="text/css"></head>', [m_sAdmNo]);
   sHTMLContent := Format('<!DOCTYPE html><html>%s%s</html>', [sHeader, sHTMLContent]);
-  //sUTF8 := MyUTF8Encode('АБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯ');
   sUTF8 := MyUTF8Encode(sHTMLContent);
-  //sUTF8 := AnsiToUtf8(sHTMLContent);
-//  sHTMLFile := ExtractFilePath(Application.ExeName) + 'book.html';
   sHTMLFile := GetAppDataFolder + 'MyCouchDBClient\book.html';
   AssignFile(fHTML, sHTMLFile);
   Rewrite(fHTML);
-  //WriteLn(fHTML, sHTMLContent);
   WriteLn(fHTML, sUTF8);
   CloseFile(fHTML);
   wbBook.Navigate(sHTMLFile);
@@ -4706,30 +3984,6 @@ begin
   EnablingActions(True);
   tvBooks.SetFocus;
 end;
-
-{
-procedure TMyCouchDBClientForm.ExportNestedDocumentsToHTML(node: TTreeNode;
-    var sHTMLContent: string);
-var
-  i: Integer;
-  sParentCode, sParentDocType: string;
-begin
-  if node = nil then
-    Exit;
-  if node.Data = nil then
-    Exit;
-  if (node.Parent <> nil) and (node.Parent.Data <> nil) then begin
-    sParentCode := TBookTreeNodeData(node.Parent.Data).m_jsObject.Values['code'].Value;
-    sParentDocType := GetDocType(sParentCode);
-    if sParentDocType = 'tableRow' then
-      Exit;
-  end;
-  ExportDocumentToHTML(node, sHTMLContent, '');
-  m_BookNodes.AddObject(TBookTreeNodeData(node.Data).m_jsObject.Values['_id'].Value, node);
-  for i := 0 to node.Count - 1 do
-    ExportNestedDocumentsToHTML(node.Item[i], sHTMLContent);
-end;
-}
 
 procedure TMyCouchDBClientForm.ExportNestedDocumentsToHTML(node: TTreeNode;
     ssHTMLContent: TStringStream);
@@ -4989,8 +4243,6 @@ begin
                 bFreeHeaders := True;
               end;
               SetLength(textSettings.tabs, ssColumns.Count - 1);
-//              maxFieldSize := (Round(richDocument.ClientWidth / Screen.PixelsPerInch * 72) -
-//                  textSettings.rightIndent - textSettings.firstIndent) div ssColumns.Count;
               maxFieldSize := (Round(wbBook.ClientWidth / Screen.PixelsPerInch * 72) -
                   textSettings.rightIndent - textSettings.firstIndent) div ssColumns.Count;
               for i := 0 to ssColumns.Count - 2 do
@@ -5092,7 +4344,6 @@ var
   chKey: Char;
   key: Word;
 begin
-//  MessageDlg(Format('Сработало событие %s', [EventType]), mtInformation, [mbOK], 0);
   if EventType = 'keypress' then begin
     chKey := Chr(EventObject.keyCode);
     if chKey = 'i' then
