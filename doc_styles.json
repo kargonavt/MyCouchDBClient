@@ -1966,7 +1966,7 @@
 				},
 				{
 					"context": "I_AIDMain",
-					"attribute": "('%s          %s',[txHEIGHT,txVERLEN])",
+					"attribute": "('%s          %s',[txVERLEN,txHEIGHT])",
 					"style": "ST_FieldLeftIndent"
 				}
 			]

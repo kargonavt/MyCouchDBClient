@@ -404,7 +404,7 @@ function TS101Catalogue.ReadFromJSON(fileName, logName: string): Boolean;
 var
   fs, logs: TFileStream;
   size: Integer;
-  buffer: TArray<Byte>;
+  buffer, errorBuffer: TArray<Byte>;
   iYear, iMonth, iDay, code, iItem, iListedValue, iChild, iAllowedValue: Integer;
   iInformationBinding, iFeatureBinding: Integer;
   iPermittedPrimitive, iTopologicConstraint: Integer;
@@ -418,6 +418,7 @@ var
   _jlItems, _jlListedValues, _jlChildren, _jlAttributeValueConstraints,
       _jlAttributes, _jlInformationBindings, _jlFeatureBindings,
       _jlTopologicConstraints, _jlPermittedPrimitives: TJSONArray;
+  DestEncoding: TEncoding;
 begin
   Result := False;
   if (fileName = '') or not FileExists(fileName) then Exit;
@@ -431,6 +432,7 @@ begin
   fs.Read(buffer[0], size);
   fs.Free;
   _jsCatalogue := nil;
+  DestEncoding := TEncoding.ANSI;
   try
     _jsCatalogue := TJSONObject.ParseJSONValue(buffer, 0) as TJSONObject;
     if _jsCatalogue = nil then Exit;
@@ -508,7 +510,8 @@ begin
           if not ImportAttributesFromJSON(_jlChildren,
               TAttributeRefArray(TComplexAttributeItem(item).children), sError) then begin
             sError := 'Ошибки в дочерних атрибутах составного атрибута ' + sCode + ':'#10 + sError;
-            logs.Write(PChar(sError)^, Length(sError));
+            errorBuffer := DestEncoding.GetBytes(sError);
+            logs.Write(errorBuffer[0], Length(errorBuffer));
             bError := True;
           end;
           _jlAttributeValueConstraints := _jsItem.Values['attributeValueConstraints'] as TJSONArray;
@@ -516,7 +519,8 @@ begin
               TAttributeValueConstraintArray(TComplexAttributeItem(item).attributeValueConstraints),
               sError) then begin
             sError := 'Ошибки в атрибутивных ограничениях составного атрибута ' + sCode + ':'#10 + sError;
-            logs.Write(PChar(sError)^, Length(sError));
+            errorBuffer := DestEncoding.GetBytes(sError);
+            logs.Write(errorBuffer[0], Length(errorBuffer));
             bError := True;
           end;
         end
@@ -525,7 +529,8 @@ begin
           if not ImportAttributesFromJSON(_jlChildren,
               TAttributeRefArray(TComplexAttributeItem(item).children), sError) then begin
             sError := 'Ошибки в дочерних атрибутах составного атрибута ' + sCode + ':'#10 + sError;
-            logs.Write(PChar(sError)^, Length(sError));
+            errorBuffer := DestEncoding.GetBytes(sError);
+            logs.Write(errorBuffer[0], Length(errorBuffer));
             bError := True;
           end;
           _jlAttributeValueConstraints := _jsItem.Values['attributeValueConstraints'] as TJSONArray;
@@ -533,7 +538,8 @@ begin
               TAttributeValueConstraintArray(TComplexAttributeItem(item).attributeValueConstraints),
               sError) then begin
             sError := 'Ошибки в атрибутивных ограничениях составного атрибута ' + sCode + ':'#10 + sError;
-            logs.Write(PChar(sError)^, Length(sError));
+            errorBuffer := DestEncoding.GetBytes(sError);
+            logs.Write(errorBuffer[0], Length(errorBuffer));
             bError := True;
           end;
         end
@@ -545,7 +551,8 @@ begin
           if not ImportAttributesFromJSON(_jlAttributes,
               TAttributeRefArray(TObjectItem(item).attributes), sError) then begin
             sError := 'Ошибки в атрибутах класса ' + sCode + ':'#10 + sError;
-            logs.Write(PChar(sError)^, Length(sError));
+            errorBuffer := DestEncoding.GetBytes(sError);
+            logs.Write(errorBuffer[0], Length(errorBuffer));
             bError := True;
           end;
           _jlAttributeValueConstraints := _jsItem.Values['attributeValueConstraints'] as TJSONArray;
@@ -553,7 +560,8 @@ begin
               TAttributeValueConstraintArray(TObjectItem(item).attributeValueConstraints),
               sError) then begin
             sError := 'Ошибки в атрибутивных ограничениях класса ' + sCode + ':'#10 + sError;
-            logs.Write(PChar(sError)^, Length(sError));
+            errorBuffer := DestEncoding.GetBytes(sError);
+            logs.Write(errorBuffer[0], Length(errorBuffer));
             bError := True;
           end;
           TObjectItem(item).isAbstract := _jsItem.Values['isAbstract'] is TJSONTrue;
@@ -570,7 +578,8 @@ begin
               binding := TBinding.Create;
               if not ImportBindingFromJSON(_jsInformationBinding, binding, sError) then begin
                 sError := 'Ошибки в связи ' + binding.role + ':'#10 + sError;
-                logs.Write(PChar(sError)^, Length(sError));
+                errorBuffer := DestEncoding.GetBytes(sError);
+                logs.Write(errorBuffer[0], Length(errorBuffer));
                 bError := True;
               end;
               TFeatureOrInfoItem(item).informationBindings[iInformationBinding] := binding;
@@ -583,7 +592,8 @@ begin
                 featureBinding := TFeatureBinding.Create;
                 if not ImportBindingFromJSON(_jsFeatureBinding, TBinding(featureBinding), sError) then begin
                   sError := 'Ошибки в связи ' + featureBinding.role + ':'#10 + sError;
-                  logs.Write(PChar(sError)^, Length(sError));
+                  errorBuffer := DestEncoding.GetBytes(sError);
+                  logs.Write(errorBuffer[0], Length(errorBuffer));
                   bError := True;
                 end;
                 _jlTopologicConstraints := _jsFeatureBinding.Values['topologicConstraints'] as TJSONArray;
@@ -643,11 +653,13 @@ begin
       items.Sort(CompareCatalogueItems);
       InheritAttributes;
       sError := 'Каталог успешно загружен'#10;
-      logs.Write(PChar(sError)^, Length(sError));
+      errorBuffer := DestEncoding.GetBytes(sError);
+      logs.Write(errorBuffer[0], Length(errorBuffer));
     end;
     Result := not bError;
   finally
     _jsCatalogue.Free;
+    SetLength(errorBuffer, 0);
     SetLength(buffer, 0);
     logs.Free;
   end;

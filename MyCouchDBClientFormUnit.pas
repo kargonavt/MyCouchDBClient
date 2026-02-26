@@ -381,7 +381,7 @@ function dm_Recolor(Path: PAnsiChar): Integer; stdcall;
 
 var
   MyCouchDBClientForm: TMyCouchDBClientForm;
-  fLog: TextFile;
+//  fLog: TextFile;
 
 implementation
 
@@ -834,8 +834,8 @@ begin
   if bOK then
     BooksActionExecute(Self);
 /////////////////////////////////////////////////////////////////////
-  AssignFile(fLog, sLogFile);
-  Rewrite(fLog);
+//  AssignFile(fLog, sLogFile);
+//  Rewrite(fLog);
 /////////////////////////////////////////////////////////////////////
 end;
 
@@ -1998,7 +1998,7 @@ begin
     end;
     DmxActiveX1.Save_Project(sMyDataFolder + 'geo.prj');
   end;
-  CloseFile(fLog);
+//  CloseFile(fLog);
 end;
 
 procedure TMyCouchDBClientForm.LoadJSONActionExecute(Sender: TObject);
