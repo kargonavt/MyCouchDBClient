@@ -63366,6 +63366,17 @@
             "roletype": "association",
             "targetFeature": "I_Item3_RadNav",
             "attributeValueConstraints": []
+          },
+          {
+            "association": null,
+            "multiplicity": {
+              "lower": 0,
+              "upper": 1
+            },
+            "role": "row",
+            "roletype": "association",
+            "targetFeature": "I_TabLin",
+            "attributeValueConstraints": []
           }
         ],
         "isAbstract": false,
@@ -63559,6 +63570,17 @@
             "role": "CorRadNav",
             "roletype": "association",
             "targetFeature": "I_Item3_RadNav",
+            "attributeValueConstraints": []
+          },
+          {
+            "association": null,
+            "multiplicity": {
+              "lower": 0,
+              "upper": 1
+            },
+            "role": "row",
+            "roletype": "association",
+            "targetFeature": "I_TabLin",
             "attributeValueConstraints": []
           }
         ],
@@ -63857,6 +63879,17 @@
             "role": "ProvidesTechGeo",
             "roletype": "association",
             "targetFeature": "I_SupInf",
+            "attributeValueConstraints": []
+          },
+          {
+            "association": null,
+            "multiplicity": {
+              "lower": 0,
+              "upper": 1
+            },
+            "role": "row",
+            "roletype": "association",
+            "targetFeature": "I_TabLin",
             "attributeValueConstraints": []
           }
         ],
