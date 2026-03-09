@@ -562,7 +562,7 @@ var
   size: Integer;
 //  buffer, msBuffer: TArray<Byte>;
   buffer: TBytes;
-  js, jsPatch, jsObject: TJSONObject;
+  js, jsPatch, jsObject, jsAttributes: TJSONObject;
   sAdmNo, sBookCode: string;
   DestEncoding: TEncoding;
 //  sContent, sContentTemp: string;
@@ -658,8 +658,18 @@ begin
       sAdmNo := '9956';
       (jsObject.Values['attributes'] as TJSONObject).AddPair('admNom', sAdmNo);
     end
-    else
-      sAdmNo := (jsObject.Values['attributes'] as TJSONObject).Values['admNom'].Value;
+    else begin
+      jsAttributes := jsObject.Values['attributes'] as TJSONObject;
+      if jsAttributes = nil then begin
+        sError := Format('У объекта %s нет агрегатного свойства attributes', [sBookCode]);
+        Exit;
+      end;
+      if jsAttributes.Values['admNom'] = nil then begin
+        sError := Format('У объекта %s нет атрибута admNom', [sBookCode]);
+        Exit;
+      end;
+      sAdmNo := jsAttributes.Values['admNom'].Value;
+    end;
     if MainBookObjectExistsInDB(jsObject) then begin
       if MessageDlg(Format('Книга %s существует в БД. Заменить?', [sAdmNo]),
           mtInformation, [mbYes, mbNo], 0) = mrNo then begin

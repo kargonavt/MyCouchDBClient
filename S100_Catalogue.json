@@ -15706,7 +15706,7 @@
           {
             "code": "valID",
             "multiplicity": {
-              "lower": 1,
+              "lower": 0,
               "upper": 1
             },
             "sequential": false,
@@ -16181,6 +16181,16 @@
             },
             "sequential": false,
             "voidable": true,
+            "allowedValues": []
+          },
+          {
+            "code": "emisClass",
+            "multiplicity": {
+              "lower": 0,
+              "upper": 1
+            },
+            "sequential": false,
+            "voidable": false,
             "allowedValues": []
           }
         ],
@@ -22185,6 +22195,16 @@
             "sequential": false,
             "voidable": true,
             "allowedValues": []
+          },
+          {
+            "code": "feaNam",
+            "multiplicity": {
+              "lower": 0,
+              "upper": "*"
+            },
+            "sequential": false,
+            "voidable": false,
+            "allowedValues": []
           }
         ],
         "attributeValueConstraints": [
@@ -23354,6 +23374,17 @@
             "roletype": "association",
             "targetFeature": "I_LS4",
             "attributeValueConstraints": []
+          },
+          {
+            "association": null,
+            "multiplicity": {
+              "lower": 0,
+              "upper": 1
+            },
+            "role": "Sign_Inf",
+            "roletype": "association",
+            "targetFeature": "I_LOL_Light",
+            "attributeValueConstraints": []
           }
         ],
         "isAbstract": false,
@@ -23776,6 +23807,17 @@
             "roletype": "association",
             "targetFeature": "I_LS4",
             "attributeValueConstraints": []
+          },
+          {
+            "association": null,
+            "multiplicity": {
+              "lower": 0,
+              "upper": 1
+            },
+            "role": "Sign_Inf",
+            "roletype": "association",
+            "targetFeature": "I_LOL_Light",
+            "attributeValueConstraints": []
           }
         ],
         "isAbstract": false,
@@ -24170,6 +24212,17 @@
             "role": "SignGr4",
             "roletype": "association",
             "targetFeature": "I_LS4",
+            "attributeValueConstraints": []
+          },
+          {
+            "association": null,
+            "multiplicity": {
+              "lower": 0,
+              "upper": 1
+            },
+            "role": "Sign_Inf",
+            "roletype": "association",
+            "targetFeature": "I_LOL_Light",
             "attributeValueConstraints": []
           }
         ],
@@ -24877,6 +24930,16 @@
             "sequential": false,
             "voidable": true,
             "allowedValues": []
+          },
+          {
+            "code": "feaNam",
+            "multiplicity": {
+              "lower": 0,
+              "upper": "*"
+            },
+            "sequential": false,
+            "voidable": false,
+            "allowedValues": []
           }
         ],
         "attributeValueConstraints": [
@@ -25455,7 +25518,19 @@
           }
         ],
         "featureUseType": "",
-        "informationBindings": [],
+        "informationBindings": [
+          {
+            "association": null,
+            "multiplicity": {
+              "lower": 0,
+              "upper": 1
+            },
+            "role": "Sign_Inf",
+            "roletype": "association",
+            "targetFeature": "I_LOL_Light",
+            "attributeValueConstraints": []
+          }
+        ],
         "isAbstract": false,
         "name": "Дневной ориентир, несветящий знак",
         "parent": "_19_BoyBcn",
@@ -27024,6 +27099,30 @@
             "targetFeature": "PhysAIS",
             "attributeValueConstraints": [],
             "topologicConstraints": []
+          },
+          {
+            "association": null,
+            "multiplicity": {
+              "lower": 0,
+              "upper": "*"
+            },
+            "role": "Obj_LinBord",
+            "roletype": "association",
+            "targetFeature": "BordLine",
+            "attributeValueConstraints": [],
+            "topologicConstraints": []
+          },
+          {
+            "association": null,
+            "multiplicity": {
+              "lower": 0,
+              "upper": "*"
+            },
+            "role": "Obj_IntBord",
+            "roletype": "association",
+            "targetFeature": "IntBord",
+            "attributeValueConstraints": [],
+            "topologicConstraints": []
           }
         ],
         "featureUseType": "",
@@ -28365,6 +28464,18 @@
             "role": "Obj_LinBord",
             "roletype": "association",
             "targetFeature": "BordLine",
+            "attributeValueConstraints": [],
+            "topologicConstraints": []
+          },
+          {
+            "association": null,
+            "multiplicity": {
+              "lower": 0,
+              "upper": "*"
+            },
+            "role": "Obj_IntBord",
+            "roletype": "association",
+            "targetFeature": "IntBord",
             "attributeValueConstraints": [],
             "topologicConstraints": []
           }
@@ -37649,6 +37760,17 @@
             "roletype": "association",
             "targetFeature": "I_RTLcol9",
             "attributeValueConstraints": []
+          },
+          {
+            "association": null,
+            "multiplicity": {
+              "lower": 0,
+              "upper": "*"
+            },
+            "role": "cell",
+            "roletype": "association",
+            "targetFeature": "I_TabSell",
+            "attributeValueConstraints": []
           }
         ],
         "isAbstract": false,
@@ -37731,6 +37853,18 @@
             "role": "Obj_LinBord",
             "roletype": "association",
             "targetFeature": "BordLine",
+            "attributeValueConstraints": [],
+            "topologicConstraints": []
+          },
+          {
+            "association": null,
+            "multiplicity": {
+              "lower": 0,
+              "upper": "*"
+            },
+            "role": "Obj_IntBord",
+            "roletype": "association",
+            "targetFeature": "IntBord",
             "attributeValueConstraints": [],
             "topologicConstraints": []
           }
@@ -51835,6 +51969,18 @@
             "targetFeature": "BordLine",
             "attributeValueConstraints": [],
             "topologicConstraints": []
+          },
+          {
+            "association": null,
+            "multiplicity": {
+              "lower": 0,
+              "upper": "*"
+            },
+            "role": "Obj_LinBord",
+            "roletype": "association",
+            "targetFeature": "CoastLine",
+            "attributeValueConstraints": [],
+            "topologicConstraints": []
           }
         ],
         "featureUseType": "",
@@ -52560,7 +52706,20 @@
         "definition": "Комбинация клеток, сетей, плотов и поплавков или вех, в которых искусственным путем выводятся рыбы или раковины. Иногда называется рыбная ферма.",
         "definitionSourceIdentifier": "",
         "citationTitle": "S-57 Приложение А Глава 1 - Классы объектов, изд. 3.1",
-        "featureBindings": [],
+        "featureBindings": [
+          {
+            "association": null,
+            "multiplicity": {
+              "lower": 0,
+              "upper": "*"
+            },
+            "role": "Obj_LinBord",
+            "roletype": "association",
+            "targetFeature": "BordLine",
+            "attributeValueConstraints": [],
+            "topologicConstraints": []
+          }
+        ],
         "featureUseType": "",
         "informationBindings": [],
         "isAbstract": false,
@@ -62042,7 +62201,6 @@
               2,
               3,
               4,
-              8,
               5,
               6,
               7
@@ -62056,6 +62214,16 @@
             },
             "sequential": false,
             "voidable": true,
+            "allowedValues": []
+          },
+          {
+            "code": "admNom",
+            "multiplicity": {
+              "lower": 0,
+              "upper": 1
+            },
+            "sequential": false,
+            "voidable": false,
             "allowedValues": []
           }
         ],
@@ -63052,6 +63220,17 @@
             "roletype": "association",
             "targetFeature": "I_Item3_RadNav",
             "attributeValueConstraints": []
+          },
+          {
+            "association": null,
+            "multiplicity": {
+              "lower": 0,
+              "upper": 1
+            },
+            "role": "row",
+            "roletype": "association",
+            "targetFeature": "I_TabLin",
+            "attributeValueConstraints": []
           }
         ],
         "isAbstract": false,
@@ -63263,7 +63442,7 @@
           {
             "code": "secActVal",
             "multiplicity": {
-              "lower": 1,
+              "lower": 0,
               "upper": 1
             },
             "sequential": false,
@@ -68662,7 +68841,7 @@
             },
             "role": "next",
             "roletype": "association",
-            "targetFeature": "I_3003P1",
+            "targetFeature": "I_SysPart",
             "attributeValueConstraints": []
           },
           {
@@ -68673,7 +68852,7 @@
             },
             "role": "next",
             "roletype": "association",
-            "targetFeature": "I_3001_2PSNS",
+            "targetFeature": "I_3003P1",
             "attributeValueConstraints": []
           }
         ],
@@ -68726,12 +68905,23 @@
           {
             "association": null,
             "multiplicity": {
-              "lower": 1,
+              "lower": 0,
               "upper": 1
             },
             "role": "first",
             "roletype": "aggregation",
             "targetFeature": "I_Parag",
+            "attributeValueConstraints": []
+          },
+          {
+            "association": null,
+            "multiplicity": {
+              "lower": 0,
+              "upper": 1
+            },
+            "role": "first",
+            "roletype": "aggregation",
+            "targetFeature": "I_Illus",
             "attributeValueConstraints": []
           }
         ],
@@ -68783,7 +68973,7 @@
           }
         ],
         "isAbstract": false,
-        "name": "Руководство Огни и знаки",
+        "name": "Описание СНО руководства Огни и знаки",
         "parent": "I_LSObjs",
         "type": "Information"
       }
@@ -69962,6 +70152,17 @@
             },
             "role": "next",
             "roletype": "association",
+            "targetFeature": "I_ListAbbr",
+            "attributeValueConstraints": []
+          },
+          {
+            "association": null,
+            "multiplicity": {
+              "lower": 0,
+              "upper": 1
+            },
+            "role": "next",
+            "roletype": "association",
             "targetFeature": "I_Tab",
             "attributeValueConstraints": []
           }
@@ -70775,6 +70976,17 @@
             "role": "next",
             "roletype": "association",
             "targetFeature": "I_AnchorTab",
+            "attributeValueConstraints": []
+          },
+          {
+            "association": null,
+            "multiplicity": {
+              "lower": 0,
+              "upper": 1
+            },
+            "role": "next",
+            "roletype": "association",
+            "targetFeature": "I_3003RTChain",
             "attributeValueConstraints": []
           }
         ],
@@ -72132,6 +72344,17 @@
             "role": "first",
             "roletype": "aggregation",
             "targetFeature": "I_ListAbbr",
+            "attributeValueConstraints": []
+          },
+          {
+            "association": null,
+            "multiplicity": {
+              "lower": 0,
+              "upper": 1
+            },
+            "role": "first",
+            "roletype": "aggregation",
+            "targetFeature": "I_Illus",
             "attributeValueConstraints": []
           }
         ],
@@ -75510,6 +75733,61 @@
             "roletype": "association",
             "targetFeature": "I_3001_2RM",
             "attributeValueConstraints": []
+          },
+          {
+            "association": null,
+            "multiplicity": {
+              "lower": 0,
+              "upper": 1
+            },
+            "role": "next",
+            "roletype": "association",
+            "targetFeature": "I_3001_2PSNS",
+            "attributeValueConstraints": []
+          },
+          {
+            "association": null,
+            "multiplicity": {
+              "lower": 0,
+              "upper": 1
+            },
+            "role": "next",
+            "roletype": "association",
+            "targetFeature": "I_3003RTL",
+            "attributeValueConstraints": []
+          },
+          {
+            "association": null,
+            "multiplicity": {
+              "lower": 0,
+              "upper": 1
+            },
+            "role": "first",
+            "roletype": "aggregation",
+            "targetFeature": "I_RTAGenInf",
+            "attributeValueConstraints": []
+          },
+          {
+            "association": null,
+            "multiplicity": {
+              "lower": 0,
+              "upper": 1
+            },
+            "role": "next",
+            "roletype": "association",
+            "targetFeature": "I_RegName",
+            "attributeValueConstraints": []
+          },
+          {
+            "association": null,
+            "multiplicity": {
+              "lower": 0,
+              "upper": 1
+            },
+            "role": "first",
+            "roletype": "aggregation",
+            "targetFeature": "I_Tab",
+            "attributeValueConstraints": []
           }
         ],
         "isAbstract": false,
@@ -75944,6 +76222,17 @@
             "role": "next",
             "roletype": "association",
             "targetFeature": "I_SEAARE",
+            "attributeValueConstraints": []
+          },
+          {
+            "association": null,
+            "multiplicity": {
+              "lower": 0,
+              "upper": 1
+            },
+            "role": "first",
+            "roletype": "aggregation",
+            "targetFeature": "I_Tab",
             "attributeValueConstraints": []
           }
         ],
@@ -77643,6 +77932,17 @@
             "role": "first",
             "roletype": "aggregation",
             "targetFeature": "I_Coord",
+            "attributeValueConstraints": []
+          },
+          {
+            "association": null,
+            "multiplicity": {
+              "lower": 0,
+              "upper": 1
+            },
+            "role": "next",
+            "roletype": "association",
+            "targetFeature": "I_RegName",
             "attributeValueConstraints": []
           }
         ],
@@ -82552,6 +82852,16 @@
             "sequential": false,
             "voidable": true,
             "allowedValues": []
+          },
+          {
+            "code": "nomNatSpel",
+            "multiplicity": {
+              "lower": 0,
+              "upper": 1
+            },
+            "sequential": false,
+            "voidable": false,
+            "allowedValues": []
           }
         ],
         "attributeValueConstraints": [],
@@ -83649,6 +83959,17 @@
             "roletype": "association",
             "targetFeature": "I_Parag",
             "attributeValueConstraints": []
+          },
+          {
+            "association": null,
+            "multiplicity": {
+              "lower": 0,
+              "upper": 1
+            },
+            "role": "first",
+            "roletype": "aggregation",
+            "targetFeature": "I_TabLin",
+            "attributeValueConstraints": []
           }
         ],
         "isAbstract": false,
@@ -83685,6 +84006,16 @@
               14,
               15
             ]
+          },
+          {
+            "code": "spelNam",
+            "multiplicity": {
+              "lower": 0,
+              "upper": 1
+            },
+            "sequential": false,
+            "voidable": false,
+            "allowedValues": []
           }
         ],
         "attributeValueConstraints": [],
@@ -83805,6 +84136,17 @@
             "roletype": "association",
             "targetFeature": "I_3003P2",
             "attributeValueConstraints": []
+          },
+          {
+            "association": null,
+            "multiplicity": {
+              "lower": 0,
+              "upper": 1
+            },
+            "role": "first",
+            "roletype": "aggregation",
+            "targetFeature": "I_SysPart",
+            "attributeValueConstraints": []
           }
         ],
         "isAbstract": false,
@@ -83900,6 +84242,17 @@
             "role": "next",
             "roletype": "association",
             "targetFeature": "I_3003P4",
+            "attributeValueConstraints": []
+          },
+          {
+            "association": null,
+            "multiplicity": {
+              "lower": 0,
+              "upper": 1
+            },
+            "role": "first",
+            "roletype": "aggregation",
+            "targetFeature": "I_SysPart",
             "attributeValueConstraints": []
           }
         ],
@@ -84108,7 +84461,7 @@
             },
             "role": "first",
             "roletype": "aggregation",
-            "targetFeature": "I_RTAGenInf",
+            "targetFeature": "I_3001_2RLM",
             "attributeValueConstraints": []
           }
         ],
@@ -84551,17 +84904,6 @@
         "definitionSourceIdentifier": null,
         "citationTitle": null,
         "informationBindings": [
-          {
-            "association": null,
-            "multiplicity": {
-              "lower": 1,
-              "upper": 1
-            },
-            "role": "next",
-            "roletype": "association",
-            "targetFeature": "I_3001_2PRLM",
-            "attributeValueConstraints": []
-          },
           {
             "association": null,
             "multiplicity": {
@@ -85217,17 +85559,6 @@
               "lower": 1,
               "upper": 1
             },
-            "role": "next",
-            "roletype": "association",
-            "targetFeature": "I_3001_2PRM",
-            "attributeValueConstraints": []
-          },
-          {
-            "association": null,
-            "multiplicity": {
-              "lower": 1,
-              "upper": 1
-            },
             "role": "first",
             "roletype": "aggregation",
             "targetFeature": "I_RTAGenInf",
@@ -85251,34 +85582,23 @@
           {
             "association": null,
             "multiplicity": {
-              "lower": 0,
-              "upper": 1
-            },
-            "role": "next",
-            "roletype": "association",
-            "targetFeature": "I_3001PRPS",
-            "attributeValueConstraints": []
-          },
-          {
-            "association": null,
-            "multiplicity": {
-              "lower": 0,
-              "upper": 1
-            },
-            "role": "next",
-            "roletype": "association",
-            "targetFeature": "I_3002PRTRP",
-            "attributeValueConstraints": []
-          },
-          {
-            "association": null,
-            "multiplicity": {
-              "lower": 0,
+              "lower": 1,
               "upper": 1
             },
             "role": "first",
             "roletype": "aggregation",
-            "targetFeature": "I_RTAGenInf",
+            "targetFeature": "I_3001_2RM",
+            "attributeValueConstraints": []
+          },
+          {
+            "association": null,
+            "multiplicity": {
+              "lower": 1,
+              "upper": 1
+            },
+            "role": "next",
+            "roletype": "association",
+            "targetFeature": "I_3001_2PRLM",
             "attributeValueConstraints": []
           }
         ],
@@ -85302,9 +85622,9 @@
               "lower": 1,
               "upper": 1
             },
-            "role": "next",
-            "roletype": "association",
-            "targetFeature": "I_3001_2PRTL",
+            "role": "first",
+            "roletype": "aggregation",
+            "targetFeature": "I_3001_2KKS",
             "attributeValueConstraints": []
           },
           {
@@ -85313,9 +85633,9 @@
               "lower": 1,
               "upper": 1
             },
-            "role": "first",
-            "roletype": "aggregation",
-            "targetFeature": "I_RTAGenInf",
+            "role": "next",
+            "roletype": "association",
+            "targetFeature": "I_3001_2PRM",
             "attributeValueConstraints": []
           }
         ],
@@ -85333,17 +85653,6 @@
         "definitionSourceIdentifier": null,
         "citationTitle": null,
         "informationBindings": [
-          {
-            "association": null,
-            "multiplicity": {
-              "lower": 1,
-              "upper": 1
-            },
-            "role": "next",
-            "roletype": "association",
-            "targetFeature": "I_3001_2PRLM",
-            "attributeValueConstraints": []
-          },
           {
             "association": null,
             "multiplicity": {
@@ -94482,17 +94791,6 @@
               "lower": 0,
               "upper": 1
             },
-            "role": "first",
-            "roletype": "aggregation",
-            "targetFeature": "I_BookPart",
-            "attributeValueConstraints": []
-          },
-          {
-            "association": null,
-            "multiplicity": {
-              "lower": 0,
-              "upper": 1
-            },
             "role": "next",
             "roletype": "association",
             "targetFeature": "I_BookPart",
@@ -102588,6 +102886,17 @@
             "roletype": "association",
             "targetFeature": "I_RegimRegs",
             "attributeValueConstraints": []
+          },
+          {
+            "association": null,
+            "multiplicity": {
+              "lower": 0,
+              "upper": 1
+            },
+            "role": "first",
+            "roletype": "aggregation",
+            "targetFeature": "I_BookPart",
+            "attributeValueConstraints": []
           }
         ],
         "isAbstract": false,
@@ -104474,6 +104783,26 @@
         "quantitySpecification": null,
         "type": "Attribute",
         "valueType": "enumeration"
+      }
+    },
+    {
+      "row": {
+        "definition": null,
+        "definitionSourceIdentifier": null,
+        "citationTitle": null,
+        "isAbstract": false,
+        "name": "Строка в таблице",
+        "type": "Role"
+      }
+    },
+    {
+      "cell": {
+        "definition": null,
+        "definitionSourceIdentifier": null,
+        "citationTitle": null,
+        "isAbstract": false,
+        "name": "Ячейка в таблице",
+        "type": "Role"
       }
     },
     {

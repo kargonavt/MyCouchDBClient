@@ -835,6 +835,11 @@
 					"style": "ST_Common",
 					"context": "I_Pilot/../I_Tab"
 					"columnsAttr": "columNam"
+				},
+				{
+					"style": "ST_Common",
+					"context": "I_RadAID/../I_Tab"
+					"columnsAttr": "columNam"
 				}
 			]
 		},
@@ -1094,6 +1099,11 @@
 					"context": "I_KindCha",
 					"style": "ST_HeaderBU12",
 					"attribute": "spelNam"
+				},
+				{
+					"style": "ST_HeaderBU10",
+					"attribute": "spelNam",
+					"where": "everywhere"
 				}
 			]
 		},
@@ -2091,7 +2101,14 @@
 		"MIPARE": {
 			"display": [
 				{
-					"attribute": "('Боевая подготовка: %s',[name_rus])"
+					"attribute": "('%s %s',[#name,name_rus])"
+				}
+			]
+		},
+		"RESARE": {
+			"display": [
+				{
+					"attribute": "('%s №%s',[#name,name_rus])"
 				}
 			]
 		},
@@ -2184,78 +2201,6 @@
 				{
 					"attribute": "('%s - %s', [admNom, #name])",
 					"where": "tree"
-				}
-			]
-		},
-		"I_ResAreDesc": {
-			"type": "tableRow"
-			"display": [
-				{
-					"attribute": "spelNam",
-					"where": "tree"
-				},
-				{
-					"headers": [
-						["Район", "Номер точки", "Координаты", "Номера карт", "Примечание"]
-					],
-					"values": ["nomRus", "poinNum", "txPlcm", "chartList", "('%s\n%s', [comment, objDesc])"],
-					"context": "I_RegimRegs",
-					"style": "ST_Military",
-					"condition": "CATREA=9"
-				},
-				{
-					"headers": [
-						["Район", "Номер точки", "Координаты", "Номера карт", "Примечание"]
-					],
-					"values": ["('%s\n%s', [nomRus, spelNam])", "poinNum", "txPlcm", "chartList", "comment"],
-					"context": "I_RegimRegs",
-					"style": "ST_MinesDanger",
-					"condition": "CATREA=14"
-				},
-				{
-					"headers": [
-						["Порт", "Страна", "Координаты", "Номер карты", "Ширина тер. вод (мили), рек. подход"]
-					],
-					"values": ["spelNam", "objDesc", "txPlcm", "chartList", "comment"],
-					"context": "I_RegimRegs",
-					"style": "ST_EnterTerr",
-					"condition": "CATREA=24"
-				},
-				{
-					"headers": [
-						["Порт", "Страна", "Координаты", "Номера карт"]
-					],
-					"values": ["spelNam", "objDesc", "txPlcm", "chartList"],
-					"context": "I_RegimRegs",
-					"style": "ST_EnterPort",
-					"condition": "CATREA=30"
-				},
-				{
-					"headers": [
-						["Положение", "Координаты", "Радиус", "От каких ветров защищено"]
-					],
-					"values": ["spelNam", "txPlcm", "objDesc", "comment"],
-					"context": "I_RegimRegs",
-					"style": "ST_StormShelter",
-					"condition": "CATREA=19"
-				}, 
-				{
-					"headers": [
-						["Номер района", "Номера точек", "Координаты точек", "Примечание (от каких ветров защищено, адм. номер НМК"]
-					],
-					"values": ["spelNam", "poinNum", "txPlcm", "chartList"],
-					"context": "I_RegimRegs",
-					"style": "ST_Storming",
-					"condition": "CATREA=18"
-				},
-				{
-					"headers": [
-						["Номер зоны", "Номер точки", "Координаты точек", "Примечание"]
-					],
-					"values": ["spelNam", "poinNum", "txPlcm", "comment"],
-					"context": "I_RegimRegs",
-					"style": "ST_NoFly",
-					"condition": "CATREA=5"
 				}
 			]
 		},
@@ -3216,6 +3161,11 @@
 			}
 		],
 		"I_ModNav": [
+			{
+				"info": "I_ResAreDesc",
+				"geo": "*",
+				"association": "areDesc"
+			},
 			{
 				"info": "I_Parag",
 				"geo": "*",

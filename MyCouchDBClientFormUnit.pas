@@ -2342,7 +2342,6 @@ var
   namedItem: TNamedItem;
   offsetsList: TKeyIValueList;
   p1, p2: TPoint;
-  bStop: Boolean;
 begin
   Result := False;
   if (jsFeatureCollection = nil) or (sMapName = '') then
@@ -2539,8 +2538,6 @@ begin
     if offset <> 0 then
       offsetsList.Add(TKeyIValue.Create(sID, offset));
     jsProperties := jsFeature.Values['properties'] as TJSONObject;
-    if sID = '2222-6DDE40D8-ACD2-4169-BB2A-E68FA07CC586' then
-      bStop := True;
     InsertAttributes(jsProperties, ssAttributes);
   end;
   offsetsList.Sort(CompareKeyIValueItems);
@@ -2774,7 +2771,6 @@ var
   jlConnectedGeoObjects, jlAlphaObjects: TJSONArray;
   sMyDataFolder, sLogFile: string;
   ssGeoList: TStringList;
-  bStop: Boolean;
 begin
   node := tvBooks.Selected;
   if node = nil then
@@ -2822,8 +2818,6 @@ begin
     ssGeoList := TStringList.Create;
     for i := 0 to m_ConnectedGeoObjects.Count - 1 do begin
       geoInfo := m_ConnectedGeoObjects[i] as TGeoInfo;
-      if (geoInfo.sGUID = '341C136F-53E9-4F63-8A38-77BBAEACA16D') or (geoInfo.sGUID = '8D608F38-7DB9-4202-BAB3-EB57749EE2C3') then
-        bStop := True;
       geoInfo.nCurrentInfoNode := 0;
       sValue := '';
       if geoInfo.jsAlpha <> nil then
@@ -3081,15 +3075,20 @@ begin
       bFound := True;
       System.Break;
     end;
-  if not bFound and (geoInfo.infoNodes.Count > 0) then
-    tvBooks.Select(geoInfo.infoNodes[0] as TTreeNode);
+  if not bFound and (geoInfo.infoNodes.Count > 0) then begin
+    infoNodeFromGeo := geoInfo.infoNodes[0] as TTreeNode;
+    if infoNodeFromGeo <> nil then
+      tvBooks.Select(infoNodeFromGeo);
+  end;
   UpdateInfoAndGeoCounters;
   memoGeo.Clear;
   i := 0;
   if geoInfo.jsGeo <> nil then
     sContent := geoInfo.jsGeo.ToString
+  else if geoInfo.jsAlpha <> nil then
+    sContent := geoInfo.jsAlpha.ToString
   else
-    sContent := geoInfo.jsAlpha.ToString;
+    sContent := '';
   memoGeo.Lines.Add(sContent);
   memoGeo.Perform(EM_LINESCROLL, WPARAM(0), LPARAM(-memoGeo.Lines.Count));
 end;
@@ -4142,6 +4141,9 @@ begin
   if (jsDocument = nil) or (jsDocument.Values['code'] = nil) then
     Exit;
   sCode := jsDocument.Values['code'].Value;
+  sID := jsDocument.Values['_id'].Value;
+//  WriteLn(fLog, Format('%s, %s', [sCode, sID]));
+//  Flush(fLog);
   bPictureIsPresent := False;
   if sCode = 'I_Illus' then begin
     sPictureName := GetPictureName(jsDocument);
@@ -4169,7 +4171,6 @@ begin
   jlDisplay := jsDocDescr.Values['display'] as TJSONArray;
   if jlDisplay = nil then
     Exit;
-  sID := jsDocument.Values['_id'].Value;
   sContext := GetDocContext(node);
   if GetDisplayIndexByContext(jsDocument, sContext) < 0 then
     sContext := '';
@@ -4249,8 +4250,12 @@ begin
                 textSettings.tabs[i] := textSettings.firstIndent + (i + 1) * maxFieldSize;
             end;
           end;
-        end
-        else if bFirstRow then
+        end;
+        if Length(textSettings.tabs) = 0 then begin
+          textSettings.Free;
+          Continue;
+        end;
+        if (jlHeaders = nil) and bFirstRow then
           jlHeaders := jsDisplay.Values['headers'] as TJSONArray;
         if jlHeaders <> nil then
           for iHeader := 0 to jlHeaders.Count - 1 do begin
