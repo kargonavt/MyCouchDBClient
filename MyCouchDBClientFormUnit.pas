@@ -201,6 +201,8 @@ type
     function GetKeyByIndex(index: Integer): string; override;
   end;
 
+  TAssociationDirection = (ForwardAssociation = 1, BackwardAssociation = 2);
+
   TMyCouchDBClientForm = class(TForm)
     ActionManager1: TActionManager;
     ActionMainMenuBar1: TActionMainMenuBar;
@@ -318,6 +320,7 @@ type
     m_sCacheDir: string;
     m_sSasChart: string;
     m_sClassifier: string;
+    m_bUseInternet: Boolean;
     m_bWasTableRow: Boolean;
     m_bIsParentTableRow: Boolean;
     m_sHighlightedID: string;
@@ -341,7 +344,7 @@ type
     function GetTreeNodeDisplayValue(jsDocument: TJSONObject): string;
     function GetTextExtent(sText: string; textSettings: TMyTextSettings;
         styleRanges: TObjectList; canvas: TControlCanvas): TSize;
-    function GetPictureName(jsDocument: TJSONObject): string;
+    function GetPictureName(jsDocument: TJSONObject; var jsChildWithPicture: TJSONObject): string;
     function LoadPicture(jsDocument: TJSONObject; ps: TStream): string;
     function GetAdmNo: string;
     function GetConnectedGeoObjects(node: TTreeNode; jsDocument: TJSONObject;
@@ -365,9 +368,14 @@ type
     procedure OnHTMLEvent(EventObject: IHTMLEventObj; EventType: string);
     function SelectExportFile(exportType: TExportType; defaultFileName: string): string;
     function ExportTo(exportType: TExportType; defaultFileName: string): Boolean;
+    function GetAssociatedObject(jsDocument: TJSONObject; sAssocCode: string;
+        assocDir: TAssociationDirection): TJSONObject;
+    procedure MyIdleHandler(Sender: TObject; var Done: Boolean);
   public
     m_bOK: Boolean;
     m_ConnectedGeoObjects: TGeoInfoList;
+    m_bSortLightsByNumber: Boolean;
+    m_bDebug: Boolean;
   end;
 
   TConstArray = array of TVarRec;
@@ -766,6 +774,12 @@ end;
 
 const typesInPair: array[0..1] of string = ('string', 'string');
 
+procedure TMyCouchDBClientForm.MyIdleHandler(Sender: TObject; var Done: Boolean);
+begin
+  DmxActiveX1.Exec('idle', '0');
+  Done:=true;
+end;
+
 procedure TMyCouchDBClientForm.FormCreate(Sender: TObject);
 var
   sExeFolder, sMyDataFolder, sCatalogueFile, sLogFile, sDocStylesFile: string;
@@ -800,6 +814,9 @@ begin
   m_sSasChart := iniFile.ReadString('Params', 'SasChart', 'sat');
   m_sClassifier := iniFile.ReadString('Params', 'Classifier', 's100');
   chbxSatelliteOn.Checked := iniFile.ReadBool('Params', 'SatelliteOn', False);
+  m_bUseInternet := iniFile.ReadBool('Params', 'UseInternet', False);
+  m_bSortLightsByNumber := iniFile.ReadBool('Params', 'SortLightsByNumber', False);
+  m_bDebug := iniFile.ReadBool('Params', 'Debug', False);
   iniFile.Free;
   m_couchDB := TCouchDB.Create(sServer, sBooksDB, sGeoDB);
   bOK := False;
@@ -827,6 +844,10 @@ begin
 //  m_RichImages := TObjectList.Create;
 //  m_bBuildDocAttachment := False;
   DmxActiveX1.Project := sMyDataFolder + 'geo.prj';
+  if chbxSatelliteOn.Checked and m_bUseInternet then begin
+    DmxActiveX1.Exec('http', '1');
+    Application.OnIdle:= MyIdleHandler;
+  end;
   m_ConnectedGeoObjects := TGeoInfoList.Create;
   Panel6.Height := 0;
   m_bScrollToHighlight := True;
@@ -905,7 +926,7 @@ begin
     memoContent.Clear;
 //    sContent := jsDocument.ToJSON;
 //    memoContent.Lines.Add(UTF8ToString(sContent));
-    sContent := jsDocument.ToString;
+    sContent := UTF8ToString(jsDocument.ToString);
     memoContent.Lines.Add(sContent);
     memoContent.Perform(EM_LINESCROLL, WPARAM(0), lParam(-memoContent.Lines.Count));
 ////////////////////////////////////////////////////////////////
@@ -991,10 +1012,8 @@ begin
 //      jsChildDocument := CreateCopyJS(jsRow.Values['value'], '') as TJSONObject;
       jsChildDocument := CreateCopyJS(jsRow.Values['doc'], '') as TJSONObject;
       sDisplayName := GetTreeNodeDisplayValue(jsChildDocument);
-      if sDisplayName = '' then begin
-        sChildCode := jsChildDocument.Values['code'].Value;
-        sDisplayName := m_catalogue.GetNameByCode(sChildCode);
-      end;
+      if sDisplayName = '' then
+        Exit;
       childNode := tvBooks.Items.AddChildObject(Node, sDisplayName, TBookTreeNodeData.Create(jsChildDocument));
       if not m_couchDB.GetChildren(sChildID, True) then begin
         MessageDlg(m_couchDB.m_sResultString, mtError, [mbOK], 0);
@@ -1601,11 +1620,12 @@ end;
 function TMyCouchDBClientForm.GetDisplayValue(jsDocument: TJSONObject;
     sAttribute: string; sDateTimeFormat: string): string;
 var
-  sDocCode, sAttrExpr, sFormat, sParams, sAttrCode: string;
+  sDocCode, sAttrExpr, sFormat, sParams, sAttrCode, s: string;
   pos1, pos2, nParams, i: Integer;
   ssParamsList: TStringList;
   varRecArray: TConstArray;
   jsProperties: TJSONObject;
+  bStop: Boolean;
 begin
   Result := '';
   if (jsDocument = nil) or (sAttribute = '') then
@@ -1658,7 +1678,9 @@ begin
           end
           else
             sDocCode := jsDocument.Values['code'].Value;
-          AnsiString(varRecArray[i].VAnsiString) := m_catalogue.GetNameByCode(sDocCode);
+          if sDocCode = 'I_Pilot' then
+            bStop := True;
+          AnsiString(varRecArray[i].VAnsiString) := MyUtf8Encode(m_catalogue.GetNameByCode(sDocCode));
         end
         else
           AnsiString(varRecArray[i].VAnsiString) := GetAttrValue(jsDocument, sAttrCode);
@@ -1673,7 +1695,7 @@ begin
   else begin
     if sAttrExpr = '#name' then begin
       sDocCode := jsDocument.Values['code'].Value;
-      Result := m_catalogue.GetNameByCode(sDocCode);
+      Result := MyUtf8Encode(m_catalogue.GetNameByCode(sDocCode));
     end
     else
       Result := GetAttrValue(jsDocument, sAttrExpr, sDateTimeFormat);
@@ -1984,12 +2006,14 @@ begin
     iniFile.WriteString('Params', 'BooksDBName', m_couchDB.m_sBooksDBName);
     iniFile.WriteString('Params', 'GeoDBName', m_couchDB.m_sGeoDBName);
     iniFile.WriteBool('Params', 'SatelliteOn', chbxSatelliteOn.Checked);
+    iniFile.WriteBool('Params', 'UseInternet', m_bUseInternet);
     iniFile.WriteString('Params', 'CacheDir', m_sCacheDir);
     iniFile.WriteString('Params', 'SasChart', m_sSasChart);
     iniFile.WriteString('Params', 'Classifier', m_sClassifier);
   end;
   iniFile.Free;
   if DmxActiveX1 <> nil then begin
+    DmxActiveX1.Exec('http', '-1');
     if DmxActiveX1.Maps_Count > 0 then begin
       sBackgroundMapFile := sMyDataFolder + m_sAdmNo + '_картоснова.dm';
       if FileExists(sBackgroundMapFile) then
@@ -2021,7 +2045,7 @@ var
   nRows: Integer;
   treeNode: TTreeNode;
   i: Integer;
-  sID, sCode, sDisplayName: string;
+  sID, sDisplayName: string;
 begin
   ClearCurrentBook;
   if not m_couchDB.GetBooks then begin
@@ -2047,13 +2071,9 @@ begin
         jsRow := jlRows.Items[i] as TJSONObject;
         sID := jsRow.Values['id'].Value;
         jsDocument := CreateCopyJS(jsRow.Values['doc'], '') as TJSONObject;
-        sCode := jsDocument.Values['code'].Value;
         sDisplayName := GetTreeNodeDisplayValue(jsDocument);
-        if sDisplayName = '' then begin
-          sDisplayName := m_catalogue.GetNameByCode(sCode);
-          if sDisplayName = '' then
+        if sDisplayName = '' then
             Continue;
-        end;
         treeNode := tvBooks.Items.AddObject(treeNode, sDisplayName, TBookTreeNodeData.Create(jsDocument));
         if not m_couchDB.GetChildren(sID, True) then begin
           MessageDlg(m_couchDB.m_sResultString, mtError, [mbOK], 0);
@@ -2113,6 +2133,7 @@ begin
 //  memoLog.Lines.Clear;
 end;
 
+{
 function TMyCouchDBClientForm.GetPictureName(jsDocument: TJSONObject): string;
 var
   jsAttachments: TJSONObject;
@@ -2122,8 +2143,8 @@ begin
   Result := '';
   if not Assigned(jsDocument) then
     Exit;
-  if jsDocument.Values['code'].Value <> 'I_Illus' then
-    Exit;
+//  if jsDocument.Values['code'].Value <> 'I_Illus' then
+//    Exit;
   jsAttachments := jsDocument.Values['_attachments'] as TJSONObject;
   if not Assigned(jsAttachments) or (jsAttachments.Count = 0) then
     Exit;
@@ -2135,18 +2156,23 @@ begin
     end;
   end;
 end;
+}
 
 function TMyCouchDBClientForm.LoadPicture(jsDocument: TJSONObject; ps: TStream): string;
 var
   _id, sPictureName: string;
+  jsChildWithPicture: TJSONObject;
 begin
   Result := '';
   if (jsDocument = nil) or (ps = nil) then
     Exit;
-  sPictureName := GetPictureName(jsDocument);
+  sPictureName := GetPictureName(jsDocument, jsChildWithPicture);
   if sPictureName = '' then
     Exit;
-  _id := jsDocument.Values['_id'].Value;
+  if jsChildWithPicture <> nil then
+    _id := jsChildWithPicture.Values['_id'].Value
+  else
+    _id := jsDocument.Values['_id'].Value;
   if not m_couchDB.DownloadAttachment(_id, sPictureName, ps) then begin
     MessageDlg(m_couchDB.m_sResultString, mtError, [mbOK], 0);
     Exit;
@@ -2628,7 +2654,17 @@ begin
     if chbxSatelliteOn.Checked then begin
       DmxActiveX1.Exec('#sasCache', m_sCacheDir);
       DmxActiveX1.Exec('#sasChart', m_sSasChart);
-    end;
+      if m_bUseInternet then begin
+        DmxActiveX1.Exec('http', '1');
+        Application.OnIdle:= MyIdleHandler;
+      end
+      else begin
+        DmxActiveX1.Exec('http', '-1');
+        Application.OnIdle:= nil;
+      end;
+    end
+    else
+      DmxActiveX1.Exec('http', '-1');
     DmxActiveX1.Show_Window(1, 1, 0, 0);
     EnablingActions(True);
   finally
@@ -2835,7 +2871,7 @@ begin
       end;
     end;
 //    if m_sBookCode = 'I_AidNavsDesc' then
-    if m_sBookCode = 'I_LitSig' then
+    if (m_sBookCode = 'I_LitSig') and m_bSortLightsByNumber then
       ssGeoList.CustomSort(CompareSNO)
     else
       ssGeoList.Sort;
@@ -3003,10 +3039,111 @@ begin
   Result := 0;
 end;
 
+function TMyCouchDBClientForm.GetAssociatedObject(jsDocument: TJSONObject; sAssocCode: string;
+    assocDir: TAssociationDirection): TJSONObject;
+var
+  jlFeatureAssociations: TJSONArray;
+  jsAssociation: TJSONObject;
+  i, iPos, index: Integer;
+  _sAssocCode, sRefType, sRefSymbol, sID: string;
+  node: TTreeNode;
+  nodeData: TBookTreeNodeData;
+begin
+  Result := nil;
+  if not Assigned(jsDocument) or (sAssocCode = '') then
+    Exit;
+  jlFeatureAssociations := jsDocument.Values['featureAssociations'] as TJSONArray;
+  if (jlFeatureAssociations = nil) or (jlFeatureAssociations.Count = 0) then
+    Exit;
+  case assocDir of
+    ForwardAssociation: begin
+      sRefType := 'ref';
+      sRefSymbol := '$';
+    end;
+    BackwardAssociation: begin
+      sRefType := 'rref';
+      sRefSymbol := '@';
+    end;
+  end;
+  for i := 0 to jlFeatureAssociations.Count - 1  do begin
+    jsAssociation := jlFeatureAssociations.Items[i] as TJSONObject;
+    if (jsAssociation.Values[sRefType] = nil) or (jsAssociation.Values['associationCode'] = nil) then
+      Continue;
+    _sAssocCode := jsAssociation.Values['associationCode'].Value;
+    iPos := Pos(sRefSymbol, _sAssocCode);
+    if iPos = 0 then
+      Continue;
+    _sAssocCode := MidStr(_sAssocCode, iPos + 1, Length(_sAssocCode) - iPos);
+    if _sAssocCode = sAssocCode then begin
+      sID := jsAssociation.Values[sRefType].Value;
+      index := m_BookNodes.GetIndexByKey(sID);
+      if index >= 0 then begin
+        node := m_BookNodes[index] as TTreeNode;
+        nodeData := TBookTreeNodeData(node.Data);
+        if Assigned(nodeData) and Assigned(nodeData.m_jsObject) then begin
+          Result := nodeData.m_jsObject;
+          Exit;
+        end;
+      end;
+    end;
+  end;
+end;
+
+function TMyCouchDBClientForm.GetPictureName(jsDocument: TJSONObject;
+    var jsChildWithPicture: TJSONObject): string;
+var
+  jsDocs, jsDocDescr, jsChild, jsAttachments: TJSONObject;
+  jlDisplay: TJSONArray;
+  sValue, sCode, sAssocName, sFirstColumnRef: string;
+  i, iPos: Integer;
+begin
+  Result := '';
+  if jsDocument = nil then
+    Exit;
+  jsAttachments := jsDocument.Values['_attachments'] as TJSONObject;
+  if (jsAttachments <> nil) and (jsAttachments.Count > 0) then begin
+    sValue := jsAttachments.Pairs[0].JsonString.Value;
+    if sValue <> '' then begin
+      Result := sValue;
+      jsChildWithPicture := nil;
+      Exit;
+    end;
+  end;
+  if not Assigned(m_jsDocStyles) then
+    Exit;
+  jsDocs := m_jsDocStyles.Values['docs'] as TJSONObject;
+  if jsDocs = nil then
+    Exit;
+  sCode := jsDocument.Values['code'].Value;
+  jsDocDescr := jsDocs.Values[sCode] as TJSONObject;
+  if jsDocDescr = nil then
+    Exit;
+  jlDisplay := jsDocDescr.Values['display'] as TJSONArray;
+  if jlDisplay = nil then
+    Exit;
+  if (jsDocDescr.Values['type'] <> nil) and (jsDocDescr.Values['type'].Value = 'tableRow') then begin
+    jsChild := GetAssociatedObject(jsDocument, 'first', ForwardAssociation);
+    if jsChild = nil then
+      Exit;
+    while jsChild <> nil do begin
+      jsAttachments := jsChild.Values['_attachments'] as TJSONObject;
+      if (jsAttachments <> nil) and (jsAttachments.Count > 0) then begin
+        sValue := jsAttachments.Pairs[0].JsonString.Value;
+        if sValue <> '' then begin
+          Result := sValue;
+          jsChildWithPicture := jsChild;
+          Exit;
+        end;
+      end;
+      jsChild := GetAssociatedObject(jsChild, 'next', ForwardAssociation);
+    end;
+  end;
+end;
+
 procedure TMyCouchDBClientForm.EnablingActions(bEnable: Boolean);
 var
   node: TTreeNode;
-  jsDocument, jsAttributes, jsAttachments: TJSONObject;
+  jsDocument, jsAttributes, jsAttachments, jsChildWithPicture: TJSONObject;
 begin
 //  SaveRichDisplayAction.Enabled := False;
 //  ShowBookAction.Enabled := False;
@@ -3028,7 +3165,8 @@ begin
 //  SaveRichDisplayAction.Enabled := True;
 //  ShowBookAction.Enabled := True;
   jsAttributes := jsDocument.Values['attributes'] as TJSONObject;
-  ShowPictureAction.Enabled := (jsAttributes <> nil) and (jsAttributes.Values['PICREP'] <> nil);
+//  ShowPictureAction.Enabled := (jsAttributes <> nil) and (jsAttributes.Values['PICREP'] <> nil);
+  ShowPictureAction.Enabled := GetPictureName(jsDocument, jsChildWithPicture) <> '';
   jsAttachments := jsDocument.Values['_attachments'] as TJSONObject;
 //  ShowAttachmentAction.Enabled := (jsAttachments <> nil) and (jsAttachments.Values['doc.zip'] <> nil);
   ShowMapAction.Enabled := GetAdmNo <> '';
@@ -3350,14 +3488,11 @@ function TMyCouchDBClientForm.GetTreeNodeDisplayValue(jsDocument: TJSONObject): 
 var
   jsProperties, jsDocs, jsDisplay: TJSONObject;
   jlDisplay: TJSONArray;
-  sCode, sAttribute: string;
+  sCode, sAttribute, sDisplayValue: string;
   i: Integer;
 begin
   Result := '';
-  if (jsDocument = nil) or (m_jsDocStyles = nil) then
-    Exit;
-  jsDocs := m_jsDocStyles.Values['docs'] as TJSONObject;
-  if jsDocs = nil then
+  if jsDocument = nil then
     Exit;
   if jsDocument.Values['code'] = nil then begin
     jsProperties := jsDocument.Values['properties'] as TJSONObject;
@@ -3369,21 +3504,33 @@ begin
   end
   else
     sCode := jsDocument.Values['code'].Value;
-  if jsDocs.Values[sCode] = nil then
+  if sCode = '' then
     Exit;
-  jlDisplay := (jsDocs.Values[sCode] as TJSONObject).Values['display'] as TJSONArray;
-  if jlDisplay = nil then
-    Exit;
-  for i := 0 to jlDisplay.Count - 1 do begin
-    jsDisplay := jlDisplay.Items[i] as TJSONObject;
-    if jsDisplay.Values['attribute'] = nil then
-      Continue;
-    if (jsDisplay.Values['where'] <> nil) and ((jsDisplay.Values['where'].Value = 'tree') or
-         (jsDisplay.Values['where'].Value = 'everywhere')) then begin
-      sAttribute := jsDisplay.Values['attribute'].Value;
-      Result := GetDisplayValue(jsDocument, sAttribute);
+  sDisplayValue := '';
+  try
+    if m_jsDocStyles = nil then
       Exit;
+    jsDocs := m_jsDocStyles.Values['docs'] as TJSONObject;
+    if (jsDocs = nil) or (jsDocs.Values[sCode] = nil) then
+      Exit;
+    jlDisplay := (jsDocs.Values[sCode] as TJSONObject).Values['display'] as TJSONArray;
+    if jlDisplay = nil then
+      Exit;
+    for i := 0 to jlDisplay.Count - 1 do begin
+      jsDisplay := jlDisplay.Items[i] as TJSONObject;
+      if jsDisplay.Values['attribute'] = nil then
+        Continue;
+      if (jsDisplay.Values['where'] <> nil) and ((jsDisplay.Values['where'].Value = 'tree') or
+           (jsDisplay.Values['where'].Value = 'everywhere')) then begin
+        sAttribute := jsDisplay.Values['attribute'].Value;
+        sDisplayValue := UTF8ToString(GetDisplayValue(jsDocument, sAttribute));
+        Exit;
+      end;
     end;
+  finally
+    if sDisplayValue = '' then
+      sDisplayValue := m_catalogue.GetNameByCode(sCode);
+    Result := sDisplayValue;
   end;
 end;
 
@@ -3518,10 +3665,8 @@ begin
       System.Break;
     keyDocPair := keyDocPairs[index] as TKeyDocPair;
     sDisplayName := GetTreeNodeDisplayValue(keyDocPair.jsDoc);
-    if sDisplayName = '' then begin
-      sCode := keyDocPair.jsDoc.Values['code'].Value;
-      sDisplayName := m_catalogue.GetNameByCode(sCode);
-    end;
+    if sDisplayName = '' then
+      Continue;
     jsDoc := CreateCopyJS(keyDocPair.jsDoc, '') as TJSONObject;
     childNodeData := TBookTreeNodeData.Create(jsDoc);
     childNode := tvBooks.Items.AddChildObject(node, sDisplayName, childNodeData);
@@ -3892,18 +4037,37 @@ procedure TMyCouchDBClientForm.chbxSatelliteOnClick(Sender: TObject);
 begin
   if chbxSatelliteOn.Checked then begin
     DmxActiveX1.Exec('#sasCache', m_sCacheDir);
-    DmxActiveX1.Exec('#sasChart', m_sSasChart)
+    DmxActiveX1.Exec('#sasChart', m_sSasChart);
+    if m_bUseInternet then begin
+      DmxActiveX1.Exec('http', '1');
+      Application.OnIdle:= MyIdleHandler;
+    end;
   end
-  else
-    DmxActiveX1.Exec('#sasChart', '')
+  else begin
+    DmxActiveX1.Exec('#sasChart', '');
+    DmxActiveX1.Exec('http', '-1');
+    Application.OnIdle:= nil;
+  end;
 end;
 
 procedure TMyCouchDBClientForm.SelectCacheFolderActionExecute(
   Sender: TObject);
 begin
-  SelectCacheFolderForm := TSelectCacheFolderForm.Create(Self, m_sCacheDir);
-  if SelectCacheFolderForm.ShowModal = mrOK then
-    m_sCacheDir := SelectCacheFolderForm.m_sCacheFolder;
+  SelectCacheFolderForm := TSelectCacheFolderForm.Create(Self, m_sCacheDir, m_bUseInternet);
+  if SelectCacheFolderForm.ShowModal = mrOK then begin
+    m_sCacheDir := SelectCacheFolderForm.edtCacheFolder.Text;
+    m_bUseInternet := SelectCacheFolderForm.chbxUseInternet.Checked;
+    if (DmxActiveX1.Maps_Count > 0) and chbxSatelliteOn.Checked then begin
+      if m_bUseInternet then begin
+        DmxActiveX1.Exec('http', '1');
+        Application.OnIdle:= MyIdleHandler;
+      end
+      else begin
+        DmxActiveX1.Exec('http', '-1');
+        Application.OnIdle:= nil;
+      end;
+    end;
+  end;
   SelectCacheFolderForm.Release;
   EnablingActions(True);
 end;
@@ -3961,11 +4125,12 @@ begin
   sHeader := Format('<head><meta charset="utf-8"><title>%s</title>' +
       '<link href="styles/style.css" rel="stylesheet" type="text/css"></head>', [m_sAdmNo]);
   sHTMLContent := Format('<!DOCTYPE html><html>%s%s</html>', [sHeader, sHTMLContent]);
-  sUTF8 := MyUTF8Encode(sHTMLContent);
+//  sUTF8 := MyUTF8Encode(sHTMLContent);
   sHTMLFile := GetAppDataFolder + 'MyCouchDBClient\book.html';
   AssignFile(fHTML, sHTMLFile);
   Rewrite(fHTML);
-  WriteLn(fHTML, sUTF8);
+//  WriteLn(fHTML, sUTF8);
+  WriteLn(fHTML, sHTMLContent);
   CloseFile(fHTML);
   wbBook.Navigate(sHTMLFile);
   repeat
@@ -3994,6 +4159,7 @@ begin
     Exit;
   if node.Data = nil then
     Exit;
+  m_BookNodes.Add(node);
   if (node.Parent <> nil) and (node.Parent.Data <> nil) then begin
     sParentCode := TBookTreeNodeData(node.Parent.Data).m_jsObject.Values['code'].Value;
     sParentDocType := GetDocType(sParentCode);
@@ -4003,7 +4169,7 @@ begin
   sHTMLContent := '';
   ExportDocumentToHTML(node, sHTMLContent, '');
   ssHTMLContent.WriteString(sHTMLContent);
-  m_BookNodes.Add(node);
+//  m_BookNodes.Add(node);
   for i := 0 to node.Count - 1 do
     ExportNestedDocumentsToHTML(node.Item[i], ssHTMLContent);
 end;
@@ -4016,10 +4182,12 @@ begin
   Result := False;
   if (sLine = '') or (paragraphs = nil) then
     Exit;
+  sLine := ReplaceStr(sLine, '\t', '');
   paragraphs.Clear;
   iPos1 := 1;
   while True do begin
-    iPos2 := PosEx(#10, sLine, iPos1);
+//    iPos2 := PosEx(#10, sLine, iPos1);
+    iPos2 := PosEx('\n', sLine, iPos1);
     if iPos2 > 0 then
       sPar := Trim(MidStr(sLine, iPos1, iPos2 - iPos1))
     else
@@ -4034,7 +4202,8 @@ begin
       paragraphs.Add('<br>');
       System.Break;
     end;
-    iPos1 := iPos2 + 1;
+//    iPos1 := iPos2 + 1;
+    iPos1 := iPos2 + 2;
   end;
   Result := True;
 end;
@@ -4122,7 +4291,7 @@ procedure TMyCouchDBClientForm.ExportDocumentToHTML(node: TTreeNode;
     var sHTMLContent: string; sFieldWidth: string);
 var
   jsDocument, jsDocs, jsDocDescr, jsDisplay, jsChildDoc, jsPreviousDoc,
-      jsParentDoc, jsAttributes: TJSONObject;
+      jsParentDoc, jsAttributes, jsChildWithPicture: TJSONObject;
   jlDisplay, jlHeaders, jlHeaderRow, jlValues: TJSONArray;
   sCode, sContext, sAttrCode, sDateTimeFormat, sValue, sStyle, sClass, sItemValue,
       sColummns, sID, sChildID, sPictureName, sExeFolder, sPictureFile: string;
@@ -4132,6 +4301,7 @@ var
   ssColumns: TStringList;
   fs: TFileStream;
   bPictureIsPresent: Boolean;
+  bStop: Boolean;
 begin
   if node = nil then
     Exit;
@@ -4146,7 +4316,7 @@ begin
 //  Flush(fLog);
   bPictureIsPresent := False;
   if sCode = 'I_Illus' then begin
-    sPictureName := GetPictureName(jsDocument);
+    sPictureName := GetPictureName(jsDocument, jsChildWithPicture);
     if sPictureName <> '' then begin
       sPictureFile := GetAppDataFolder + 'MyCouchDBClient\images\' + sPictureName;
       if not FileExists(sPictureFile) then begin
@@ -4270,8 +4440,11 @@ begin
                 sFieldWidth := Format('; width: %dpt', [fieldWidth]);
               end;
               sItemValue := jlHeaderRow.Items[i].Value;
-              sItemValue := ProcessStyleTags(sItemValue, 'ST_FieldCenterBold', '', '');
-              sValue := sValue + Format('<td style="vertical-align: top; padding-right: 10pt%s; font-weight: bold">%s</td>',
+//              sItemValue := ProcessStyleTags(sItemValue, 'ST_FieldCenterBold', '', '');
+              sItemValue := ProcessStyleTags(sItemValue, 'ST_FieldCenter', '', '');
+//              sValue := sValue + Format('<td style="vertical-align: top; padding-right: 10pt%s; font-weight: bold">%s</td>',
+//                  [sFieldWidth, sItemValue]);
+              sValue := sValue + Format('<td style="vertical-align: top; padding-right: 10pt%s">%s</td>',
                   [sFieldWidth, sItemValue]);
             end;
             sValue := Format('<tr>%s</tr>', [sValue]);
@@ -4328,6 +4501,8 @@ begin
           sDateTimeFormat := '';
           if jsDisplay.Values['dateTimeFormat'] <> nil then
             sDateTimeFormat := jsDisplay.Values['dateTimeFormat'].Value;
+          if sCode = 'I_ImpNoti' then
+            bStop := True;
           sValue := GetDisplayValue(jsDocument, sAttrCode, sDateTimeFormat);
         end;
         sValue := ProcessStyleTags(sValue, sClass, sFieldWidth, sID);

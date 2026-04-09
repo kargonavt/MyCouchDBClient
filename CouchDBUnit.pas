@@ -321,18 +321,21 @@ var
   ss: TStringStream;
   LBuffer: TBytes;
   LFileStream: TFileStream;
+  size: Integer;
 begin
   Result := False;
   if jsDocs = nil then
     Exit;
+{
   sContent := jsDocs.ToString;
   if sContent = '' then
     Exit;
-
+}
   HTTP := nil;
   try
 //    sContent := sContent.Replace('\n', '\\n', [rfReplaceAll]);
 //    sContent := sContent.Replace('\t', '\\t', [rfReplaceAll]);
+{
     sContent := sContent.Replace('\b', '\\b', [rfReplaceAll]);
     sContent := sContent.Replace('\c', '\\c', [rfReplaceAll]);
     sContent := sContent.Replace('\e', '\\e', [rfReplaceAll]);
@@ -342,6 +345,11 @@ begin
     ss.Read(LBuffer[0], Length(LBuffer));
     ss.Free;
     LBuffer := TEncoding.Convert(TEncoding.Default, TEncoding.UTF8, LBuffer, 0, Length(LBuffer));
+}
+    SetLength(LBuffer, jsDocs.EstimatedByteSize);
+    size := jsDocs.ToBytes(LBuffer, 0);
+    SetLength(LBuffer, size);
+
     HTTP := THTTPSend.Create;
     HTTP.Document.Write(LBuffer, Length(LBuffer));
     SetLength(LBuffer, 0);
@@ -547,7 +555,7 @@ begin
       Result := False;
     end;
     m_ssResponse.LoadFromStream(HTTP.Document);
-    DecodeResponse;
+//    DecodeResponse;
   finally
     HTTP.Free;
   end;
@@ -583,7 +591,7 @@ begin
       Result := False;
     end;
     m_ssResponse.LoadFromStream(HTTP.Document);
-    DecodeResponse;
+//    DecodeResponse;
   finally
     HTTP.Free;
   end;
@@ -618,7 +626,7 @@ begin
       Result := False;
     end;
     m_ssResponse.LoadFromStream(HTTP.Document);
-    DecodeResponse;
+//    DecodeResponse;
   finally
     HTTP.Free;
   end;

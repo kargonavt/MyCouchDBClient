@@ -69716,6 +69716,17 @@
             "roletype": "aggregation",
             "targetFeature": "I_SubChap",
             "attributeValueConstraints": []
+          },
+          {
+            "association": null,
+            "multiplicity": {
+              "lower": 0,
+              "upper": 1
+            },
+            "role": "next",
+            "roletype": "association",
+            "targetFeature": "I_BookPart",
+            "attributeValueConstraints": []
           }
         ],
         "isAbstract": false,
@@ -71952,7 +71963,7 @@
           {
             "association": null,
             "multiplicity": {
-              "lower": 1,
+              "lower": 0,
               "upper": 1
             },
             "role": "next",
@@ -71980,6 +71991,17 @@
             "role": "first",
             "roletype": "aggregation",
             "targetFeature": "I_Sect",
+            "attributeValueConstraints": []
+          },
+          {
+            "association": null,
+            "multiplicity": {
+              "lower": 0,
+              "upper": 1
+            },
+            "role": "next",
+            "roletype": "association",
+            "targetFeature": "I_BookPart",
             "attributeValueConstraints": []
           }
         ],
@@ -78390,6 +78412,17 @@
             "role": "next",
             "roletype": "association",
             "targetFeature": "I_BookPart",
+            "attributeValueConstraints": []
+          },
+          {
+            "association": null,
+            "multiplicity": {
+              "lower": 0,
+              "upper": 1
+            },
+            "role": "next",
+            "roletype": "association",
+            "targetFeature": "I_SubSec",
             "attributeValueConstraints": []
           }
         ],

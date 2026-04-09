@@ -240,7 +240,7 @@
 		"ST_RadioStationsTable": {
 			"base": "ST_Table",
 			"paraAttributes": {
-				"tab": [36, 144, 180, 216],
+				"tab": [36, 144, 216, 316],
 				"tabCount": 4
 			}
 		},
@@ -263,7 +263,7 @@
 			"paraAttributes": {
 				"firstIndent": 5,
 				"leftIndent": 0,
-				"tab": [36, 270, 450],
+				"tab": [60, 370, 50],
 				"tabCount": 3
 			}
 		},
@@ -370,6 +370,12 @@
 				"size": 8
 			}
 		},
+		"ST_Header14": {
+			"base": "ST_Header",
+			"textAttributes": {
+				"size": 14
+			}
+		},
 		"ST_HeaderB8": {
 			"base": "ST_Header",
 			"textAttributes": {
@@ -380,7 +386,8 @@
 		"ST_HeaderI8": {
 			"base": "ST_Header8",
 			"textAttributes": {
-				"fontStyle": ["italic"]
+				"fontStyle": ["italic"],
+				"size": 8
 			}
 		},
 		"ST_HeaderB10": {
@@ -538,22 +545,22 @@
 				}, 
 				{
 					"context": "I_RegimRegs",
-					"style": "ST_Parag8",
+					"style": "ST_Parag",
 					"attribute": "text_"
 				},
 				{
 					"context": "I_ResAreDesc",
-					"style": "ST_Parag8",
+					"style": "ST_Parag",
 					"attribute": "text_"
 				},
 				{
 					"context": "I_TrafSep",
-					"style": "ST_Parag8",
+					"style": "ST_Parag",
 					"attribute": "text_"
 				},
 				{
 					"context": "I_RecTrc",
-					"style": "ST_Parag8",
+					"style": "ST_Parag",
 					"attribute": "text_"
 				},
 				{
@@ -568,7 +575,7 @@
 				},
 				{
 					"context": "I_ChainDesc/I_RegName",
-					"style": "ST_Parag8",
+					"style": "ST_Parag",
 					"attribute": "text_"
 				},
 				{
@@ -581,7 +588,7 @@
 		"I_ImpNoti": {
 			"display": [
 				{
-					"style": "ST_HeaderB12",
+					"style": "ST_HeaderBU12",
 					"attribute": "#name"
 				}
 			]
@@ -589,7 +596,7 @@
 		"I_CircInstr": {
 			"display": [
 				{
-					"style": "ST_HeaderB10",
+					"style": "ST_HeaderBU10",
 					"attribute": "#name"
 				}
 			]
@@ -610,22 +617,52 @@
 				}
 			]
 		},
+		"I_NavView": {
+			"display": [
+				{
+					"style": "ST_HeaderB16",
+					"attribute": "#name"
+				}
+			]
+		},
+		"I_NavGeoEsse": {
+			"display": [
+				{
+					"style": "ST_HeaderBU14",
+					"attribute": "#name"
+				}
+			]
+		},
+		"I_GidMetEsse": {
+			"display": [
+				{
+					"style": "ST_HeaderBU14",
+					"attribute": "#name"
+				}
+			]
+		},
 		"I_NavDesc": {
 			"display": [
 				{
 					"style": "ST_HeaderB16",
-					"attribute": "spelNam"
+					"attribute": "#name"
 				}
 			]
 		},
 		"I_Chapt": {
 			"display": [
 				{
-					"style": "ST_Header",
+					"style": "ST_Header14",
 					"attribute": "numPart"
-				},
+				}
+				,
 				{
-					"style": "ST_HeaderB12",
+					"attribute": "('%s-%s', [numPart, spelNam])",
+					"where": "tree"
+				}
+				,
+				{
+					"style": "ST_HeaderBU12",
 					"attribute": "spelNam",
 					"where": "everywhere"
 				}
@@ -640,9 +677,46 @@
 				}
 			]
 		},
+		"I_SubChapIt": {
+			"display": [
+				{
+					"style": "ST_HeaderI10",
+					"attribute": "spelNam",
+					"where": "everywhere"
+				}
+			]
+		},
+		"I_BookPart": {
+			"display": [
+				{
+					"style": "ST_HeaderB11",
+					"attribute": "spelNam",
+					"where": "everywhere"
+				}
+			]
+		},
+		"I_BookSubPart": {
+			"display": [
+				{
+					"style": "ST_HeaderB11",
+					"attribute": "spelNam",
+					"where": "everywhere"
+				}
+			]
+		},
+		"I_BookSubPartIt": {
+			"display": [
+				{
+					"style": "ST_HeaderI10",
+					"attribute": "spelNam",
+					"where": "everywhere"
+				}
+			]
+		},
 		"I_PoiNum": {
 			"display": [
 				{
+					"style": "ST_Parag",
 					"context": "I_TabLin",
 					"attribute": "text_",
 					"where": "everywhere"
@@ -652,6 +726,7 @@
 		"I_Coord": {
 			"display": [
 				{
+					"style": "ST_Parag",
 					"context": "I_TabLin",
 					"attribute": "text_",
 					"where": "everywhere"
@@ -668,7 +743,8 @@
 			"display": [
 				{
 					"context": "I_TabLin",
-					"attribute": "text_"
+					"attribute": "text_",
+					"style": "ST_Parag"
 				}
 			]
 		},
@@ -818,7 +894,7 @@
 				},
 				{
 					"style": "ST_SigPasCanTab",
-					"context": "I_SigPasCanTab"
+					"context": "I_SigPasCanTab",
 					"headers": [
 						["Вид сигнала днем", "Вид сигнала ночью", "Значение сигнала"],
 						["1", "2", "3"]
@@ -826,29 +902,26 @@
 				},
 				{
 					"style": "ST_SeqNMRow",
-					"context": "I_SeqNM"
+					"context": "I_SeqNM",
 					"headers": [
 						["Океан, море, район", "Стр."]
 					]
 				},
 				{
 					"style": "ST_Common",
-					"context": "I_Pilot/../I_Tab"
+					"context": "I_Pilot/../I_Tab",
 					"columnsAttr": "columNam"
 				},
 				{
 					"style": "ST_Common",
-					"context": "I_RadAID/../I_Tab"
+					"context": "I_1/../I_Tab",
 					"columnsAttr": "columNam"
-				}
-			]
-		},
-		"I_RNSMain": {
-			"type": "tableRow",
-			"display": [
+				},
 				{
-					"style": "ST_RadioBeaconsTable"
-				}
+					"style": "ST_AIDMain",
+					"attribute": "spelNam",
+					"where": "everywhere"
+				}	
 			]
 		},
 		"I_3001_2ColRegRM": {
@@ -873,14 +946,20 @@
 			"display": [
 				{
 					"style": "ST_HeaderB10",
-					"attribute": "spelNam"
+					"attribute": "spelNam",
+					"where": "everywhere"
+				},
+				{
+					"style": "ST_Common",
+					"attribute": "spelNam",
+					"where": "tree"
 				}
 			]
 		},
 		"I_CoorPos": {
 			"display": [
 				{
-					"style": "ST_Parag8",
+					"style": "ST_Parag",
 					"attribute": "text_",
 					"where": "everywhere"
 				}
@@ -889,7 +968,7 @@
 		"I_ChartList": {
 			"display": [
 				{
-					"style": "ST_Parag8",
+					"style": "ST_Parag",
 					"attribute": "text_",
 					"where": "everywhere"
 				}
@@ -940,7 +1019,7 @@
 			"display": [
 				{
 					"context": "I_TabLin",
-					"style": "ST_Table",
+					"style": "ST_Parag",
 					"attribute": "text_"
 				}
 			]
@@ -949,7 +1028,7 @@
 			"display": [
 				{
 					"context": "I_TabLin",
-					"style": "ST_Table",
+					"style": "ST_Parag",
 					"attribute": "text_"
 				}
 			]
@@ -958,7 +1037,7 @@
 			"display": [
 				{
 					"context": "I_TabLin",
-					"style": "ST_Table",
+					"style": "ST_Parag",
 					"attribute": "text_"
 				}
 			]
@@ -1026,12 +1105,12 @@
 				},
 				{
 					"context": "I_Pilot",
-					"style": "ST_HeaderB27",
+					"style": "ST_HeaderB22",
 					"attribute": "spelNam"
 				},
 				{
 					"context": "I_RadAID",
-					"style": "ST_HeaderU27",
+					"style": "ST_HeaderB22",
 					"attribute": "spelNam"
 				}
 			]
@@ -1056,7 +1135,7 @@
 			"display": [
 				{
 					"context": "I_RegimNumPoi",
-					"style": "ST_HeaderBI10",
+					"style": "ST_HeaderBU10",
 					"attribute": "spelNam",
 					"where": "everywhere"
 				},
@@ -1243,6 +1322,78 @@
 				}
 			]
 		},
+		"I_3003P1": {
+			"display": [
+				{
+					"attribute": "spelNam",
+					"where": "tree"
+				},
+				{
+					"style": "ST_HeaderU10",
+					"attribute": "('ОТДЕЛ I')"
+				},
+				{
+					"style": "ST_HeaderBU12",
+					"attribute": "('СПУТНИКОВЫЕ НАВИГАЦИОННЫЕ СИСТЕМЫ')"
+				},
+				{
+					"style": "ST_HeaderBU12",
+					"attribute": "('МОРСКИЕ РАДИОМАЯКИ И РАДИОЛОКАЦИОННЫЕ')"
+				},
+				{
+					"style": "ST_HeaderBU12",
+					"attribute": "('МАЯКИ-ОТВЕТЧИКИ')"
+				}
+			]
+		},
+		"I_3003P2": {
+			"display": [
+				{
+					"attribute": "spelNam",
+					"where": "tree"
+				},
+				{
+					"style": "ST_HeaderU10",
+					"attribute": "('ОТДЕЛ II')"
+				},
+				{
+					"style": "ST_HeaderBU12",
+					"attribute": "('НАЗЕМНЫЕ РАДИОНАВИГАЦИОННЫЕ СИСТЕМЫ')"
+				}
+			]
+		},
+		"I_3003P3": {
+			"display": [
+				{
+					"attribute": "spelNam",
+					"where": "tree"
+				},
+				{
+					"style": "ST_HeaderU10",
+					"attribute": "('ОТДЕЛ III')"
+				},
+				{
+					"style": "ST_HeaderBU12",
+					"attribute": "('РАДИОНАВИГАЦИОННЫЕ СИСТЕМЫ ДАЛЬНЕГО ДЕЙСТВИЯ')"
+				}
+			]
+		},
+		"I_3003P2sub": {
+			"display": [
+				{
+					"attribute": "spelNam",
+					"where": "tree"
+				},
+				{
+					"style": "ST_HeaderBU10",
+					"attribute": "('РАДИОНАВИГАЦИОННЫЕ СИСТЕМЫ СРЕДНЕГО')"
+				},
+				{
+					"style": "ST_HeaderBU10",
+					"attribute": "('И БЛИЖНЕГО ДЕЙСТВИЯ')"
+				}
+			]
+		},
 		"I_3001_2PRTL": {
 			"display": [
 				{
@@ -1309,7 +1460,7 @@
 		"I_RTAGenInf": {
 			"display": [
 				{
-					"style": "ST_HeaderBU10",
+					"style": "ST_HeaderB10",
 					"attribute": "#name"
 				}
 			]
@@ -1351,7 +1502,7 @@
 					"attribute": "('[%s]', [#name])"
 				},
 				{
-					"style": "ST_HeaderB10",
+					"style": "ST_Header",
 					"attribute": "spelNam"
 				},
 				{
@@ -1509,17 +1660,22 @@
 			"display": [
 				{
 					"context": "I_RNSMain",
-					"attribute": "setAttr.txRtaCall",
+					"attribute": "aster",
 					"style": "ST_FieldCenter"
 				},
 				{
 					"context": "I_RNSMain",
-					"attribute": "setAttr.txEmisParam",
+					"attribute": "setAttr[0].txRtaCall",
+					"style": "ST_FieldCenter"
+				},
+				{
+					"context": "I_RNSMain",
+					"attribute": "setAttr[0].txEmisParam",
 					"style": "ST_FieldCenter"
 				},
 				{
 					"context": "I_RTRSMain",
-					"attribute": "setAttr.txEmisParam"
+					"attribute": "setAttr[0].txEmisParam"
 				}
 			]
 		},
@@ -1545,6 +1701,8 @@
 			"display": [
 				{
 					"context": "I_RNSMain"
+					"attribute": "notePar",
+					"style": "ST_FieldCenter"
 				},
 				{
 					"context": "I_RTRSMain"
@@ -1588,19 +1746,15 @@
 			"type": "tableRow",
 			"display": [
 				{
-					"style": "ST_RadioStationsTable",
-					"context": "I_3001_2RegRPS",
 					"attribute": "spelNam",
-					"where": "everywhere"
-				}
-			]
-		},
-		"I_RNSMain": {
-			"type": "tableRow",
-			"display": [
+					"where": "tree"
+				},
 				{
+					"headers": [
+						["Номер", "Название, номенклатурный термин, координаты","Опознавательный сигнал,класс излучения", "Дальность и сектор действия, время работы","Дополнительные сведения"]
+					],
 					"style": "ST_RadioStationsTable",
-					"context": "I_3001_2RegRPS"
+					"context": "I_3001_2RegRM"
 				}
 			]
 		},
@@ -1668,7 +1822,7 @@
 				},
 				{
 					"headers": [
-						["№", "Название станции, координаты", "Частота передачи поправок, Гц", "Дальность действия, М", "Примечания", ""]
+						["Номер", "Название станции, координаты", "Частота передачи поправок, Гц", "Дальность действия, М", "Скорость передачи информации в бит/с", "Дополнительные свдения"]
 					],
 					"style": "ST_RegKKSTable",
 					"context": "I_3001_2RegKKS"
@@ -1976,7 +2130,7 @@
 				},
 				{
 					"context": "I_AIDMain",
-					"attribute": "('%s          %s',[txVERLEN,txHEIGHT])",
+					"attribute": "('%s&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp%s',[txVERLEN,txHEIGHT])",
 					"style": "ST_FieldLeftIndent"
 				}
 			]
@@ -1996,7 +2150,7 @@
 				{
 					"style": "ST_AIDMain",
 					"attribute": "spelNam",
-					"where": "tree"
+					"where": "everywhere"
 				}
 			]
 		},
@@ -2094,7 +2248,7 @@
 		"AidNav": {
 			"display": [
 				{
-					"attribute": "('%s: %s',[nomRus,name_rus])"
+					"attribute": "('%s: %s',[name_rus,nomRus])"
 				}
 			]
 		},
@@ -2150,14 +2304,14 @@
 		"RadLoc": {
 			"display": [
 				{
-					"attribute": "('%s: %s',[#name,nomRus])"
+					"attribute": "('%s: %s',[name_rus,nomRus])"
 				}
 			]
 		},
 		"RadNav": {
 			"display": [
 				{
-					"attribute": "('%s: %s',[#name,nomRus])"
+					"attribute": "('%s: %s',[name_rus,nomRus])"
 				}
 			]
 		},
@@ -2178,7 +2332,7 @@
 		"RadNavSys": {
 			"display": [
 				{
-					"attribute": "('%s: %s',[#name,nomRus])"
+					"attribute": "('%s: %s',[name_rus,nomRus])"
 				}
 			]
 		},
@@ -3186,6 +3340,21 @@
 		],
 		"I_RadAID": [
 			{
+				"info": "I_TabLin",
+				"geo": "RadNavSys",
+				"association": "row"
+			},
+			{
+				"info": "I_TabLin",
+				"geo": "RadNav",
+				"association": "row"
+			},
+			{
+				"info": "I_TabLin",
+				"geo": "RadLoc",
+				"association": "row"
+			},
+			{
 				"info": "I_LOL_Light",
 				"geo": "RTPBCN",
 				"association": "RTBCN_Inf"
@@ -3251,7 +3420,7 @@
 			"scaleDenom": 50000
 		},
 		"I_RadAID": {
-			"scaleDenom": 20000000
+			"scaleDenom": 10000000
 		}
 	},
 	"CoordObjects": [

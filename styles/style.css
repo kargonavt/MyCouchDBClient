@@ -24,6 +24,13 @@
 	font-size: 8pt;
 	margin: 0
 }
+.ST_HeaderI10 {
+	font-family: "Times New Roman";
+	font-style: italic;
+	text-align: center;
+	font-size: 10pt;
+	margin: 0
+}
 .ST_HeaderB10 {
 	font-family: "Times New Roman";
 	text-align: center;
@@ -35,7 +42,6 @@
 	font-family: "Times New Roman";
 	text-align: center;
 	font-size: 10pt;
-	text-transform: uppercase;
 	margin: 5pt 0
 }
 .ST_HeaderBU10 {

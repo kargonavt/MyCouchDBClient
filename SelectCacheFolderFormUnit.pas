@@ -13,14 +13,12 @@ type
     btnSelectFolder: TButton;
     btnOK: TButton;
     btnCancel: TButton;
-    constructor Create(AOwner: TComponent; sCacheFolder: string); overload;
+    chbxUseInternet: TCheckBox;
+    constructor Create(AOwner: TComponent; sCacheFolder: string; bUseInternet: Boolean); overload;
     procedure btnSelectFolderClick(Sender: TObject);
-    procedure btnOKClick(Sender: TObject);
     procedure edtCacheFolderChange(Sender: TObject);
   private
     procedure EnableButtons;
-  public
-    m_sCacheFolder: string;
   end;
 
 var
@@ -30,17 +28,18 @@ implementation
 
 {$R *.dfm}
 
-constructor TSelectCacheFolderForm.Create(AOwner: TComponent; sCacheFolder: string);
+constructor TSelectCacheFolderForm.Create(AOwner: TComponent; sCacheFolder: string; bUseInternet: Boolean);
 begin
   inherited Create(AOwner);
-  m_sCacheFolder := sCacheFolder;
-  edtCacheFolder.Text := m_sCacheFolder;
+  edtCacheFolder.Text := sCacheFolder;
+  chbxUseInternet.Checked := bUseInternet;
   EnableButtons;
 end;
 
 procedure TSelectCacheFolderForm.EnableButtons;
 begin
   btnOK.Enabled := (edtCacheFolder.Text = '') or SysUtils.DirectoryExists(edtCacheFolder.Text);
+  chbxUseInternet.Enabled := btnOK.Enabled;
 end;
 
 procedure TSelectCacheFolderForm.btnSelectFolderClick(Sender: TObject);
@@ -52,11 +51,6 @@ begin
     sDirectory := '';
   if SelectDirectory(sDirectory, [sdAllowCreate, sdPerformCreate, sdPrompt], 0) then
     edtCacheFolder.Text := sDirectory;
-end;
-
-procedure TSelectCacheFolderForm.btnOKClick(Sender: TObject);
-begin
-  m_sCacheFolder := edtCacheFolder.Text;
 end;
 
 procedure TSelectCacheFolderForm.edtCacheFolderChange(Sender: TObject);

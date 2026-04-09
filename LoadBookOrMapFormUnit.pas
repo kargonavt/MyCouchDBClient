@@ -388,12 +388,12 @@ begin
 
     if UpdateProgress('Загружаем в базу GeoJSON-представления геообъектов', 5, 6) then
       Exit;
-    if not m_couchDB.AddBookDocuments(geoType, _jsDocs) then begin
-//    if not m_couchDB.AddBookDocumentsDebug(geoType, _jsDocs) then begin
+    if MyCouchDBClientForm.m_bDebug then
+      Result := m_couchDB.AddBookDocumentsDebug(geoType, _jsDocs)
+    else
+      Result := m_couchDB.AddBookDocuments(geoType, _jsDocs);
+    if not Result then
       sError := m_couchDB.m_sResultString;
-      Exit;
-    end;
-    Result := True;
   finally
     keyDocPairs.Free;
     _jsDocs.Free;
@@ -522,8 +522,10 @@ begin
   try
     if UpdateProgress('Добавляем в базу информационные объекты книги', 2, 6) then
       Exit;
-    bCouchDBResult := m_couchDB.AddBookDocuments(infoType, _jsDocs);
-//    bCouchDBResult := m_couchDB.AddBookDocumentsDebug(infoType, _jsDocs);
+    if MyCouchDBClientForm.m_bDebug then
+      bCouchDBResult := m_couchDB.AddBookDocumentsDebug(infoType, _jsDocs)
+    else
+      bCouchDBResult := m_couchDB.AddBookDocuments(infoType, _jsDocs);
     if not bCouchDBResult then begin
       sError := m_couchDB.m_sResultString;
       Exit;
@@ -536,7 +538,8 @@ begin
       _jsAttributes := _jsDoc.Values['attributes'] as TJSONObject;
       if (_jsAttributes <> nil) and (_jsAttributes.Values['PICREP'] <> nil) then begin
         sValue := _jsAttributes.Values['PICREP'].Value;
-        if not AnsiEndsText('.jpg', sValue) then
+//        if not AnsiEndsText('.jpg', sValue) then
+        if ExtractFileExt(sValue) = '' then
           sValue := sValue + '.jpg';
         sPicFile := ExtractFilePath(sFileName) + sValue;
         if FileExists(sPicFile) then begin
@@ -584,6 +587,7 @@ begin
   DestEncoding := TEncoding.UTF8;
   sContentFrom := DestEncoding.GetString(buffer, 0, Length(buffer));
   SetLength(buffer, 0);
+{
   ms := TMemoryStream.Create;
   aPos := 1;
   while True do begin
@@ -631,8 +635,9 @@ begin
   ms.Free;
   sContentTo := DestEncoding.GetString(buffer, 0, Length(buffer));
   SetLength(buffer, 0);
-//  sContent := sContent.Replace('\n', '\\n', [rfReplaceAll]);
-//  sContent := sContent.Replace('\t', '\\t', [rfReplaceAll]);
+}
+  sContentTo := sContentFrom.Replace('\n', '\\n', [rfReplaceAll]);
+  sContentTo := sContentTo.Replace('\t', '\\t', [rfReplaceAll]);
   try
 //    js := TJSONObject.ParseJSONValue(buffer, 0) as TJSONObject;
 //    js := TJSONObject.ParseJSONValue(sContent) as TJSONObject;

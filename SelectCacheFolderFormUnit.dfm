@@ -1,8 +1,8 @@
 object SelectCacheFolderForm: TSelectCacheFolderForm
   Left = 192
   Top = 125
-  Caption = #1053#1072#1089#1090#1088#1086#1081#1082#1072' '#1087#1072#1087#1082#1080' '#1088#1072#1089#1090#1088#1086#1074#1086#1075#1086' '#1082#1101#1096#1072
-  ClientHeight = 117
+  Caption = #1053#1072#1089#1090#1088#1086#1081#1082#1072' '#1088#1072#1089#1090#1088#1086#1074#1086#1075#1086' '#1082#1101#1096#1072
+  ClientHeight = 152
   ClientWidth = 370
   Color = clBtnFace
   Font.Charset = DEFAULT_CHARSET
@@ -38,18 +38,17 @@ object SelectCacheFolderForm: TSelectCacheFolderForm
     OnClick = btnSelectFolderClick
   end
   object btnOK: TButton
-    Left = 96
-    Top = 72
+    Left = 88
+    Top = 112
     Width = 75
     Height = 25
     Caption = 'OK'
     ModalResult = 1
     TabOrder = 2
-    OnClick = btnOKClick
   end
   object btnCancel: TButton
-    Left = 184
-    Top = 72
+    Left = 176
+    Top = 112
     Width = 75
     Height = 25
     Cancel = True
@@ -57,5 +56,13 @@ object SelectCacheFolderForm: TSelectCacheFolderForm
     Default = True
     ModalResult = 2
     TabOrder = 3
+  end
+  object chbxUseInternet: TCheckBox
+    Left = 16
+    Top = 75
+    Width = 147
+    Height = 17
+    Caption = #1048#1089#1087#1086#1083#1100#1079#1086#1074#1072#1090#1100' '#1048#1085#1090#1077#1088#1085#1077#1090
+    TabOrder = 4
   end
 end
