@@ -240,7 +240,7 @@
 		"ST_RadioStationsTable": {
 			"base": "ST_Table",
 			"paraAttributes": {
-				"tab": [36, 144, 216, 316],
+				"tab": [36, 216, 180, 380],
 				"tabCount": 4
 			}
 		},
@@ -332,9 +332,9 @@
 			"paraAttributes": {
 				"firstIndent": 5,
 				"leftIndent": 0,
-				"tab": [24, 136, 212, 234, 270, 414],
+				"tab": [180, 280, 320, 360, 400, 440],
 				"tabCount": 6
-			}
+				}
 		},
 		"ST_Berth": {
 			"base": "ST_Table",
@@ -859,7 +859,12 @@
 		},
 		"I_TabLin": {
 			"type": "tableRow",
-			"display": [
+			"display": 
+			[
+			{
+					"attribute": "spelNam",
+					"where": "tree"
+				},
 				{
 					"style": "ST_Table",
 					"context": "I_PoiTab"
@@ -871,6 +876,13 @@
 						["Название (номер) причального сооружения", "Положение", "Длина, м", "Глубина, м*", "Примечание"],
 						["1", "2", "3", "4", "5"]
 					]
+				},
+				{
+					"style": "ST_FWTab",
+					"context": "I_FWTab",
+					"headers": [
+						["Название и направление", "Начало", "Длина, мили", "Глубина, м", "Ширина, м", "Осадка судна, м"]
+						]
 				},
 				{
 					"style": "ST_FWTab",
@@ -1712,6 +1724,10 @@
 		"I_RLSMain": {
 			"type": "tableRow",
 			"display": [
+			{
+					"attribute": "spelNam",
+					"where": "tree"
+		},
 				{
 					"style": "ST_RadioLocTable",
 					"context": "I_3001_2RegRLM"
@@ -1745,18 +1761,18 @@
 		"I_RNSMain": {
 			"type": "tableRow",
 			"display": [
-				{
+			{
 					"attribute": "spelNam",
 					"where": "tree"
-				},
-				{
+		},
+		{
 					"headers": [
-						["Номер", "Название, номенклатурный термин, координаты","Опознавательный сигнал,класс излучения", "Дальность и сектор действия, время работы","Дополнительные сведения"]
+			["Номер", "Название, номенклатурный термин, координаты","Опознавательный сигнал,класс излучения", "Дальность и сектор действия, время работы","Дополнительные сведения"]
 					],
 					"style": "ST_RadioStationsTable",
 					"context": "I_3001_2RegRM"
-				}
-			]
+		}
+		]
 		},
 		"I_3001_2RegRPS": {
 			"display": [
@@ -2290,14 +2306,14 @@
 		"RDOSTA": {
 			"display": [
 				{
-					"attribute": "('%s: %s',[#name,name_rus])"
+					"attribute": "('%s: %s',[name_rus,nomRus])"
 				}
 			]
 		},
 		"RTPBCN": {
 			"display": [
 				{
-					"attribute": "('%s: %s',[#name,name_rus])"
+					"attribute": "('%s: %s',[name_rus,nomRus])"
 				}
 			]
 		},
@@ -2318,14 +2334,14 @@
 		"RadNavSt": {
 			"display": [
 				{
-					"attribute": "('%s: %s',[#name,nomRus])"
+					"attribute": "('%s: %s',[name_rus,nomRus])"
 				}
 			]
 		},
 		"RadNavChain": {
 			"display": [
 				{
-					"attribute": "('%s: %s',[#name,name_rus])"
+					"attribute": "('%s: %s',[name_rus,nomRus])"
 				}
 			]
 		},
@@ -2463,6 +2479,14 @@
 			]
 		},
 		"I_LitSig": {
+			"display": [
+				{
+					"attribute": "('%s - %s', [admNom, #name])",
+					"where": "tree"
+				}
+			]
+		},
+		"I_RadAID": {
 			"display": [
 				{
 					"attribute": "('%s - %s', [admNom, #name])",
@@ -2949,7 +2973,7 @@
 		"I_NM1": {
 			"display": [
 				{
-					"attribute": "('%s\t%s', [notiNum, header])",
+					"attribute": "('%s&nbsp%s', [notiNum, header])",
 					"style": "ST_ParagBold"
 				}
 			]
@@ -2989,7 +3013,7 @@
 		"I_NM2": {
 			"display": [
 				{
-					"attribute": "('%s\t%s', [notiNum, header])",
+					"attribute": "('%s&nbsp%s', [notiNum, header])",
 					"style": "ST_ParagBold"
 				}
 			]
@@ -2997,7 +3021,7 @@
 		"I_Item2": {
 			"display": [
 				{
-					"attribute": "('%s\t%s.\t%s', [cmdWord, itemNum, content])",
+					"attribute": "('%s&nbsp%s.&nbsp%s', [cmdWord, itemNum, content])",
 					"style": "ST_Parag"
 				}
 			]
@@ -3025,7 +3049,7 @@
 		"I_NM3_Locia": {
 			"display": [
 				{
-					"attribute": "('%s\t%s', [notiNum, header])",
+					"attribute": "('%s&nbsp%s', [notiNum, header])",
 					"style": "ST_ParagBold"
 				}
 			]
@@ -3057,7 +3081,7 @@
 		"I_NM3_LitSig": {
 			"display": [
 				{
-					"attribute": "('%s\t%s', [notiNum, header])",
+					"attribute": "('%s&nbsp%s', [notiNum, header])",
 					"style": "ST_ParagBold"
 				}
 			]
@@ -3073,7 +3097,7 @@
 		"I_NM3_RadNav": {
 			"display": [
 				{
-					"attribute": "('%s\t%s', [notiNum, header])",
+					"attribute": "('%s&nbsp%s', [notiNum, header])",
 					"style": "ST_ParagBold"
 				}
 			]
@@ -3109,7 +3133,7 @@
 		"I_NM4Num": {
 			"display": [
 				{
-					"attribute": "('%s\t%s', [notiNum, header])",
+					"attribute": "('%s&nbsp%s', [notiNum, header])",
 					"style": "ST_ParagBold"
 				}
 			]
@@ -3242,7 +3266,7 @@
 		"I_NM4Cat": {
 			"display": [
 				{
-					"attribute": "('%s\t%s', [notiNum, header])",
+					"attribute": "('%s&nbsp%s', [notiNum, header])",
 					"style": "ST_ParagBold"
 				}
 			]
